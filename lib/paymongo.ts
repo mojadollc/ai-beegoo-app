@@ -33,6 +33,29 @@ export function getPaymongoWebhookSecret(): string | null {
   return secret && secret.length > 0 ? secret : null
 }
 
+// Async versions that read from the admin store (with env fallback)
+export async function getPaymongoSecretKeyFromStore(): Promise<string | null> {
+  try {
+    const { getSettings } = await import('@/lib/admin/store')
+    const settings = await getSettings()
+    const storeKey = settings.paymongoSecretKey?.trim()
+    if (storeKey && (storeKey.startsWith('sk_test_') || storeKey.startsWith('sk_live_'))) {
+      return storeKey
+    }
+  } catch {}
+  return getPaymongoSecretKey()
+}
+
+export async function getPaymongoWebhookSecretFromStore(): Promise<string | null> {
+  try {
+    const { getSettings } = await import('@/lib/admin/store')
+    const settings = await getSettings()
+    const storeSecret = settings.paymongoWebhookSecret?.trim()
+    if (storeSecret && storeSecret.length > 0) return storeSecret
+  } catch {}
+  return getPaymongoWebhookSecret()
+}
+
 export function isValidSessionId(value: unknown): value is string {
   return typeof value === 'string' && /^cs_[A-Za-z0-9_-]{6,160}$/.test(value)
 }

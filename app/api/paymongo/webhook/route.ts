@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getPaymongoWebhookSecret, verifyPaymongoWebhookSignature } from '@/lib/paymongo'
+import { saveOrder } from '@/lib/admin/store'
+import { randomBytes } from 'node:crypto'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -41,18 +43,40 @@ export async function POST(request: Request) {
       resource && typeof resource === 'object'
         ? (resource as { attributes?: unknown }).attributes
         : undefined
-    const reference =
-      attributes && typeof attributes === 'object'
-        ? (attributes as { reference_number?: unknown }).reference_number
-        : undefined
 
-    // Fulfilment for this stateless digital product happens only after the server
-    // re-verifies the paid session in /api/paymongo/verify. This verified receipt
-    // is the hook for adding order storage or email delivery later.
-    console.info(
-      '[paymongo-webhook] checkout_session.payment.paid',
-      typeof reference === 'string' ? reference : 'unknown-reference',
-    )
+    if (attributes && typeof attributes === 'object') {
+      const attr = attributes as Record<string, unknown>
+      const reference = typeof attr.reference_number === 'string' ? attr.reference_number : null
+      const sessionId = resource && typeof resource === 'object' ? (resource as { id?: unknown }).id : null
+      const payments = Array.isArray(attr.payments) ? attr.payments : []
+      const paidPayment = payments.find((p: unknown) => {
+        const pa = p && typeof p === 'object' ? (p as { attributes?: Record<string, unknown> }).attributes : null
+        return pa?.status === 'paid'
+      })
+      const paidAttr = paidPayment && typeof paidPayment === 'object'
+        ? (paidPayment as { attributes?: Record<string, unknown> }).attributes
+        : null
+
+      if (reference && typeof sessionId === 'string') {
+        await saveOrder({
+          id: randomBytes(8).toString('hex'),
+          reference,
+          sessionId,
+          productId: typeof attr.metadata === 'object' && attr.metadata
+            ? ((attr.metadata as Record<string, unknown>).product as string) ?? 'unknown'
+            : 'unknown',
+          amount: typeof paidAttr?.amount === 'number' ? paidAttr.amount / 100 : 0,
+          currency: typeof paidAttr?.currency === 'string' ? paidAttr.currency : 'PHP',
+          status: 'paid',
+          customerEmail: typeof attr.email === 'string' ? attr.email : undefined,
+          paidAt: typeof paidAttr?.paid_at === 'number'
+            ? new Date(paidAttr.paid_at * 1000).toISOString()
+            : new Date().toISOString(),
+          createdAt: new Date().toISOString(),
+        })
+        console.info('[paymongo-webhook] checkout_session.payment.paid', reference)
+      }
+    }
   }
 
   return NextResponse.json({ received: true })

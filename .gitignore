@@ -25,3 +25,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# admin data store (contains API keys and order data)
+/data/settings.json
+/data/orders.json
