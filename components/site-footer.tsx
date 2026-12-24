@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import { motion } from 'framer-motion'
 import { Logo } from '@/components/logo'
+import { Reveal, StaggerItem, StaggerReveal } from '@/components/motion'
 import { PRODUCT } from '@/lib/product'
 
 const KIT_LINKS = [
@@ -14,7 +16,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer bg-ink text-paper">
       <div className="wrap pb-28 pt-14 md:pb-12 md:pt-16">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr] md:gap-8">
+        <Reveal className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr] md:gap-8">
           <div>
             <Logo inverse />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-sage/80">
@@ -31,51 +33,33 @@ export function SiteFooter() {
 
           <div>
             <p className="eyebrow text-sage">The kit</p>
-            <ul className="mt-4 flex flex-col gap-3">
+            <StaggerReveal stagger={0.06} className="mt-4 flex flex-col gap-3">
               {KIT_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-paper/80 transition-colors hover:text-paper"
-                  >
+                <StaggerItem key={link.href}>
+                  <a href={link.href} className="text-sm text-paper/80 transition-colors hover:text-paper">
                     {link.label}
                   </a>
-                </li>
+                </StaggerItem>
               ))}
-              <li>
-                <a
-                  href="/downloads/ai-hero-sample.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-paper/80 transition-colors hover:text-paper"
-                >
+              <StaggerItem>
+                <a href="/downloads/ai-hero-sample.pdf" target="_blank" rel="noopener noreferrer" className="text-sm text-paper/80 transition-colors hover:text-paper">
                   Free 10-page sample
                 </a>
-              </li>
-            </ul>
+              </StaggerItem>
+            </StaggerReveal>
           </div>
 
           <div>
             <p className="eyebrow text-sage">Small print</p>
-            <ul className="mt-4 flex flex-col gap-3">
-              <li>
-                <Link href="/privacy" className="text-sm text-paper/80 transition-colors hover:text-paper">
-                  Privacy policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="text-sm text-paper/80 transition-colors hover:text-paper">
-                  Terms of use
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms#refunds" className="text-sm text-paper/80 transition-colors hover:text-paper">
-                  Refund policy
-                </Link>
-              </li>
-            </ul>
+            <StaggerReveal stagger={0.06} className="mt-4 flex flex-col gap-3">
+              {[{href:'/privacy',label:'Privacy policy'},{href:'/terms',label:'Terms of use'},{href:'/terms#refunds',label:'Refund policy'}].map((l) => (
+                <StaggerItem key={l.href}>
+                  <Link href={l.href} className="text-sm text-paper/80 transition-colors hover:text-paper">{l.label}</Link>
+                </StaggerItem>
+              ))}
+            </StaggerReveal>
           </div>
-        </div>
+        </Reveal>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-sage/15 pt-6 text-xs text-sage/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Beegoo AI. All rights reserved.</p>

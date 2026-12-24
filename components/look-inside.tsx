@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { FiveBars } from '@/components/five-bars'
+import { Reveal, SlideIn } from '@/components/motion'
 import { PREVIEW_PAGES } from '@/lib/product'
 import { cn } from '@/lib/utils'
 
@@ -39,7 +41,7 @@ export function LookInside() {
   return (
     <section id="preview" className="relative overflow-hidden bg-ink py-20 text-paper md:py-28">
       <div className="wrap">
-        <div className="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3">
               <FiveBars onDark />
@@ -62,9 +64,9 @@ export function LookInside() {
             Read the free 10-page sample
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </a>
-        </div>
+        </Reveal>
 
-        <div className="reveal mt-10 grid gap-8 lg:grid-cols-[1.04fr_0.96fr] lg:items-center xl:gap-12">
+        <SlideIn from="left" delay={0.1} className="mt-10 grid gap-8 lg:grid-cols-[1.04fr_0.96fr] lg:items-center xl:gap-12">
           <div className="blueprint relative overflow-hidden rounded-[2rem] border border-sage/15 bg-forest-soft/65 p-5 sm:p-8">
             <div className="mx-auto w-full max-w-[390px]">
               <button
@@ -73,15 +75,21 @@ export function LookInside() {
                 aria-label={`Open a larger preview of ${active.title}`}
                 className="group relative block w-full cursor-zoom-in rounded-[4px] focus-visible:outline-sage"
               >
-                <Image
+                <motion.div
                   key={active.src}
-                  src={active.src}
-                  alt={`${active.kicker}: ${active.title}`}
-                  width={900}
-                  height={1273}
-                  sizes="(min-width: 1024px) 390px, 80vw"
-                  className="h-auto w-full rounded-[4px] shadow-[0_28px_55px_-18px_rgba(0,0,0,0.75)]"
-                />
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                >
+                  <Image
+                    src={active.src}
+                    alt={`${active.kicker}: ${active.title}`}
+                    width={900}
+                    height={1273}
+                    sizes="(min-width: 1024px) 390px, 80vw"
+                    className="h-auto w-full rounded-[4px] shadow-[0_28px_55px_-18px_rgba(0,0,0,0.75)]"
+                  />
+                </motion.div>
                 <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1.5 text-xs font-medium text-paper shadow-lg backdrop-blur-sm transition-colors group-hover:bg-primary">
                   <Maximize2 aria-hidden="true" className="size-3.5" />
                   Expand
@@ -154,7 +162,7 @@ export function LookInside() {
               Select a page to preview it. Click the large page to expand.
             </p>
           </div>
-        </div>
+        </SlideIn>
       </div>
 
       <dialog

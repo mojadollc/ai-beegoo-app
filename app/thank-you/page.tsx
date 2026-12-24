@@ -6,6 +6,7 @@ import { Logo } from '@/components/logo'
 import { OrderStatus } from '@/components/order-status'
 import { CHECKOUT_COOKIE_NAME } from '@/lib/checkout-cookie'
 import { PRODUCT } from '@/lib/product'
+import { Reveal, ScaleIn, StaggerItem, StaggerReveal } from '@/components/motion'
 
 export const metadata: Metadata = {
   title: 'Your AI Hero Kit',
@@ -52,9 +53,12 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
       <main className="flex-1">
         <div className="wrap py-12 md:py-20">
           {isValidSession && sessionId ? (
-            <OrderStatus sessionId={sessionId} />
+            <ScaleIn>
+              <OrderStatus sessionId={sessionId} />
+            </ScaleIn>
           ) : (
-            <div className="mx-auto max-w-2xl">
+            <Reveal>
+              <div className="mx-auto max-w-2xl">
               <p className="eyebrow text-primary">Order lookup</p>
               <h1 className="mt-5 text-balance font-serif text-[clamp(2.6rem,5.8vw,4.2rem)] leading-[0.94] tracking-[-0.025em] text-ink">
                 We couldn’t find that checkout.
@@ -70,24 +74,29 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
                 </a>{' '}
                 and we will find your order.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/#get-the-kit"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-                >
-                  Back to the kit
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </Link>
-                <a
-                  href="/downloads/ai-hero-sample.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink/5"
-                >
-                  Read the free sample
-                </a>
-              </div>
+              <StaggerReveal stagger={0.08} className="mt-8 flex flex-wrap gap-3">
+                <StaggerItem>
+                  <Link
+                    href="/#get-the-kit"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                  >
+                    Back to the kit
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </Link>
+                </StaggerItem>
+                <StaggerItem>
+                  <a
+                    href="/downloads/ai-hero-sample.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink/5"
+                  >
+                    Read the free sample
+                  </a>
+                </StaggerItem>
+              </StaggerReveal>
             </div>
+          </Reveal>
           )}
         </div>
       </main>
