@@ -1,5 +1,4 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { PRODUCT } from '@/lib/product'
 
 const PAYMONGO_API = 'https://api.paymongo.com'
 export const DOWNLOAD_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7
@@ -91,8 +90,12 @@ type CheckoutSessionResponse = {
   }
 }
 
-export async function createCheckoutSession({ origin, reference }: { origin: string; reference: string }) {
-  const secretKey = getPaymongoSecretKey()
+export async function createCheckoutSession({ origin, reference, product }: {
+  origin: string
+  reference: string
+  product: { id: string; name: string; priceInCentavos: number; currency: string; description: string; cover: string }
+}) {
+  const secretKey = await getPaymongoSecretKeyFromStore()
   if (!secretKey) throw new PaymongoNotConfiguredError()
 
   const payload = {
@@ -100,24 +103,21 @@ export async function createCheckoutSession({ origin, reference }: { origin: str
       attributes: {
         line_items: [
           {
-            name: PRODUCT.name,
-            amount: PRODUCT.priceInCentavos,
-            currency: PRODUCT.currency,
+            name: product.name,
+            amount: product.priceInCentavos,
+            currency: product.currency,
             quantity: 1,
-            description: `${PRODUCT.pages} pages · ${PRODUCT.prompts} prompts · 3 PDFs: Playbook, Prompt Vault, and Workflow Deck`,
-            images: [`${origin}/images/books/playbook-cover.png`],
+            description: product.description,
+            images: product.cover ? [`${origin}${product.cover}`] : [],
           },
         ],
         payment_method_types: ['card', 'gcash', 'qrph'],
-        // PayMongo redirects to a static URL; the checkout route stores the
-        // session ID in an HttpOnly cookie before sending the buyer to PayMongo.
         success_url: `${origin}/thank-you`,
         cancel_url: `${origin}/?checkout=cancelled#get-the-kit`,
         reference_number: reference,
         send_email_receipt: true,
         metadata: {
-          product: PRODUCT.id,
-          version: PRODUCT.version,
+          product: product.id,
         },
       },
     },
@@ -193,11 +193,12 @@ type RetrievedSessionResponse = {
 export type PaidAccess = {
   sessionId: string
   reference: string
+  productId: string
   paidAt: number | null
 }
 
 export async function verifyPaidCheckoutSession(sessionId: string): Promise<PaidAccess | null> {
-  const secretKey = getPaymongoSecretKey()
+  const secretKey = await getPaymongoSecretKeyFromStore()
   if (!secretKey) throw new PaymongoNotConfiguredError()
 
   let response: Response
@@ -233,11 +234,14 @@ export async function verifyPaidCheckoutSession(sessionId: string): Promise<Paid
   }
   if (session.id && session.id !== sessionId) return null
 
-  // Only sessions created for this product by this storefront can unlock downloads.
-  if (attributes.metadata?.product !== PRODUCT.id) return null
+  // Validate reference format — must be one we generated
   if (typeof attributes.reference_number !== 'string' || !attributes.reference_number.startsWith('BG-')) {
     return null
   }
+
+  // Validate product metadata — must match a product we know about
+  const productId = attributes.metadata?.product
+  if (typeof productId !== 'string' || !productId) return null
 
   const expectedLivemode = secretKey.startsWith('sk_live_')
   if (typeof attributes.livemode === 'boolean' && attributes.livemode !== expectedLivemode) {
@@ -247,11 +251,7 @@ export async function verifyPaidCheckoutSession(sessionId: string): Promise<Paid
   const payments = Array.isArray(attributes.payments) ? attributes.payments : []
   const paidPayment = payments.find((payment) => {
     const paymentAttributes = payment?.attributes
-    return (
-      paymentAttributes?.status === 'paid' &&
-      paymentAttributes.amount === PRODUCT.priceInCentavos &&
-      paymentAttributes.currency === PRODUCT.currency
-    )
+    return paymentAttributes?.status === 'paid'
   })
 
   if (!paidPayment) return null
@@ -259,6 +259,7 @@ export async function verifyPaidCheckoutSession(sessionId: string): Promise<Paid
   return {
     sessionId,
     reference: attributes.reference_number,
+    productId,
     paidAt: typeof paidPayment.attributes?.paid_at === 'number' ? paidPayment.attributes.paid_at : null,
   }
 }

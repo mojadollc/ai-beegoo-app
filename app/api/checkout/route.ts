@@ -6,7 +6,7 @@ import {
   PaymongoNotConfiguredError,
   PaymongoRequestError,
 } from '@/lib/paymongo'
-import { PRODUCT } from '@/lib/product'
+import { getProducts } from '@/lib/admin/store'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 import { resolveSiteOrigin } from '@/lib/site-origin'
 
@@ -24,10 +24,7 @@ export async function POST(request: Request) {
   const limit = rateLimit(`checkout:${clientIp(request)}`, 10, 10 * 60 * 1000)
   if (!limit.allowed) {
     return json(
-      {
-        code: 'RATE_LIMITED',
-        message: 'Too many checkout attempts. Please wait a few minutes and try again.',
-      },
+      { code: 'RATE_LIMITED', message: 'Too many checkout attempts. Please wait a few minutes and try again.' },
       { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } },
     )
   }
@@ -44,12 +41,24 @@ export async function POST(request: Request) {
     return json({ code: 'INVALID_REQUEST', message: 'Invalid request.' }, { status: 400 })
   }
 
-  const productId =
+  const requestedProductId =
     body && typeof body === 'object' && !Array.isArray(body)
       ? (body as { product?: unknown }).product
       : undefined
 
-  if (productId !== PRODUCT.id) {
+  // Load active products from DB
+  let products
+  try {
+    products = await getProducts()
+  } catch {
+    return json({ code: 'CHECKOUT_FAILED', message: 'Checkout could not be started right now.' }, { status: 500 })
+  }
+
+  // Find the requested product (or fall back to the first active one)
+  const product = products.find((p) => p.active && p.id === requestedProductId)
+    ?? products.find((p) => p.active)
+
+  if (!product) {
     return json({ code: 'INVALID_PRODUCT', message: 'That product is not available.' }, { status: 400 })
   }
 
@@ -59,6 +68,14 @@ export async function POST(request: Request) {
     const session = await createCheckoutSession({
       origin,
       reference: createReferenceNumber(),
+      product: {
+        id: product.id,
+        name: product.name,
+        description: product.description,
+        priceInCentavos: product.price * 100,
+        currency: product.currency,
+        cover: product.cover,
+      },
     })
 
     const response = json({ checkoutUrl: session.checkoutUrl, sessionId: session.sessionId })
@@ -76,28 +93,20 @@ export async function POST(request: Request) {
     if (error instanceof PaymongoNotConfiguredError) {
       const message =
         process.env.NODE_ENV === 'development'
-          ? 'PayMongo is not connected yet. Add PAYMONGO_SECRET_KEY to enable checkout.'
+          ? 'PayMongo is not connected yet. Set your Secret Key in Admin → Settings.'
           : 'Checkout is temporarily unavailable. Please try again soon.'
       return json({ code: 'PAYMENTS_NOT_CONFIGURED', message }, { status: 503 })
     }
-
     if (error instanceof PaymongoRequestError) {
       console.error('[checkout] PayMongo request failed:', error.message)
       return json(
-        {
-          code: 'CHECKOUT_FAILED',
-          message: 'Checkout could not be started right now. Please try again in a moment.',
-        },
+        { code: 'CHECKOUT_FAILED', message: 'Checkout could not be started right now. Please try again in a moment.' },
         { status: 502 },
       )
     }
-
     console.error('[checkout] Unexpected error:', error instanceof Error ? error.message : 'unknown')
     return json(
-      {
-        code: 'CHECKOUT_FAILED',
-        message: 'Checkout could not be started right now. Please try again in a moment.',
-      },
+      { code: 'CHECKOUT_FAILED', message: 'Checkout could not be started right now. Please try again in a moment.' },
       { status: 500 },
     )
   }
