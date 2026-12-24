@@ -4,13 +4,13 @@ import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { CheckoutButton } from '@/components/checkout-button'
 import { Logo } from '@/components/logo'
-import { formatPeso, PRODUCT } from '@/lib/product'
+import { BUNDLE, formatPeso } from '@/lib/catalog'
 
 const NAV = [
-  { href: '#rewrite', label: 'The shift' },
+  { href: '#catalog', label: 'Ebooks' },
   { href: '#preview', label: 'Look inside' },
-  { href: '#inside', label: 'What’s inside' },
-  { href: '#kit', label: 'The kit' },
+  { href: '#inside', label: "What's inside" },
+  { href: '#get-the-kit', label: 'Bundle' },
   { href: '#faq', label: 'FAQ' },
 ]
 
@@ -42,7 +42,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <div className="hidden sm:block">
             <CheckoutButton
-              label={`Get the kit · ${formatPeso(PRODUCT.price)}`}
+              label={`Get the bundle · ${formatPeso(BUNDLE.price)}`}
               variant="header"
               className="w-auto"
             />
@@ -76,7 +76,7 @@ export function SiteHeader() {
             ))}
             <div className="pt-4 sm:hidden">
               <CheckoutButton
-                label={`Get the kit · ${formatPeso(PRODUCT.price)}`}
+                label={`Get the bundle · ${formatPeso(BUNDLE.price)}`}
                 variant="primary"
                 className="w-full"
               />

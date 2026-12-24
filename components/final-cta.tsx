@@ -3,7 +3,7 @@
 import { CheckoutButton } from '@/components/checkout-button'
 import { FiveBars } from '@/components/five-bars'
 import { FloatingParticles, MagneticWrap, PulseGlow, Reveal, SplitReveal } from '@/components/motion'
-import { formatPeso, PRODUCT } from '@/lib/product'
+import { BUNDLE, formatPeso } from '@/lib/catalog'
 
 export function FinalCta() {
   return (
@@ -26,7 +26,8 @@ export function FinalCta() {
           <div className="mt-8 flex w-full flex-col items-center gap-4">
             <MagneticWrap>
               <CheckoutButton
-                label={`Get the kit — ${formatPeso(PRODUCT.price)}`}
+                label={`Get the bundle — ${formatPeso(BUNDLE.price)}`}
+                productId={BUNDLE.id}
                 variant="paper"
                 size="lg"
                 className="w-full max-w-xs sm:w-auto"
@@ -34,7 +35,7 @@ export function FinalCta() {
               />
             </MagneticWrap>
             <p className="text-sm text-paper/90">
-              Instant download · 3 PDFs · {PRODUCT.pages} pages · {PRODUCT.prompts} prompts
+              Instant download · 5 PDFs · {BUNDLE.totalPages} pages · {BUNDLE.totalPrompts} prompts
             </p>
           </div>
         </Reveal>

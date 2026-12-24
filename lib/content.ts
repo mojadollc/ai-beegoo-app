@@ -95,14 +95,14 @@ export const PROMPT_EXAMPLE = {
 
 export const FAQS = [
   {
-    question: 'What exactly do I get?',
+    question: 'Can I buy just one ebook or do I need the bundle?',
     answer:
-      'Three PDFs, delivered instantly: The AI Hero Playbook (60 pages), The Prompt Vault (28 pages, 120 prompts), and The Hero Workflow Deck (16 pages, 12 workflows). That is 104 pages, 164 prompts, and 12 repeatable workflows in one download.',
+      'You can buy any ebook individually. Each one stands alone and delivers value on its own. The Complete AI Hero Kit bundle gives you all five at a steep discount — ₱499 instead of ₱1,095 if bought separately.',
   },
   {
     question: 'How do I get the files after paying?',
     answer:
-      'After PayMongo confirms your payment, you are redirected to a private download page with all three PDFs. PayMongo also emails a receipt to the address you use at checkout. Save the files to your device once you download them.',
+      'After PayMongo confirms your payment, you are redirected to a private download page with your PDF or PDFs. PayMongo also emails a receipt to the address you use at checkout. Save the files to your device once you download them.',
   },
   {
     question: 'What payment methods can I use?',
@@ -110,24 +110,24 @@ export const FAQS = [
       'Checkout is powered by PayMongo and accepts GCash, Maya, QR Ph, and major credit or debit cards. Prices are in Philippine pesos (PHP) and charged once.',
   },
   {
-    question: 'Is this useful if I am completely new to AI?',
+    question: 'Which ebook should I start with?',
     answer:
-      'Yes. Chapter 1 assumes you have never written a serious prompt. If you have already been using AI for a while, the later chapters on voice, decision memos, and reusable workflows are where the leap happens.',
+      'Start with The AI Hero Playbook if you want the full method from scratch. Start with The Prompt Vault if you just need copy-paste prompts right now. The Workflow Deck is best once you have the basics and want to build repeatable systems.',
   },
   {
-    question: 'Which AI tools does the playbook cover?',
+    question: 'Which AI tools do these ebooks cover?',
     answer:
-      'The method is tool-agnostic. The examples work in ChatGPT, Claude, Gemini, Copilot, Cursor, and any chat-based assistant. Models will change; the thinking about briefs, iteration, and verification does not.',
+      'All ebooks are tool-agnostic. The methods and prompts work in ChatGPT, Claude, Gemini, Copilot, Cursor, and any chat-based assistant. Models will change; the thinking about briefs, iteration, and verification does not.',
   },
   {
     question: 'Can I read the PDFs on my phone or print them?',
     answer:
-      'Yes. The PDFs are A4 and designed to read comfortably on a phone, tablet, or laptop. They also print cleanly if you like a physical copy beside your desk.',
+      'Yes. All PDFs are A4 and designed to read comfortably on a phone, tablet, or laptop. They also print cleanly if you like a physical copy beside your desk.',
   },
   {
     question: 'Is this a subscription?',
     answer:
-      'No. It is a one-time payment of ₱499. There are no recurring charges and the PDFs are yours to keep.',
+      'No. Every purchase is a one-time payment. There are no recurring charges and the PDFs are yours to keep forever.',
   },
   {
     question: 'Can I use the prompts for client work?',

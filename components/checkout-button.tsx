@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { ReactNode, useState } from 'react'
 import { ArrowUpRight, LoaderCircle } from 'lucide-react'
-import { PRODUCT } from '@/lib/product'
+import { BUNDLE } from '@/lib/catalog'
 import { cn } from '@/lib/utils'
 
 type Variant = 'primary' | 'paper' | 'outline' | 'header'
@@ -26,21 +26,28 @@ const sizeClasses: Record<Size, string> = {
 
 type CheckoutButtonProps = {
   label: string
+  productId?: string   // defaults to bundle id
   variant?: Variant
   size?: Size
   className?: string
   errorClassName?: string
+  icon?: ReactNode
 }
 
 export function CheckoutButton({
   label,
+  productId,
   variant = 'primary',
   size = 'md',
   className,
   errorClassName = 'text-destructive',
+  icon,
 }: CheckoutButtonProps) {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  // Default to the bundle if no specific product is requested
+  const resolvedProductId = productId ?? BUNDLE.id
 
   async function startCheckout() {
     if (isLoading) return
@@ -51,7 +58,7 @@ export function CheckoutButton({
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product: PRODUCT.id }),
+        body: JSON.stringify({ product: resolvedProductId }),
       })
       const data = (await response.json().catch(() => null)) as
         | { checkoutUrl?: unknown; message?: unknown }
@@ -90,7 +97,7 @@ export function CheckoutButton({
         {isLoading ? (
           <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
         ) : (
-          <ArrowUpRight aria-hidden="true" className="size-[1.1em]" />
+          icon ?? <ArrowUpRight aria-hidden="true" className="size-[1.1em]" />
         )}
         <span>{isLoading ? 'Opening secure checkout…' : label}</span>
       </button>

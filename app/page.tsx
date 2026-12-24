@@ -1,16 +1,16 @@
-import { BundleSection } from '@/components/bundle-section'
+import { BundleDeal } from '@/components/bundle-deal'
+import { CatalogSection } from '@/components/catalog-section'
 import { FaqSection } from '@/components/faq-section'
 import { FinalCta } from '@/components/final-cta'
 import { Hero } from '@/components/hero'
 import { LookInside } from '@/components/look-inside'
 import { MasteryPath } from '@/components/mastery-path'
 import { MobileCta } from '@/components/mobile-cta'
-import { PricingSection } from '@/components/pricing-section'
 import { PromptRewrite } from '@/components/prompt-rewrite'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { FAQS } from '@/lib/content'
-import { PRODUCT } from '@/lib/product'
+import { BUNDLE, EBOOKS } from '@/lib/catalog'
 
 type HomePageProps = {
   searchParams: Promise<{ checkout?: string | string[] }>
@@ -24,17 +24,37 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'ItemList',
+        name: 'Beegoo AI Ebook Collection',
+        itemListElement: EBOOKS.map((book, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'Product',
+            name: book.name,
+            description: book.description,
+            image: `https://www.ai.beegoo.app${book.cover}`,
+            brand: { '@type': 'Brand', name: 'Beegoo AI' },
+            offers: {
+              '@type': 'Offer',
+              url: `https://www.ai.beegoo.app/#catalog`,
+              price: book.price,
+              priceCurrency: book.currency,
+              availability: 'https://schema.org/InStock',
+            },
+          },
+        })),
+      },
+      {
         '@type': 'Product',
-        name: PRODUCT.name,
-        description:
-          'A practical 3-PDF kit for going from AI beginner to power user: 104 pages, 164 copy-ready prompts, and 12 workflows.',
-        image: `${PRODUCT.siteUrl}/images/og-cover.png`,
+        name: BUNDLE.name,
+        description: BUNDLE.description,
         brand: { '@type': 'Brand', name: 'Beegoo AI' },
         offers: {
           '@type': 'Offer',
-          url: `${PRODUCT.siteUrl}/#get-the-kit`,
-          price: PRODUCT.price,
-          priceCurrency: PRODUCT.currency,
+          url: `https://www.ai.beegoo.app/#get-the-kit`,
+          price: BUNDLE.price,
+          priceCurrency: BUNDLE.currency,
           availability: 'https://schema.org/InStock',
         },
       },
@@ -63,10 +83,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <main id="main">
         <Hero />
         <PromptRewrite />
+        <CatalogSection />
         <LookInside />
         <MasteryPath />
-        <BundleSection />
-        <PricingSection wasCancelled={wasCancelled} />
+        <BundleDeal wasCancelled={wasCancelled} />
         <FaqSection />
         <FinalCta />
       </main>

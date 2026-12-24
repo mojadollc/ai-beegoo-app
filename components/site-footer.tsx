@@ -1,16 +1,17 @@
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import { Logo } from '@/components/logo'
 import { Reveal, StaggerItem, StaggerReveal } from '@/components/motion'
-import { PRODUCT } from '@/lib/product'
+import { BUNDLE } from '@/lib/catalog'
 
-const KIT_LINKS = [
-  { href: '#rewrite', label: 'The shift' },
+const NAV_LINKS = [
+  { href: '#catalog', label: 'Browse ebooks' },
   { href: '#preview', label: 'Look inside' },
-  { href: '#inside', label: 'What’s inside' },
-  { href: '#kit', label: 'The three PDFs' },
-  { href: '#get-the-kit', label: 'Get the kit' },
+  { href: '#inside', label: "What's inside" },
+  { href: '#get-the-kit', label: 'Get the bundle' },
+  { href: '#faq', label: 'FAQ' },
 ]
+
+const SUPPORT_EMAIL = 'hello@beegoo.app'
 
 export function SiteFooter() {
   return (
@@ -24,17 +25,17 @@ export function SiteFooter() {
               Written and published by Beegoo AI.
             </p>
             <a
-              href={`mailto:${PRODUCT.supportEmail}`}
+              href={`mailto:${SUPPORT_EMAIL}`}
               className="mt-4 inline-block text-sm font-medium text-paper underline underline-offset-4 transition-colors hover:text-sage"
             >
-              {PRODUCT.supportEmail}
+              {SUPPORT_EMAIL}
             </a>
           </div>
 
           <div>
-            <p className="eyebrow text-sage">The kit</p>
+            <p className="eyebrow text-sage">The collection</p>
             <StaggerReveal stagger={0.06} className="mt-4 flex flex-col gap-3">
-              {KIT_LINKS.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <StaggerItem key={link.href}>
                   <a href={link.href} className="text-sm text-paper/80 transition-colors hover:text-paper">
                     {link.label}
@@ -52,7 +53,11 @@ export function SiteFooter() {
           <div>
             <p className="eyebrow text-sage">Small print</p>
             <StaggerReveal stagger={0.06} className="mt-4 flex flex-col gap-3">
-              {[{href:'/privacy',label:'Privacy policy'},{href:'/terms',label:'Terms of use'},{href:'/terms#refunds',label:'Refund policy'}].map((l) => (
+              {[
+                { href: '/privacy', label: 'Privacy policy' },
+                { href: '/terms', label: 'Terms of use' },
+                { href: '/terms#refunds', label: 'Refund policy' },
+              ].map((l) => (
                 <StaggerItem key={l.href}>
                   <Link href={l.href} className="text-sm text-paper/80 transition-colors hover:text-paper">{l.label}</Link>
                 </StaggerItem>
