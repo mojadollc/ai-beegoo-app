@@ -21,63 +21,72 @@ function rise(delay: number) {
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-ink/10">
-      <PulseGlow className="left-[-10%] top-[-20%] h-[500px] w-[500px] bg-primary/10" />
-      <PulseGlow className="right-[-8%] bottom-[-10%] h-[400px] w-[400px] bg-coral/10" />
+      <PulseGlow className="left-[-10%] top-[-20%] h-[500px] w-[500px] bg-primary/8" />
+      <PulseGlow className="right-[-8%] bottom-[-10%] h-[400px] w-[400px] bg-coral/8" />
 
-      <div className="wrap grid gap-12 pb-16 pt-10 md:pb-24 md:pt-16 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-10 xl:gap-14">
+      <div className="wrap grid gap-12 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 xl:gap-16">
+
+        {/* ── Left copy ── */}
         <div>
           <motion.div {...rise(0)} className="flex items-center gap-3">
             <FiveBars />
-            <p className="eyebrow text-muted-foreground">Beegoo AI · {EBOOKS.length} ebooks available</p>
+            <p className="eyebrow text-muted-foreground">Beegoo AI · {EBOOKS.length} ebooks</p>
           </motion.div>
 
-          <motion.h1 {...rise(0.08)} className="mt-6 text-balance font-serif text-[clamp(2.8rem,8.8vw,6rem)] font-normal leading-[0.9] tracking-[-0.03em] text-ink">
+          <motion.h1
+            {...rise(0.08)}
+            className="mt-5 text-balance font-serif text-[clamp(2.9rem,8.5vw,5.8rem)] font-normal leading-[0.9] tracking-[-0.03em] text-ink"
+          >
             The AI skills library for{' '}
             <SplitReveal text="real work." delay={0.45} className="italic text-primary" />
           </motion.h1>
 
-          <motion.p {...rise(0.16)} className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted-foreground sm:text-lg">
-            Five practical ebooks on using AI — from writing your first great prompt to building
-            repeatable workflows. Buy one or get them all in the complete bundle.
+          <motion.p {...rise(0.16)} className="mt-5 max-w-[32rem] text-[1.05rem] leading-relaxed text-muted-foreground sm:text-lg">
+            Five focused ebooks on using AI — from your first great prompt to full repeatable
+            workflows. Buy one or save big with the complete bundle.
           </motion.p>
 
-          {/* Ebook count stats */}
-          <motion.div {...rise(0.22)} className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground">
-            <span><span className="font-bold text-ink">{EBOOKS.length}</span> ebooks</span>
-            <span aria-hidden className="text-ink/20">·</span>
-            <span><span className="font-bold text-ink">{BUNDLE.totalPages}+</span> pages</span>
-            <span aria-hidden className="text-ink/20">·</span>
-            <span><span className="font-bold text-ink">{BUNDLE.totalPrompts}+</span> prompts</span>
-            <span aria-hidden className="text-ink/20">·</span>
-            <span>Instant PDF download</span>
+          {/* Stats row */}
+          <motion.div {...rise(0.22)} className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {[
+              { value: EBOOKS.length, label: 'ebooks' },
+              { value: `${BUNDLE.totalPages}+`, label: 'pages' },
+              { value: `${BUNDLE.totalPrompts}+`, label: 'prompts' },
+            ].map((s, i) => (
+              <div key={s.label} className="flex items-baseline gap-1.5">
+                {i > 0 && <span className="text-ink/20 select-none">·</span>}
+                <span className="font-serif text-[1.5rem] leading-none tracking-tight text-ink">{s.value}</span>
+                <span className="text-sm text-muted-foreground">{s.label}</span>
+              </div>
+            ))}
           </motion.div>
 
-          <motion.div {...rise(0.28)} className="mt-7 flex flex-wrap items-center gap-3">
+          {/* Price */}
+          <motion.div {...rise(0.28)} className="mt-7 flex flex-wrap items-end gap-x-3 gap-y-1">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">Bundle from</p>
-              <div className="flex items-end gap-2">
-                <span className="font-serif text-[2.8rem] leading-none tracking-[-0.02em] text-ink">
-                  {formatPeso(BUNDLE.price)}
-                </span>
-                <span className="pb-1 text-sm text-muted-foreground line-through decoration-coral decoration-2">
-                  {formatPeso(BUNDLE.compareAtPrice)}
-                </span>
-              </div>
+              <p className="eyebrow text-muted-foreground mb-1">Bundle price</p>
+              <span className="font-serif text-[3rem] leading-none tracking-[-0.025em] text-ink">
+                {formatPeso(BUNDLE.price)}
+              </span>
             </div>
+            <span className="pb-1 text-base text-muted-foreground line-through decoration-coral/70 decoration-2">
+              {formatPeso(BUNDLE.compareAtPrice)}
+            </span>
             <motion.span
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.55, duration: 0.4, type: 'spring', bounce: 0.4 }}
-              className="self-end mb-1 inline-flex rounded-full bg-coral/15 px-2.5 py-1 text-xs font-semibold text-ink"
+              transition={{ delay: 0.6, type: 'spring', bounce: 0.4 }}
+              className="mb-1 inline-flex rounded-full bg-coral/12 px-3 py-1 text-xs font-semibold text-coral"
             >
               Save {formatPeso(BUNDLE.compareAtPrice - BUNDLE.price)}
             </motion.span>
           </motion.div>
 
-          <motion.div {...rise(0.34)} className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-start">
+          {/* CTAs */}
+          <motion.div {...rise(0.34)} className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <MagneticWrap>
               <CheckoutButton
-                label={`Get the full bundle`}
+                label="Get the full bundle"
                 productId={BUNDLE.id}
                 variant="primary"
                 size="lg"
@@ -87,7 +96,7 @@ export function Hero() {
             <MagneticWrap>
               <a
                 href="#catalog"
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3.5 text-[0.95rem] font-semibold text-ink transition-colors hover:border-ink/45 hover:bg-ink/5"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3.5 text-[0.95rem] font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-ink/5"
               >
                 <BookOpen aria-hidden="true" className="size-[18px]" />
                 Browse ebooks
@@ -96,68 +105,73 @@ export function Hero() {
           </motion.div>
 
           <motion.p {...rise(0.4)} className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-            <ShieldCheck aria-hidden="true" className="size-[16px] text-primary" />
-            <span>Pay with GCash, Maya, QR Ph, or card</span>
-            <span aria-hidden="true" className="text-ink/25">·</span>
-            <span>One-time · yours to keep</span>
+            <ShieldCheck aria-hidden="true" className="size-4 text-primary" />
+            <span>GCash · Maya · QR Ph · Card</span>
+            <span aria-hidden="true" className="text-ink/20">·</span>
+            <span>Instant download · one-time payment</span>
           </motion.p>
         </div>
 
-        {/* Stacked books visual */}
+        {/* ── Right: book list card ── */}
         <motion.div
-          initial={{ opacity: 0, y: 26, scale: 0.975 }}
+          initial={{ opacity: 0, y: 28, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.16, ease: EASE } satisfies Transition}
-          className="relative mx-auto w-full max-w-[500px] lg:max-w-none"
+          transition={{ duration: 0.9, delay: 0.18, ease: EASE } satisfies Transition}
+          className="mx-auto w-full max-w-[480px] lg:max-w-none"
         >
-          <div className="blueprint relative overflow-hidden rounded-[2rem] bg-ink p-6 text-paper shadow-[0_36px_80px_-36px_rgba(16,36,29,0.65)] sm:p-8">
-            <FloatingParticles count={14} className="text-sage" />
-            <div className="relative z-10">
-              <div className="flex items-center justify-between gap-4 mb-6">
-                <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-sage/80">
-                  The complete collection
-                </p>
-                <span className="rounded-full border border-sage/25 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-sage">
+          <div className="relative overflow-hidden rounded-[2rem] bg-ink shadow-[0_40px_80px_-32px_rgba(16,36,29,0.7)]">
+            <FloatingParticles count={12} className="text-sage" />
+
+            {/* Blueprint grid overlay */}
+            <div className="blueprint absolute inset-0 opacity-100" aria-hidden />
+
+            <div className="relative z-10 p-6 sm:p-8">
+              {/* Header */}
+              <div className="flex items-center justify-between mb-5">
+                <p className="eyebrow text-sage/70">Complete collection</p>
+                <span className="rounded-full border border-sage/20 bg-sage/10 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-sage">
                   {EBOOKS.length} PDFs
                 </span>
               </div>
 
-              {/* Book list */}
-              <div className="space-y-3">
+              {/* Book rows */}
+              <div className="space-y-2">
                 {EBOOKS.map((book, i) => (
                   <motion.div
                     key={book.id}
-                    initial={{ opacity: 0, x: -16 }}
+                    initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4 + i * 0.08, duration: 0.5, ease: EASE } satisfies Transition}
-                    className="flex items-center gap-3 rounded-xl border border-sage/15 bg-paper/5 px-4 py-3"
+                    transition={{ delay: 0.45 + i * 0.07, duration: 0.5, ease: EASE } satisfies Transition}
+                    className="group flex items-center gap-3.5 rounded-2xl border border-white/5 bg-white/5 px-4 py-3 transition-colors hover:bg-white/8"
                   >
-                    <div className="w-8 shrink-0">
+                    <div className="w-9 shrink-0 overflow-hidden rounded-[3px] shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
                       <Image
                         src={book.cover}
                         alt=""
                         width={900}
                         height={1273}
-                        sizes="32px"
-                        className="h-auto w-full rounded-[2px] shadow-sm"
+                        sizes="36px"
+                        className="h-auto w-full"
                         aria-hidden
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[0.8rem] font-semibold text-paper">{book.name}</p>
-                      <p className="text-[0.65rem] text-sage/70">{book.pages} pages · {book.prompts} prompts</p>
+                      <p className="truncate text-[0.82rem] font-semibold leading-tight text-paper">{book.name}</p>
+                      <p className="mt-0.5 text-[0.65rem] text-sage/60">{book.pages} pages · {book.prompts} prompts</p>
                     </div>
-                    <span className="shrink-0 font-serif text-[0.75rem] italic text-sage/50">{book.index}</span>
+                    <span className="shrink-0 font-serif text-[0.7rem] italic text-sage/40">{book.index}</span>
                   </motion.div>
                 ))}
               </div>
 
+              {/* Footer */}
               <div className="mt-5 flex items-center justify-between border-t border-sage/15 pt-4">
                 <div>
-                  <p className="font-serif text-base leading-none text-paper">
-                    {formatPeso(BUNDLE.price)} <span className="text-sage/60 text-sm line-through">{formatPeso(BUNDLE.compareAtPrice)}</span>
-                  </p>
-                  <p className="mt-1 text-[0.6rem] uppercase tracking-[0.15em] text-sage/60">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-serif text-[1.6rem] leading-none text-paper">{formatPeso(BUNDLE.price)}</span>
+                    <span className="text-sm text-sage/40 line-through">{formatPeso(BUNDLE.compareAtPrice)}</span>
+                  </div>
+                  <p className="mt-1 text-[0.6rem] uppercase tracking-[0.14em] text-sage/50">
                     {BUNDLE.totalPages} pages · {BUNDLE.totalPrompts} prompts
                   </p>
                 </div>
