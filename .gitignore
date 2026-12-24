@@ -29,3 +29,9 @@ next-env.d.ts
 # admin data store (contains API keys and order data)
 /data/settings.json
 /data/orders.json
+
+# port file written by find-port.mjs
+.env.port
+
+# pm2 logs
+/logs/*.log

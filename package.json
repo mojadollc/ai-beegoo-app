@@ -7,7 +7,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "build:ebooks": "node scripts/build-ebooks.mjs"
+    "start:port": "node scripts/find-port.mjs && next start",
+    "build:ebooks": "node scripts/build-ebooks.mjs",
+    "deploy": "pnpm install --frozen-lockfile && pnpm build",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:reload": "pm2 reload ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop beegoo-ai",
+    "pm2:logs": "pm2 logs beegoo-ai"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -16,6 +22,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.16.0",
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "^19",
     "react-dom": "^19",
     "shadcn": "^4.11.0",
@@ -26,6 +33,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^24",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "postcss": "^8.5",
