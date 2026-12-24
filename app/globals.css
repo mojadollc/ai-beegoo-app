@@ -1,0 +1,411 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-sage: var(--sage);
+  --color-coral: var(--coral);
+  --color-forest: var(--forest);
+  --color-forest-soft: var(--forest-soft);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: #f4f6f0;
+  --foreground: #10241d;
+  --card: #fbfcf8;
+  --card-foreground: #10241d;
+  --popover: #fbfcf8;
+  --popover-foreground: #10241d;
+  --primary: #2447e0;
+  --primary-foreground: #f7f9f4;
+  --secondary: #c4d8c5;
+  --secondary-foreground: #10241d;
+  --muted: #e6ede4;
+  --muted-foreground: #52655c;
+  --accent: #ff6b45;
+  --accent-foreground: #1a1613;
+  --destructive: #b42318;
+  --border: #c9d7cc;
+  --input: #c9d7cc;
+  --ring: #2447e0;
+  --ink: #10241d;
+  --paper: #f4f6f0;
+  --sage: #c4d8c5;
+  --coral: #ff6b45;
+  --forest: #10241d;
+  --forest-soft: #17372c;
+  --radius: 0.85rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :where(a, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(16, 36, 29, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .blueprint {
+    background-image:
+      linear-gradient(rgba(196, 216, 197, 0.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196, 216, 197, 0.075) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .faq-item > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq-item > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .preview-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    max-width: none;
+    max-height: none;
+  }
+
+  .preview-dialog::backdrop {
+    background: rgba(7, 19, 15, 0.88);
+  }
+
+  .preview-dialog[open] {
+    animation: dialog-in 220ms ease-out;
+  }
+
+  .site-footer :where(a, button):focus-visible {
+    outline-color: var(--sage);
+  }
+
+  .legal-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .legal-copy section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .legal-copy h2 {
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .legal-copy p,
+  .legal-copy li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--muted-foreground);
+  }
+
+  .legal-copy ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .legal-copy a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legal-copy a:hover {
+    color: var(--primary);
+  }
+}
+
+/* Five-bar motif used on covers, cards, and section markers */
+.five-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.five-bars span {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.five-bars span:nth-child(1) {
+  width: 14px;
+  background: var(--primary);
+}
+
+.five-bars span:nth-child(2) {
+  width: 20px;
+  background: var(--ink);
+}
+
+.five-bars span:nth-child(3) {
+  width: 12px;
+  background: var(--sage);
+}
+
+.five-bars span:nth-child(4) {
+  width: 8px;
+  background: var(--coral);
+}
+
+.five-bars span:nth-child(5) {
+  width: 16px;
+  background: var(--primary);
+}
+
+.five-bars.on-dark span:nth-child(1),
+.five-bars.on-dark span:nth-child(5) {
+  background: var(--paper);
+}
+
+.five-bars.on-dark span:nth-child(2) {
+  background: var(--sage);
+}
+
+.five-bars.on-dark span:nth-child(3) {
+  background: var(--coral);
+}
+
+.five-bars.on-dark span:nth-child(4) {
+  background: var(--paper);
+  opacity: 0.5;
+}
+
+/* The hero book is a real cover render with a subtle 3D page block */
+.book-scene {
+  perspective: 1800px;
+}
+
+.book-object {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-16deg) rotateX(2deg) rotateZ(-3deg);
+  transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+
+.book-object::before {
+  content: '';
+  position: absolute;
+  top: 1.8%;
+  bottom: 1.8%;
+  right: -8px;
+  width: 11px;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(90deg, #fbfcf8 0 1.6px, #d4ded3 1.6px 2.8px);
+  transform: translateZ(-2px);
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.22);
+}
+
+.book-object::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5.5%;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.1) 46%, transparent);
+  pointer-events: none;
+}
+
+.book-cover-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow:
+    0 42px 70px -22px rgba(0, 0, 0, 0.78),
+    0 18px 28px -14px rgba(0, 0, 0, 0.56);
+}
+
+@media (hover: hover) {
+  .book-scene:hover .book-object {
+    transform: rotateY(-8deg) rotateX(1deg) rotateZ(-1.2deg) translateY(-6px);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.hero-stage {
+  animation: hero-stage 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 160ms;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-stage {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Progressive scroll reveals: only browsers with scroll-driven animations animate */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-view linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@keyframes reveal-view {
+  from {
+    opacity: 0.55;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

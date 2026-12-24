@@ -1,0 +1,51 @@
+{
+  "pages": {
+    "playbook": 60,
+    "vault": 28,
+    "workflows": 16,
+    "total": 104
+  },
+  "prompts": 164,
+  "previews": [
+    {
+      "src": "/images/preview/01-cover.png",
+      "label": "Cover",
+      "index": 1
+    },
+    {
+      "src": "/images/preview/02-the-prompt-is-a-brief.png",
+      "label": "Chapter 1 opener",
+      "index": 2
+    },
+    {
+      "src": "/images/preview/03-the-five-part-prompt.png",
+      "label": "Chapter 2 framework",
+      "index": 3
+    },
+    {
+      "src": "/images/preview/04-beginner-vs-hero.png",
+      "label": "Beginner vs. hero prompt",
+      "index": 4
+    },
+    {
+      "src": "/images/preview/05-prompt-lab.png",
+      "label": "Prompt lab",
+      "index": 5
+    },
+    {
+      "src": "/images/preview/06-prompt-vault.png",
+      "label": "The Prompt Vault interior",
+      "index": 6
+    },
+    {
+      "src": "/images/preview/07-workflow-deck.png",
+      "label": "The Hero Workflow Deck interior",
+      "index": 7
+    },
+    {
+      "src": "/images/preview/08-thirty-day-plan.png",
+      "label": "The 30-Day Practice Plan",
+      "index": 8
+    }
+  ]
+}

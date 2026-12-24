@@ -1,0 +1,104 @@
+import { NextResponse } from 'next/server'
+import { CHECKOUT_COOKIE_MAX_AGE, CHECKOUT_COOKIE_NAME } from '@/lib/checkout-cookie'
+import {
+  createCheckoutSession,
+  createReferenceNumber,
+  PaymongoNotConfiguredError,
+  PaymongoRequestError,
+} from '@/lib/paymongo'
+import { PRODUCT } from '@/lib/product'
+import { clientIp, rateLimit } from '@/lib/rate-limit'
+import { resolveSiteOrigin } from '@/lib/site-origin'
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+
+function json(body: unknown, init?: { status?: number; headers?: HeadersInit }) {
+  return NextResponse.json(body, {
+    status: init?.status ?? 200,
+    headers: { 'Cache-Control': 'no-store, max-age=0', ...(init?.headers ?? {}) },
+  })
+}
+
+export async function POST(request: Request) {
+  const limit = rateLimit(`checkout:${clientIp(request)}`, 10, 10 * 60 * 1000)
+  if (!limit.allowed) {
+    return json(
+      {
+        code: 'RATE_LIMITED',
+        message: 'Too many checkout attempts. Please wait a few minutes and try again.',
+      },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } },
+    )
+  }
+
+  const contentType = request.headers.get('content-type') ?? ''
+  if (!contentType.includes('application/json')) {
+    return json({ code: 'INVALID_REQUEST', message: 'Invalid request.' }, { status: 415 })
+  }
+
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return json({ code: 'INVALID_REQUEST', message: 'Invalid request.' }, { status: 400 })
+  }
+
+  const productId =
+    body && typeof body === 'object' && !Array.isArray(body)
+      ? (body as { product?: unknown }).product
+      : undefined
+
+  if (productId !== PRODUCT.id) {
+    return json({ code: 'INVALID_PRODUCT', message: 'That product is not available.' }, { status: 400 })
+  }
+
+  const origin = resolveSiteOrigin(request)
+
+  try {
+    const session = await createCheckoutSession({
+      origin,
+      reference: createReferenceNumber(),
+    })
+
+    const response = json({ checkoutUrl: session.checkoutUrl, sessionId: session.sessionId })
+    response.cookies.set({
+      name: CHECKOUT_COOKIE_NAME,
+      value: session.sessionId,
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: origin.startsWith('https://'),
+      path: '/',
+      maxAge: CHECKOUT_COOKIE_MAX_AGE,
+    })
+    return response
+  } catch (error) {
+    if (error instanceof PaymongoNotConfiguredError) {
+      const message =
+        process.env.NODE_ENV === 'development'
+          ? 'PayMongo is not connected yet. Add PAYMONGO_SECRET_KEY to enable checkout.'
+          : 'Checkout is temporarily unavailable. Please try again soon.'
+      return json({ code: 'PAYMENTS_NOT_CONFIGURED', message }, { status: 503 })
+    }
+
+    if (error instanceof PaymongoRequestError) {
+      console.error('[checkout] PayMongo request failed:', error.message)
+      return json(
+        {
+          code: 'CHECKOUT_FAILED',
+          message: 'Checkout could not be started right now. Please try again in a moment.',
+        },
+        { status: 502 },
+      )
+    }
+
+    console.error('[checkout] Unexpected error:', error instanceof Error ? error.message : 'unknown')
+    return json(
+      {
+        code: 'CHECKOUT_FAILED',
+        message: 'Checkout could not be started right now. Please try again in a moment.',
+      },
+      { status: 500 },
+    )
+  }
+}
