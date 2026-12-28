@@ -1,0 +1,897 @@
+export const BRAND = {
+  name: 'Beegoo AI',
+  imprint: 'Field Notes',
+  site: 'www.ai.beegoo.app',
+  year: 2026,
+}
+
+export const BOOKS = {
+  playbook: {
+    slug: 'playbook',
+    file: 'the-ai-hero-playbook.pdf',
+    title: 'The AI Hero Playbook',
+    shortTitle: 'The Playbook',
+    subtitle: 'From first prompt to finished work',
+    kicker: 'Field Notes 01',
+    coverLine: '8 chapters · 32 prompt labs',
+  },
+  vault: {
+    slug: 'vault',
+    file: 'the-prompt-vault.pdf',
+    title: 'The Prompt Vault',
+    shortTitle: 'The Prompt Vault',
+    subtitle: '120 ready-to-use prompts for real work',
+    kicker: 'Field Notes 02',
+    coverLine: '12 categories · 120 prompts',
+  },
+  workflows: {
+    slug: 'workflows',
+    file: 'the-hero-workflow-deck.pdf',
+    title: 'The Hero Workflow Deck',
+    shortTitle: 'The Workflow Deck',
+    subtitle: '12 repeatable workflows that do the heavy lifting',
+    kicker: 'Field Notes 03',
+    coverLine: '12 workflows · 12 starter prompts',
+  },
+}
+
+export const FIVE_PARTS = [
+  {
+    name: 'Role',
+    question: 'Who should it be right now?',
+    detail: 'Give the model a useful point of view: a careful editor, a skeptical CFO, a patient tutor. Skip it when the task is simple.',
+  },
+  {
+    name: 'Context',
+    question: 'What does it need to know?',
+    detail: 'Audience, situation, constraints, prior attempts, what is at stake. This is where most of the quality lives.',
+  },
+  {
+    name: 'Task',
+    question: 'What should it actually do?',
+    detail: 'Use one strong verb: draft, compare, diagnose, rewrite, plan, stress-test. Name the finish line.',
+  },
+  {
+    name: 'Format',
+    question: 'What should the result look like?',
+    detail: 'A table, an email under 150 words, five options, a one-page memo. Structure is a quality control tool.',
+  },
+  {
+    name: 'Guardrails',
+    question: 'What must it avoid?',
+    detail: 'No invented facts, no medical claims, no corporate filler, ask before assuming. Tell it what good does not look like.',
+  },
+]
+
+export const CHAPTERS = [
+  {
+    number: '01',
+    kicker: 'Start here',
+    title: 'The Prompt Is a Brief',
+    thesis: 'Stop hunting for magic words. Start giving clear direction.',
+    intro:
+      'Most people meet AI the way they once met a search engine: a few keywords, a hopeful press of enter, a shrug at whatever comes back. That works for finding a recipe. It does not work for producing work you would sign your name to.',
+    bigIdea: 'AI is a brilliant new hire who knows nothing about your context.',
+    essay: [
+      'Imagine handing a new freelancer the line “write me a social media post” and expecting something usable. You would not. You would tell them who the audience is, what happened this week, what the brand sounds like, what the post needs to achieve, and what it must never say.',
+      'A prompt is exactly that briefing. The model brings range, speed, and pattern recognition. You bring the situation, the standard, and the judgment. When the output feels generic, it is usually because the brief was generic.',
+      'The good news: briefing is a learnable skill, and it transfers to every tool that will ever come out. Models will change. Clear thinking will not.',
+    ],
+    notes: [
+      'Context is not extra. Context is the work.',
+      'Vague inputs produce plausible averages, not answers about your situation.',
+      'A brief can be five sentences. They just have to be the right five.',
+    ],
+    framework: {
+      title: 'Brief thinking, not prompt tricks',
+      intro: 'Before you type, answer four questions. If you can answer them for a capable freelancer, you can answer them for AI.',
+      steps: [
+        { label: 'Outcome', title: 'Name what should exist when this is done.', copy: 'A decision, a draft, a plan, a list, a script. If you cannot name the artifact, you are not ready to prompt.' },
+        { label: 'Situation', title: 'Share what is true right now.', copy: 'Who it is for, what has been tried, what is at stake, what the reader already knows. Give it the room, not the whole house.' },
+        { label: 'Edges', title: 'Set the boundaries.', copy: 'Length, tone, deadline, must-haves, no-gos. Constraints do not cramp good work; they create it.' },
+        { label: 'Shape', title: 'Ask for a specific form.', copy: '“Three options, one sentence each” beats “some ideas”. A shape lets you see the thinking and spot what is missing.' },
+      ],
+      takeaway: 'If a capable freelancer could not start from your message, the model cannot either.',
+    },
+    beginner:
+      'Write me a social media post about our new product.',
+    hero:
+      'You are a social media writer for a small skincare brand in Manila. We just launched a lightweight sunscreen for office workers who hate sticky lotion. Write three Instagram captions, each under 25 words: warm, a little witty, with one clear reason to try it. Avoid medical claims.',
+    why: [
+      'The hero prompt names the audience, the enemy, the channel, the length, and the tone.',
+      'Guardrails remove a real risk instead of hoping the model guesses right.',
+    ],
+    labIntro: 'Copy these, replace the brackets, and notice how each one asks for a usable artifact.',
+    lab: [
+      { title: 'The daily briefing', prompt: 'You are my operations lead. Here is everything on my plate today: [brain dump]. Give me a three-item priority list, the biggest risk, and one question I should answer before lunch.' },
+      { title: 'Rewrite the ask', prompt: 'Turn this vague request into a clear brief with outcome, context, constraints, and format. Flag what is still missing instead of inventing it. Request: [paste].' },
+      { title: 'The five-minute explainer', prompt: 'Explain [topic] to [audience] in 150 words. Use one concrete analogy and one real example. End with the single sentence that matters most.' },
+      { title: 'The useful first draft', prompt: 'I need to write [deliverable] for [audience]. Ask me five questions that would make the result specific. Wait for my answers, then write a first draft.' },
+    ],
+    practice: {
+      title: 'This week, brief before you prompt.',
+      intro: 'Pick one real task you would normally hand off with two sentences. Write the brief first. Then run it.',
+      checklist: [
+        'I named the artifact I want at the end.',
+        'I wrote two sentences of situation the model could not guess.',
+        'I set at least one boundary: length, tone, or a no-go.',
+        'I asked for a specific shape, not “some ideas”.',
+        'I read the first output as a draft, not a verdict.',
+      ],
+      stretch: 'Take the worst prompt you used this week and rewrite it as a five-sentence brief. Run both. Keep the difference.',
+      remember: 'Clarity is the shortcut.',
+    },
+  },
+  {
+    number: '02',
+    kicker: 'The core method',
+    title: 'The Five-Part Prompt',
+    thesis: 'A repeatable structure that turns a vague wish into a working brief.',
+    intro:
+      'You do not need a 500-word prompt every time. You need to know which parts matter for the job in front of you. Meet the five parts: Role, Context, Task, Format, Guardrails.',
+    bigIdea: 'Structure is not a cage. It is a checklist for the things your brain forgets under deadline.',
+    essay: [
+      'The five parts are not a spell. They are the five questions a strong brief answers: Who is doing this? What do they need to know? What exactly should they do? What should the result look like? What would make it wrong?',
+      'For a quick task, Context + Task may be enough. For high-stakes work, all five earn their place. The skill is not memorizing the acronym. It is noticing which part you left out when the answer disappoints you.',
+      'Try naming the missing part before you rewrite. “This answer is too generic” is usually a Context problem. “This is too long” is Format. “It made up a statistic” is Guardrails.',
+    ],
+    notes: [
+      'Role shapes point of view. Use it when perspective matters.',
+      'Context carries the most weight. When in doubt, add the situation.',
+      'Guardrails should name a real failure you have seen or expect.',
+    ],
+    framework: {
+      title: 'The five parts, in order',
+      intro: 'Build from the task outward. You can skip a part, but know why you are skipping it.',
+      steps: FIVE_PARTS.map((part, index) => ({
+        label: `0${index + 1} · ${part.name}`,
+        title: part.question,
+        copy: part.detail,
+      })),
+      takeaway: 'Context + Task + Format will beat a fancy role-play almost every time.',
+    },
+    beginner:
+      'Summarize this article.',
+    hero:
+      'You are an analyst briefing a busy founder. Read the article below and write a one-page brief: the main claim, three supporting points, one weakness in the argument, and what the founder should do next. Use plain English. If a number is missing, say so. Article: [paste].',
+    why: [
+      'The role sets a useful point of view, not a costume.',
+      'Format turns a wall of text into something a busy person can act on.',
+      'Guardrails stop the model from filling gaps with confident guesses.',
+    ],
+    labIntro: 'Notice how little changes between these prompts and how much the output improves.',
+    lab: [
+      { title: 'The one-line brief', prompt: 'Complete this sentence with one concrete example: “Act as a [role] to help [audience] achieve [outcome] by producing [format] that respects [guardrail].”' },
+      { title: 'Format first', prompt: 'I need [deliverable]. Suggest the three best formats for it, pick one, and show me the skeleton before writing any content. Context: [paste].' },
+      { title: 'Guardrail check', prompt: 'Before answering my request, list three ways you might get this wrong and how you will avoid each. Then answer. Request: [paste].' },
+      { title: 'Role with a point of view', prompt: 'Act as a skeptical editor who protects my reader’s time. Review my intro and suggest cuts that make it sharper, not just shorter. Intro: [paste].' },
+    ],
+    practice: {
+      title: 'Build your own prompt card.',
+      intro: 'Write your default version of each part for the work you do most. Keep it on a sticky note or in your notes app.',
+      checklist: [
+        'My go-to role: “You are a …”',
+        'The context I usually forget to include: …',
+        'My favorite task verbs: draft, compare, diagnose, rewrite, stress-test.',
+        'The output shape I want most often: …',
+        'My standing guardrail: “If you need a fact I did not give you, ask.”',
+      ],
+      stretch: 'Run the same task with and without a Format instruction. Save both outputs. The difference is your new default.',
+      remember: 'Five parts. Not five paragraphs.',
+    },
+  },
+  {
+    number: '03',
+    kicker: 'The conversation',
+    title: 'Talk Back to the Machine',
+    thesis: 'The first answer is a draft, not a verdict.',
+    intro:
+      'People who get extraordinary results from AI are not writing one perfect prompt. They are having a sharp conversation: asking for options, naming what is weak, supplying what is missing, and pushing for a better second draft.',
+    bigIdea: 'Treat the first output as raw material, not the final word.',
+    essay: [
+      'You would not accept the first sketch from a designer or the first paragraph from a writer. Do not accept the first answer from a model. It has no idea what “good” means in your context until you show it.',
+      'The fastest way to improve an answer is to make the next request specific. “Make it better” gives the model nothing to aim at. “The opening is too slow and the middle repeats itself; rewrite the opening and cut the repeated paragraph” gives it a target.',
+      'You can also ask the model to critique its own work. It is surprisingly good at spotting weak reasoning when you explicitly switch it from author to editor.',
+    ],
+    notes: [
+      'Critique first. Rewrite second. Polishing a weak draft wastes everyone’s time.',
+      'Ask for options when you are still deciding. Ask for one strong version when you are not.',
+      'When the model asks a good question, answer it. That is the conversation working.',
+    ],
+    framework: {
+      title: 'Four questions that improve any draft',
+      intro: 'When an output is not there yet, do not start over. Diagnose it with one of these moves.',
+      steps: [
+        { label: 'Missing', title: 'What is missing?', copy: '“What information or example would make this stronger? Ask me for it.”' },
+        { label: 'Generic', title: 'What is generic?', copy: '“Which lines could have been written about any company? Rewrite only those with the details I gave you.”' },
+        { label: 'Risky', title: 'What is risky?', copy: '“What claims here need proof, and which ones might be wrong? Mark them clearly.”' },
+        { label: 'Different', title: 'What would you do differently?', copy: '“If you had to make this 30% more useful to my reader, what would you change and why?”' },
+      ],
+      takeaway: 'Specific feedback is a second prompt. Vague dissatisfaction is just a mood.',
+    },
+    beginner:
+      'Make it better.',
+    hero:
+      'Act as a strict editor. This draft is for [audience] and the goal is [goal]. Give me the three weakest lines and why. Then rewrite only those three lines so they are more specific and more useful. Do not touch anything that already works. Draft: [paste].',
+    why: [
+      'The hero prompt names the reader and the goal, so “better” has a direction.',
+      'It limits the rewrite to the weak lines, protecting what already works.',
+    ],
+    labIntro: 'These prompts turn a one-shot request into a short, productive back-and-forth.',
+    lab: [
+      { title: 'Three drafts, one taste test', prompt: 'Give me three distinct versions of [piece]: safe, sharp, and bold. Label them, keep each under [length], and end with which one you would ship and why. Brief: [paste].' },
+      { title: 'Ask me before you answer', prompt: 'Before answering [question], ask me the three questions that would most improve your answer. Wait for my replies. Then give me a concise recommendation.' },
+      { title: 'The critique loop', prompt: 'Critique this draft as a demanding but fair editor: three strengths, three weaknesses, and one priority fix. Then rewrite only the weakest section. Draft: [paste].' },
+      { title: 'Change one variable', prompt: 'Here is an output I do not love: [paste]. Suggest five specific adjustments (tone, length, structure, audience, angle), each with a one-line example of how it would change the result.' },
+    ],
+    practice: {
+      title: 'Replace “make it better”.',
+      intro: 'For the next three AI answers you receive, respond with one specific observation and one specific request.',
+      checklist: [
+        'I named what is working before I named what is not.',
+        'I pointed to a specific line, section, or gap.',
+        'I asked for one change at a time.',
+        'I told it what “better” means for this reader.',
+        'I stopped when the output was useful, not when it was perfect.',
+      ],
+      stretch: 'Ask the model to interview you before your next big task. Answer five questions, then ask for the work.',
+      remember: 'The second prompt is where the magic lives.',
+    },
+  },
+  {
+    number: '04',
+    kicker: 'Voice and taste',
+    title: 'Make It Sound Like You',
+    thesis: 'Good writing is not just clean. It sounds like a person.',
+    intro:
+      'AI writes at the average of everything it has read. That is useful for structure and speed, and terrible for differentiation. Your voice is the deviation: the phrases you love, the detours you take, the things you refuse to say.',
+    bigIdea: 'AI defaults to the average of the internet. Your voice is the deviation.',
+    essay: [
+      'Most “make it sound professional” prompts produce the same thing: smooth, polite, and completely forgettable. If your brand voice matters, you cannot outsource it to a generic adjective. You need to show it examples.',
+      'A voice card is a small reference sheet you build once and reuse everywhere. It captures how you open, how you pace sentences, what you find funny, and which words make you cringe.',
+      'Then use AI for what it is good at: getting you to a complete draft quickly, testing three openings, and spotting the lines that drift into brochure-speak. You keep the final edit.',
+    ],
+    notes: [
+      'Three real samples beat thirty adjectives.',
+      'It is easier to recognize your voice than to describe it. Ask for options and pick.',
+      'If a line sounds like a press release, cut it. No exceptions.',
+    ],
+    framework: {
+      title: 'Build a voice card',
+      intro: 'Spend twenty minutes once. Save the card. Paste it into any writing task.',
+      steps: [
+        { label: 'Collect', title: 'Choose three pieces you actually like.', copy: 'Not your most professional writing. The writing that sounds most like you when you are at ease.' },
+        { label: 'Extract', title: 'Ask what makes them sound alike.', copy: 'Sentence length, rhythm, humor, favorite transitions, level of formality, words you never use.' },
+        { label: 'Draft', title: 'Attach the card to every writing prompt.', copy: '“Use this voice card. Keep my quirks. Mark anything that feels like a guess.”' },
+        { label: 'Edit', title: 'Read it aloud and cut one line.', copy: 'Your ear will catch what the card missed. Replace one generic sentence with something only you would say.' },
+      ],
+      takeaway: 'AI can draft in your voice. Only you can decide if it is true.',
+    },
+    beginner:
+      'Make this sound professional.',
+    hero:
+      'Use my voice card below. Rewrite this paragraph so it matches my rhythm and vocabulary, but cut anything confusing. Do not add new claims. Mark any phrase that sounds more polished than I usually write. Paragraph: [paste].',
+    why: [
+      'A voice card gives concrete patterns instead of a vague style label.',
+      '“Mark anything that sounds too polished” protects character instead of sanding it away.',
+    ],
+    labIntro: 'Use these to build and test a voice card you can reuse for email, posts, proposals, and decks.',
+    lab: [
+      { title: 'Build my voice card', prompt: 'Interview me to build a voice card: three writing samples, five voice traits, three things I never say, and three things I always do. Ask one question at a time. Samples: [paste].' },
+      { title: 'Rewrite without flattening', prompt: 'Rewrite this in my voice using the voice card below. Keep my quirks, remove only the confusing parts, and mark every place where you had to guess. Text: [paste].' },
+      { title: 'The read-aloud test', prompt: 'Read my draft as if you were hearing it aloud. Mark awkward rhythm, repeated openings, and any sentence that sounds like a brochure. Then offer a clean version. Draft: [paste].' },
+      { title: 'Voice from a sample', prompt: 'Study these three samples: [paste]. Write a [deliverable] about [topic] that matches my rhythm, vocabulary, and level of formality. Avoid words I do not use.' },
+    ],
+    practice: {
+      title: 'Write your anti-voice list.',
+      intro: 'It is faster to ban your cringe words than to describe your best style. Add to this list whenever a sentence makes you wince.',
+      checklist: [
+        'Words I never want to read in my own writing: …',
+        'A sentence that sounds like me at my best: …',
+        'One writing habit I want AI to preserve: …',
+        'One habit I want AI to help me break: …',
+        'My final test: would I say this out loud to a real person?',
+      ],
+      stretch: 'Take an old piece you love and ask what makes it work. Add the three clearest patterns to your voice card.',
+      remember: 'Clean is table stakes. You is the differentiator.',
+    },
+  },
+  {
+    number: '05',
+    kicker: 'Thinking and deciding',
+    title: 'Think Better, Decide Clearer',
+    thesis: 'Use AI to widen your view before you narrow it.',
+    intro:
+      'The most valuable use of AI is not writing faster. It is thinking more thoroughly: surfacing options you missed, spotting assumptions you did not know you were making, and pressure-testing a plan before the real world does.',
+    bigIdea: 'Ask for options, assumptions, and disconfirming evidence — not just agreement.',
+    essay: [
+      'AI is a remarkably patient thinking partner. It will generate twenty angles on a problem, steelman the argument you dislike, and ask the question you were avoiding. But it is also eager to agree. If you ask “is this a good idea?”, you will often get a compliment.',
+      'Use it to expand before you converge. Start with possibility: what else could be true? Then narrow with criteria: what matters most, what is unknown, what would change your mind?',
+      'Keep the decision. A model can summarize tradeoffs beautifully and still be wrong about your context. The point of the memo is not to outsource judgment. It is to arrive at the decision with your eyes open.',
+    ],
+    notes: [
+      'Never ask “is this good?” Ask “what would make this fail?”',
+      'Separate facts, assumptions, and predictions into three columns.',
+      'If a claim matters, verify it outside the chat. Confidence is not evidence.',
+    ],
+    framework: {
+      title: 'The decision memo',
+      intro: 'When you are circling a choice, turn it into a one-page memo you can react to.',
+      steps: [
+        { label: 'Frame', title: 'State the decision and the criteria.', copy: 'What exactly are you choosing, by when, and against which three measures?' },
+        { label: 'Expand', title: 'Generate more options than feel comfortable.', copy: 'Include do nothing, a small reversible bet, and one option that looks unlikely.' },
+        { label: 'Interrogate', title: 'List tradeoffs and unknowns.', copy: 'What does each option cost? What must be true for it to work? What evidence is missing?' },
+        { label: 'Commit', title: 'Name a recommendation and the first reversible step.', copy: 'What would you do this week, and what signal would make you change course?' },
+      ],
+      takeaway: 'A good memo makes the tradeoff visible. It does not pretend there isn’t one.',
+    },
+    beginner:
+      'Should I raise my prices?',
+    hero:
+      'I run a [type] business serving [audience]. I am considering raising my core offer from [price] to [new price] because [reason]. Build a decision memo: three options (including a smaller test), tradeoffs, what I need to know about demand and positioning, and the first reversible step. Ask for missing numbers first.',
+    why: [
+      'It replaces a yes/no question with options, evidence, and a testable next step.',
+      'The reversible step lowers the cost of being wrong.',
+    ],
+    labIntro: 'Use these when you need a thinking partner, not a cheerleader.',
+    lab: [
+      { title: 'Widen the option set', prompt: 'I am deciding [decision]. Give me five options I have not considered, including one “do nothing” and one small bet. For each: upside, downside, and the cost of being wrong.' },
+      { title: 'Assumption audit', prompt: 'Here is my plan: [paste]. List every assumption it depends on. Sort them into “must be true”, “likely true”, and “worth testing”, then suggest the cheapest test for the top three.' },
+      { title: 'Explain both sides', prompt: 'Steelman both sides of [debate] in 150 words each. Then explain what evidence would make you switch sides and which values are really in tension.' },
+      { title: 'The decision memo', prompt: 'Turn this messy situation into a one-page decision memo: options, criteria, tradeoffs, unknowns, recommendation, next step. Ask for missing facts first. Situation: [paste].' },
+    ],
+    practice: {
+      title: 'Pick one decision you are avoiding.',
+      intro: 'Give it twenty focused minutes and a real memo. Do not decide until you have read the tradeoffs twice.',
+      checklist: [
+        'I wrote the decision as a question with a deadline.',
+        'I generated at least three options, including a small test.',
+        'I separated facts from assumptions.',
+        'I named what would change my mind.',
+        'I chose a reversible next step, not a forever commitment.',
+      ],
+      stretch: 'Ask the model to argue against your favorite option for 200 words. Notice what stings; that is usually where the useful information is.',
+      remember: 'Widen, then narrow.',
+    },
+  },
+  {
+    number: '06',
+    kicker: 'From words to artifacts',
+    title: 'Turn Words into Deliverables',
+    thesis: 'The output is not the deliverable. The usable artifact is.',
+    intro:
+      'A wall of good text is still homework for the person receiving it. Heroes hand over things people can use: a clean table, a slide story, a checklist, a brief, a plan with owners. AI is very good at shaping raw thinking into those forms if you ask for the shape first.',
+    bigIdea: 'Ask for structure first. Polish inside the structure.',
+    essay: [
+      'When you ask for a deliverable, describe what the finished thing looks like, not just what it should say. “A seven-slide storyboard with one point per slide” gives the model a container. It also gives you a way to see whether the thinking holds together.',
+      'Work in three passes. First, structure: headings, columns, slide beats, sections. Check it. Second, content: fill each part with specifics. Third, polish: tighten language, check consistency, cut filler.',
+      'This is also how you avoid the uncanny “AI format” taste: every answer arrives with three sections and a conclusion. Real deliverables have the shape the job needs, not the shape the model defaults to.',
+    ],
+    notes: [
+      'If the format feels generic, change the format, not just the wording.',
+      'Tables are brilliant for comparison, planning, and finding gaps.',
+      'Always finish with an audit: what is missing, duplicated, or unsupported?',
+    ],
+    framework: {
+      title: 'Structure → content → polish',
+      intro: 'Use this order for slides, docs, tables, SOPs, and visual briefs.',
+      steps: [
+        { label: 'Shape', title: 'Choose the artifact and sketch its skeleton.', copy: 'How many slides, columns, sections, or steps? What is each one responsible for?' },
+        { label: 'Fill', title: 'Add one specific idea per section.', copy: 'Examples, numbers, evidence, edge cases. No filler sentences allowed.' },
+        { label: 'Audit', title: 'Check for gaps, duplicates, and weak links.', copy: 'Ask: which section is doing too much? What is missing for the reader to act?' },
+        { label: 'Finish', title: 'Tighten the language and the visual hierarchy.', copy: 'Shorter labels, stronger titles, one clear takeaway per page or section.' },
+      ],
+      takeaway: 'A deliverable is judged by what it lets someone do, not by how impressive it looks.',
+    },
+    beginner:
+      'Make me a presentation about our Q3 results.',
+    hero:
+      'Turn the notes below into a seven-slide storyboard for our leadership team. Each slide: a full-sentence title that makes a point, three bullets of evidence, and a visual suggestion. The story should end with a decision. Flag any slide that needs a number I have not provided. Notes: [paste].',
+    why: [
+      'A storyboard is a deliverable you can review before spending time on design.',
+      '“The story should end with a decision” gives the whole deck a job.',
+    ],
+    labIntro: 'Ask for the artifact, not the essay. Each of these produces something you can actually use.',
+    lab: [
+      { title: 'Slide storyboard', prompt: 'Turn this content into a seven-slide storyboard: one-line point per slide, three supporting bullets, and a visual suggestion. Tell me which slide is doing too much. Content: [paste].' },
+      { title: 'Table architect', prompt: 'I want to track [process] in a table. Propose the columns, three example rows, and two formulas or checks that would catch mistakes. Keep it simple enough to maintain.' },
+      { title: 'SOP from a brain dump', prompt: 'Turn these notes into an SOP a new teammate could follow: purpose, when to use, steps, examples, common mistakes, and how to know it is done. Notes: [paste].' },
+      { title: 'Image prompt director', prompt: 'Write three image prompts for [use case] in [style]. Each should specify subject, composition, lighting, palette, and what to avoid. No text in the image.' },
+    ],
+    practice: {
+      title: 'Give your next answer a shape.',
+      intro: 'Before your next prompt, write down the artifact you want to hand over: table, checklist, memo, storyboard, email, or plan.',
+      checklist: [
+        'I named the artifact in the first sentence.',
+        'I specified the number of parts: three options, five steps, seven slides.',
+        'I asked for a skeleton before the prose.',
+        'I checked the structure before polishing the words.',
+        'I ended with an audit for gaps and unsupported claims.',
+      ],
+      stretch: 'Take your last long AI answer and ask for the same content as a one-page table. Notice what becomes clearer.',
+      remember: 'Ask for the shape. Then fill it.',
+    },
+  },
+  {
+    number: '07',
+    kicker: 'Systems',
+    title: 'Build Reusable Workflows',
+    thesis: 'One good prompt saves a minute. One good workflow saves a week.',
+    intro:
+      'The jump from casual user to AI hero is not a better prompt. It is a system: a repeatable sequence you can run every week without reinventing it. A workflow turns a lucky result into a reliable one.',
+    bigIdea: 'A workflow is a checklist with a brain.',
+    essay: [
+      'Think about the tasks you repeat: weekly reports, client proposals, social posts, meeting follow-ups, research digests. Each has a trigger, inputs you gather, a few thinking steps, a quality check, and a handoff to another person or tool.',
+      'Once you can describe that sequence, you can decide which steps AI should draft, which it should critique, and which must stay human. That last part is not a limitation. It is the design.',
+      'Start smaller than feels impressive. One reliable weekly workflow beats ten half-built experiments. Then improve the step that caused the most rework.',
+    ],
+    notes: [
+      'A workflow you cannot explain in five steps is still a pile of prompts.',
+      'Save the inputs and the quality checklist, not just the prompt.',
+      'Automate only after the manual version works twice in a row.',
+    ],
+    framework: {
+      title: 'The workflow recipe',
+      intro: 'Write this down once for any repeated task. Then run it the same way every time.',
+      steps: [
+        { label: 'Trigger', title: 'When does this workflow start?', copy: 'Every Monday morning, when a client says yes, when a meeting ends. A clear trigger stops the task from living in your head.' },
+        { label: 'Inputs', title: 'What must be in front of you?', copy: 'Notes, examples, constraints, data, voice card. If an input is missing, the workflow should say so.' },
+        { label: 'Steps', title: 'What are the three to five moves?', copy: 'Draft, critique, reshape, fact-check. Name what each step produces so you know when it is done.' },
+        { label: 'Gate', title: 'What must be true before it ships?', copy: 'Accuracy checked, promises confirmed, private data removed, voice read-aloud test passed.' },
+      ],
+      takeaway: 'If it works twice, write it down. If it works five times, improve it once.',
+    },
+    beginner:
+      'Write my emails faster.',
+    hero:
+      'Help me build a reusable workflow for [recurring task]. Here is how I do it now: [describe]. Map the trigger, inputs, three to five steps, quality check, and handoff. Then tell me which steps AI should draft, which it should critique, and which must stay human.',
+    why: [
+      'It starts from a real recurring task, not an abstract wish to “use AI more”.',
+      'It explicitly assigns human judgment to the steps where errors are expensive.',
+    ],
+    labIntro: 'These prompts turn a one-off win into a repeatable system.',
+    lab: [
+      { title: 'Map my repeated task', prompt: 'I do [task] every [frequency]. Map it as a workflow: trigger, inputs, five steps, quality check, handoff. Then tell me which step is best for AI and which should stay human. Details: [paste].' },
+      { title: 'Make it reusable', prompt: 'Turn this one-off prompt into a reusable template. Replace specifics with [placeholders], add a short “before you run this” checklist, and show a filled example. Prompt: [paste].' },
+      { title: 'Chain of three', prompt: 'Build a three-step prompt chain for [outcome]: step one generates options, step two critiques them, step three produces the final. Give me the exact prompt for each step and what to paste between them.' },
+      { title: 'Workflow stress test', prompt: 'Here is my workflow: [paste]. Find three failure points, three quality checks, and one place where a human should make the final call. Then simplify it by removing one step.' },
+    ],
+    practice: {
+      title: 'Choose one task you did twice this month.',
+      intro: 'Do not automate it yet. Write the five-step recipe first, then run it manually one more time.',
+      checklist: [
+        'I named the trigger and the finish line.',
+        'I listed the inputs I always need.',
+        'I split the work into draft, critique, and finish steps.',
+        'I marked the step where a human must approve the result.',
+        'I saved the workflow somewhere I will find it next time.',
+      ],
+      stretch: 'Time yourself running the workflow next week. Compare it with the old way. Improve the slowest step, not the flashiest one.',
+      remember: 'Systems beat inspiration.',
+    },
+  },
+  {
+    number: '08',
+    kicker: 'The long game',
+    title: 'The AI Hero Operating System',
+    thesis: 'The goal is not to use AI more. It is to make better work with fewer blind spots.',
+    intro:
+      'Tools will keep changing. Models will get faster, cheaper, and more capable. The people who thrive will not be the ones with the longest prompt library. They will be the ones with taste, judgment, and a clear line between what they delegate and what they own.',
+    bigIdea: 'Heroes have taste, judgment, and a delete key.',
+    essay: [
+      'An AI hero is not someone who lets the machine decide. It is someone who uses the machine to see more options, draft faster, and test ideas harder while keeping responsibility for the final call.',
+      'That means checking what matters, protecting private information, being honest about what was assisted, and refusing to ship work that is merely impressive. It also means knowing when to close the laptop and think alone.',
+      'Your operating system is simple: brief clearly, interrogate the draft, protect what is human, and ship only what you would defend. Everything else is tooling.',
+    ],
+    notes: [
+      'Accuracy is a habit, not a feature.',
+      'Never paste what you would not want forwarded.',
+      'Disclosure builds trust. “Drafted with AI, checked by me” is a strong sentence.',
+    ],
+    framework: {
+      title: 'Before you ship',
+      intro: 'Run these five checks on any AI-assisted work that carries your name.',
+      steps: [
+        { label: 'True', title: 'Are the facts and quotes verified?', copy: 'Names, numbers, dates, links, and claims. If you cannot trace it, cut it or label it.' },
+        { label: 'Safe', title: 'Is any private or sensitive information inside?', copy: 'Client data, personal details, unreleased plans. Remove what does not belong in the tool.' },
+        { label: 'Yours', title: 'Would you defend every line?', copy: 'If a sentence feels like something you would not say, rewrite or remove it.' },
+        { label: 'Useful', title: 'Can the reader act on it?', copy: 'The point is not to sound smart. It is to make the next step obvious.' },
+        { label: 'Honest', title: 'Does it make a promise you can keep?', copy: 'Check tone, implications, and claims. Confidence is not a commitment you can afford.' },
+      ],
+      takeaway: 'The final signature is yours. Keep the judgment that makes it worth signing.',
+    },
+    beginner:
+      'Is this good?',
+    hero:
+      'Review this draft as a demanding but fair editor who protects my reputation. Score it 1–5 on accuracy risk, specificity, voice, and usefulness to [audience]. Point to the exact lines that need attention, tell me what must be verified, and suggest the single highest-leverage fix. Draft: [paste].',
+    why: [
+      'It asks for evidence and risk, not reassurance.',
+      'The score makes the weak dimension visible before you ship.',
+    ],
+    labIntro: 'Use these to keep the long game in view: judgment first, speed second.',
+    lab: [
+      { title: 'Ethics pre-flight', prompt: 'Review this use case: [paste]. Flag privacy, bias, copyright, accuracy, and disclosure risks. Ask me anything you need to know, then suggest a safer way to proceed.' },
+      { title: 'The usefulness test', prompt: 'Here is an AI-assisted draft: [paste]. Score it 1–5 on accuracy, specificity, originality, and usefulness to [audience]. Give the single highest-leverage fix.' },
+      { title: 'The 30-day plan', prompt: 'Design a 30-day AI practice plan for [role/goal]. Twenty minutes a day, four weeks, one skill per week, and a tiny deliverable each day. Keep it realistic for a busy week.' },
+      { title: 'My hero statement', prompt: 'Based on what I have learned and the work I want to do [describe], write three short operating principles I can put above my desk. Make them practical, not motivational.' },
+    ],
+    practice: {
+      title: 'Write your operating principles.',
+      intro: 'Three sentences are enough. Keep them where you will see them before you open a chat box.',
+      checklist: [
+        'I will brief clearly before I ask.',
+        'I will treat the first answer as a draft.',
+        'I will verify what matters and protect what is private.',
+        'I will never ship work I cannot defend.',
+        'I will keep my voice, even when the machine can imitate it.',
+      ],
+      stretch: 'Teach one workflow from this book to a teammate this month. Teaching is how the system sticks.',
+      remember: 'Use the tool. Keep the judgment.',
+    },
+  },
+]
+
+export const TOOLKITS = {
+  card: {
+    label: 'Toolkit 01',
+    title: 'The Five-Part Prompt Card',
+    intro: 'A pocket version for the days when you need a good answer in the next five minutes.',
+    template:
+      'Act as a [ROLE].\nContext: [SITUATION + AUDIENCE + WHAT MATTERS].\nTask: [ONE STRONG VERB + FINISH LINE].\nFormat: [SHAPE + LENGTH].\nGuardrails: [REAL RISKS + ASK BEFORE ASSUMING].',
+    combos: [
+      { name: 'Quick answer', parts: 'Context + Task + Format' },
+      { name: 'Persuasive copy', parts: 'Role + Context + Task + Format + Guardrails' },
+      { name: 'Thinking partner', parts: 'Context + Task + “ask me questions first”' },
+      { name: 'High-stakes review', parts: 'Role + Context + Task + Guardrails + critique loop' },
+      { name: 'Daily admin', parts: 'Situation + Task + tone + length' },
+    ],
+    tip: 'When an answer disappoints, name the missing part before you rewrite.',
+  },
+  loop: {
+    label: 'Toolkit 02',
+    title: 'The Hero Loop',
+    intro: 'Five moves to run whenever the work matters more than “good enough”.',
+    steps: [
+      { name: 'Brief', line: 'Set the outcome, situation, edges, and shape.', prompt: 'Help me make this brief specific before I send it: [paste].' },
+      { name: 'Draft', line: 'Ask for options or a rough first pass. Do not polish yet.', prompt: 'Give me three distinct angles for [task]. One sentence each, no full drafts.' },
+      { name: 'Interrogate', line: 'Look for gaps, weak claims, generic lines, and hidden assumptions.', prompt: 'What is missing, generic, risky, or unsupported here? [paste].' },
+      { name: 'Refine', line: 'Make one targeted change at a time, then test it against the reader.', prompt: 'Rewrite only [section] to be more [specific / useful / clear]. Keep the rest.' },
+      { name: 'Ship', line: 'Verify facts, protect private details, add your voice, sign your name.', prompt: 'Run a final pre-ship check for accuracy, privacy, voice, and usefulness. [paste].' },
+    ],
+  },
+  plan: {
+    label: 'Toolkit 03',
+    title: 'The 30-Day Practice Plan',
+    intro: 'Twenty minutes a day. One skill per week. By the end, you will have a workflow that earns its keep.',
+    weeks: [
+      {
+        week: 'Week 01',
+        title: 'Briefs',
+        focus: 'Replace keyword prompts with clear briefs.',
+        days: ['Rewrite three old prompts using the five parts.', 'Turn a vague request into a brief.', 'Ask a model to interview you before answering.', 'Use Format to turn one answer into a table.', 'Add one real guardrail to a prompt you use weekly.', 'Run a before-and-after comparison.', 'Rest or reread chapter 2.'],
+      },
+      {
+        week: 'Week 02',
+        title: 'Draft & edit',
+        focus: 'Make the conversation and your voice work together.',
+        days: ['Generate three angles for one piece of writing.', 'Run the critique loop on a real draft.', 'Build your voice card from three samples.', 'Rewrite one paragraph without flattening it.', 'Do the read-aloud test on an email.', 'Turn one long answer into a 7-slide storyboard.', 'Rest or collect your best lines.'],
+      },
+      {
+        week: 'Week 03',
+        title: 'Think & decide',
+        focus: 'Use AI to widen your view and pressure-test your plans.',
+        days: ['Run a decision memo on a real choice.', 'Do an assumption audit on a project.', 'Ask for the strongest argument against your favorite option.', 'Create a research plan for a question you care about.', 'Turn a client request into a clear scope brief.', 'Red-team an offer or plan.', 'Rest or revisit the decision that changed.'],
+      },
+      {
+        week: 'Week 04',
+        title: 'Build a workflow',
+        focus: 'Turn one repeated task into a reliable system.',
+        days: ['List tasks you repeated this month.', 'Map one as trigger, inputs, steps, gate, handoff.', 'Write the three-step prompt chain.', 'Run it once and time yourself.', 'Find the step that caused rework and improve it.', 'Write a reusable template and save it.', 'Rest, then choose your next workflow.'],
+      },
+    ],
+  },
+  checklist: {
+    label: 'Toolkit 04',
+    title: 'Before You Ship',
+    intro: 'Ten questions to ask before anything AI-assisted carries your name.',
+    items: [
+      'Every fact, number, name, and quote is verified or labeled.',
+      'No private, client, or sensitive information leaked into the tool.',
+      'The reader and the desired action are clear.',
+      'One strong idea per section, slide, or paragraph.',
+      'The opening earns the next line.',
+      'Any claim that matters has evidence or a caveat.',
+      'Promises, deadlines, and prices match what I can actually commit to.',
+      'The voice sounds like a person I know, not a brochure.',
+      'I would be comfortable defending every line in public.',
+      'The file is exported, named clearly, and checked on the device my reader will use.',
+    ],
+  },
+}
+
+export const VAULT_CATEGORIES = [
+  {
+    name: 'Writing & Editing',
+    blurb: 'Clarity, rhythm, and edits that keep your voice intact.',
+    prompts: [
+      { title: 'Tighten my draft', prompt: 'Edit the draft below for clarity and rhythm. Cut filler by 20% without changing my meaning or voice. Show the edited version, then list the three biggest changes you made. Draft: [paste].' },
+      { title: 'Find the real point', prompt: 'Read this draft and tell me the one sentence I am actually trying to say. Then rewrite the opening so that sentence appears in the first two lines. Draft: [paste].' },
+      { title: 'The plain-English pass', prompt: 'Rewrite this for a smart 15-year-old. Keep every important fact, remove jargon, and replace any word that sounds like a brochure. Text: [paste].' },
+      { title: 'Cut the throat-clearing', prompt: 'Delete the first paragraph if it only warms up. Start with the sharpest idea. Keep my tone and do not add new claims. Text: [paste].' },
+      { title: 'Headline lab', prompt: 'Give me 10 headlines for this piece: 3 curious, 3 direct, 2 contrarian, 2 softly poetic. Keep each under 9 words. No clickbait. Topic: [paste].' },
+      { title: 'Tone transplant', prompt: 'Rewrite this message in a [calm, candid, warm, sharp] tone. Keep the facts and structure. Do not add new claims. Text: [paste].' },
+      { title: 'Seam fixer', prompt: 'These paragraphs repeat the same idea and the transitions feel bumpy. Rework them into one smooth argument without losing any details. Text: [paste].' },
+      { title: 'Specificity detector', prompt: 'Highlight every vague phrase in this draft, then suggest a more specific version for each. If you need a fact I did not give you, ask instead of inventing it. Draft: [paste].' },
+      { title: 'Email that gets a reply', prompt: 'Write a [length]-word email to [person] asking for [request]. Lead with why it matters to them, make the ask easy, and give a clear next step. Context: [paste].' },
+      { title: 'Final polish', prompt: 'Proofread for grammar, consistency, and awkward phrasing. Do not make it sound more corporate. Return the clean version, then list any facts I should double-check. Text: [paste].' },
+    ],
+  },
+  {
+    name: 'Marketing & Content',
+    blurb: 'Positioning, offers, and copy that says something specific.',
+    prompts: [
+      { title: 'Positioning in one line', prompt: 'We help [audience] achieve [outcome] by [method], unlike [alternative]. Write seven one-sentence positioning statements that sound confident, not hypey. Avoid “revolutionary”, “unlock”, and “game-changing”.' },
+      { title: 'Landing page rewrite', prompt: 'Act as a conversion-focused copy editor. Rewrite this landing page section so the promise is clear in five seconds, the proof feels concrete, and the CTA says what happens next. Keep it under [word count]. Copy: [paste].' },
+      { title: 'The objection map', prompt: 'List the eight reasons [audience] might hesitate to buy [offer]. For each, write a calm one-sentence response I can use on a sales page or FAQ. Offer: [description].' },
+      { title: 'Offer builder', prompt: 'Turn my rough service into a clear offer with a name, outcome, five deliverables, three who-it-is-for bullets, three who-it-is-not-for bullets, and a risk-reversal line. Inputs: [notes].' },
+      { title: 'Email welcome sequence', prompt: 'Write a four-email welcome sequence for people who downloaded [lead magnet]. Emails: quick win, useful story, common mistake, soft invite to [offer]. Keep each under 140 words. Brand voice: [tone].' },
+      { title: 'Case study skeleton', prompt: 'Interview me like a meticulous strategist to turn a client win into a 500-word case study. Ask six questions first, one at a time. Wait for my answer before asking the next.' },
+      { title: 'Content pillar plan', prompt: 'Based on [topic] and [audience], propose four content pillars. For each, give five specific post ideas and the question each post answers. No generic “tips and tricks”.' },
+      { title: 'Ad angle matrix', prompt: 'Create a 3×3 matrix of ad angles for [product]: three human desires × three proof types. Fill each cell with a one-line hook and the creative format it suits best.' },
+      { title: 'Launch page FAQ', prompt: 'Write eight FAQs for a page selling [offer]. Answer the real worries underneath each question: price, fit, time, trust, and what happens after purchase. Tone: [tone].' },
+      { title: 'Make the benefit concrete', prompt: 'Here is a list of features: [paste]. For each, translate it into one concrete outcome the customer can picture. Then pick the three strongest benefits for the hero section.' },
+    ],
+  },
+  {
+    name: 'Social Media',
+    blurb: 'Hooks, posts, and platform-native ideas without the cringe.',
+    prompts: [
+      { title: 'Ten hooks, no cringe', prompt: 'Write 10 first lines for a post about [topic]. Mix: bold statement, honest mistake, surprising observation, short story, helpful list. No “Let’s be honest” or “Nobody talks about this”. Audience: [describe].' },
+      { title: 'Turn one idea into a week', prompt: 'Turn this idea into seven short posts for [platform], one for each day. Each should stand alone, teach one thing, and end with a real question or action. Idea: [paste].' },
+      { title: 'The carousel skeleton', prompt: 'Create a seven-slide carousel outline about [topic]. Slide 1: promise. Slides 2–5: one step each with a concrete example. Slide 6: common mistake. Slide 7: recap and CTA. Keep each slide under 25 words.' },
+      { title: 'Story with a spine', prompt: 'Help me tell this story in 120 words: [rough story]. Use desire, obstacle, turning point, lesson. No fake drama and no moralizing last line. End with the insight, not a greeting.' },
+      { title: 'Boring-but-useful post', prompt: 'Write a short post sharing a practical lesson from [experience]. Make it useful in the first two lines, specific in the middle, and modest in the close. No hustle-culture language.' },
+      { title: 'Comment reply generator', prompt: 'Here is a comment: [paste]. Write three reply options: one warm and brief, one helpful and detailed, one that politely handles a disagreement. Match this voice: [paste sample].' },
+      { title: 'Platform translator', prompt: 'Take this post written for [platform A] and adapt it for [platform B]. Keep the core insight and change the pacing, length, and formatting for the new platform. Post: [paste].' },
+      { title: 'Personal brand bio', prompt: 'Write three versions of a 150-character bio for [name], who helps [audience] with [outcome]. Styles: plain and credible, quietly witty, editorial. Avoid buzzwords.' },
+      { title: 'The 30-second script', prompt: 'Write a 30-second talking-head script about [single tip]. Structure: hook (3s), why it matters (5s), one concrete example (12s), takeaway (7s), CTA (3s). Use spoken language.' },
+      { title: 'Audit my last five posts', prompt: 'Here are five posts: [paste]. Score each from 1–5 on clarity, specificity, hook strength, and usefulness. Give one fix per post, then name the pattern I should change first.' },
+    ],
+  },
+  {
+    name: 'Sales & Client Work',
+    blurb: 'Discovery, proposals, follow-ups, and calm boundaries.',
+    prompts: [
+      { title: 'Discovery call questions', prompt: 'I sell [offer] to [client type]. Write 12 discovery questions that uncover their real priority, current workaround, decision process, and what happens if they do nothing. Avoid leading questions.' },
+      { title: 'Proposal in plain English', prompt: 'Turn these notes into a one-page proposal: problem, outcome, scope, timeline, investment, what I need from the client, next step. Keep it human and free of corporate padding. Notes: [paste].' },
+      { title: 'Follow-up without chasing', prompt: 'Write a short follow-up to a client who went quiet after [stage]. Be warm, specific, and low-pressure. Give them an easy yes, no, or later. Include one useful nudge. Context: [paste].' },
+      { title: 'Scope creep shield', prompt: 'Write a polite reply to a client request that is outside our agreed scope. Acknowledge the idea, clarify what is included, and offer two paths: add it with a change order or park it for phase two. Request: [paste].' },
+      { title: 'Objection roleplay', prompt: 'Roleplay as a skeptical [client type] evaluating my offer: [offer]. Raise one realistic objection at a time. After each of my replies, tell me what landed and what sounded defensive. Start with the biggest objection.' },
+      { title: 'Cold email that feels human', prompt: 'Write a 90-word cold email to [role] at [company type]. Reference a likely priority for their business, offer one specific idea, and ask for a short conversation. No flattery and no fake familiarity. My offer: [paste].' },
+      { title: 'Client onboarding note', prompt: 'Draft a welcome email after a client says yes to [offer]. Include what happens next, what I need from them, expected timeline, and how we will communicate. Tone: calm and organized.' },
+      { title: 'Testimonial interview', prompt: 'Write seven questions to ask a happy client so their testimonial sounds specific and believable instead of generic. Focus on before, during, after, and the moment they felt it was working.' },
+      { title: 'Win-back message', prompt: 'Write a 70-word win-back note to past clients who bought [offer] six or more months ago. Lead with something useful, not a discount. Offer one clear next step. I can mention: [new update].' },
+      { title: 'Pricing conversation', prompt: 'Help me practice saying my price without apologizing. Write a calm four-sentence script for quoting [price] for [offer], then three responses if they say it is too high. No manipulative tactics.' },
+    ],
+  },
+  {
+    name: 'Research & Learning',
+    blurb: 'Understand faster, question harder, remember more.',
+    prompts: [
+      { title: 'Explain it at three depths', prompt: 'Explain [concept] three ways: to a curious 12-year-old, to a smart colleague outside my field, and to a specialist. End with three questions I should ask to go deeper.' },
+      { title: 'The 80/20 briefing', prompt: 'Give me a rigorous briefing on [topic]: the core idea, why it matters, five key facts, the main debate, and what is genuinely uncertain. Mark anything you are not confident about instead of guessing.' },
+      { title: 'Source comparison', prompt: 'Compare these sources on [question]: [paste summaries or excerpts]. Build a table of agreements, disagreements, and what each source leaves out. Finish with what I should verify next.' },
+      { title: 'Learn from my notes', prompt: 'Turn these messy notes into a study guide: eight key ideas, five likely interview or exam questions, and a 10-question self-quiz with answers at the end. Notes: [paste].' },
+      { title: 'Devil’s advocate', prompt: 'Steelman the strongest argument against this claim: [claim]. Then state the strongest reply. Point out any hidden assumption both sides share.' },
+      { title: 'Meeting prep brief', prompt: 'Prepare me for a meeting about [topic] with [person/team]. Give me the five likeliest questions, three facts I should know, two gaps to ask about, and a one-sentence opening.' },
+      { title: 'Research plan', prompt: 'I need to make a decision about [decision]. Create a five-step research plan: questions, best source types, how to spot weak evidence, and what would change my mind. Avoid social media hot takes.' },
+      { title: 'Jargon decoder', prompt: 'Translate these terms into plain English and show how they connect: [terms]. Then write a 60-word summary I could use to explain the topic to my team.' },
+      { title: 'Spot the weak argument', prompt: 'Read my argument: [paste]. Identify the claim, the evidence, and the assumptions holding it together. Tell me the weakest link and ask one question that would strengthen it.' },
+      { title: 'Teach it back to me', prompt: 'I will explain [topic] in my own words. Then ask me three questions that test whether I actually understand it, correct any mistakes gently, and give me a better two-sentence explanation. My explanation: [paste].' },
+    ],
+  },
+  {
+    name: 'Planning & Productivity',
+    blurb: 'Turn a full head into a doable week.',
+    prompts: [
+      { title: 'Weekly reset', prompt: 'Help me plan my week. Ask for my top three outcomes, fixed commitments, energy levels, and one thing to protect. Then build a realistic day-by-day plan with buffers. Do not schedule every hour.' },
+      { title: 'The three-task day', prompt: 'Here is my task list: [paste]. Pick the three tasks that would make today a win, explain why, and suggest what to ignore or delay. Consider deadlines and dependencies.' },
+      { title: 'Project kickoff map', prompt: 'Turn this project into a one-page plan: outcome, success measure, milestones, dependencies, risks, and next three actions. Flag anything vague instead of inventing details. Project: [paste].' },
+      { title: 'Meeting notes to actions', prompt: 'Read these meeting notes: [paste]. Extract decisions, action items with owners and deadlines, open questions, and a five-bullet recap I can send to the group. Mark anything unclear as TBD.' },
+      { title: 'Break the bottleneck', prompt: 'I am stuck on [task] because [reason]. Give me five ways to make it easier to start, from reducing scope to changing the order. Then recommend one and write the first 15-minute action.' },
+      { title: 'The polite no', prompt: 'Write a warm, clear reply declining [request] because [reason]. Protect the relationship, avoid over-explaining, and offer one alternative if appropriate. Context: [paste].' },
+      { title: 'Routine designer', prompt: 'Design a simple [morning/weekly/shutdown] routine around these constraints: [paste]. Keep it to four steps max, 20 minutes total, and include a fallback for messy days.' },
+      { title: 'Someday list triage', prompt: 'Here are 20 things I said I would do someday: [paste]. Group them into Now, Next, Not now, and Drop. For each “Now”, give the smallest next step. Be honest about what I should drop.' },
+      { title: 'Prep for a hard conversation', prompt: 'Help me prepare for a conversation with [person] about [issue]. Clarify my goal, separate facts from my interpretation, draft three opening lines, and list two questions I should ask before responding.' },
+      { title: 'Monthly review', prompt: 'Ask me six reflective questions about the past month, one at a time. Then help me turn my answers into three lessons, two changes, and one experiment for next month. Wait for each answer.' },
+    ],
+  },
+  {
+    name: 'Business Strategy',
+    blurb: 'Sharper bets, clearer positioning, fewer blind spots.',
+    prompts: [
+      { title: 'Find the constraint', prompt: 'Here is how my business works: [describe]. Find the biggest constraint on growth right now. Explain your reasoning, list three signs I should track, and give five ways to relieve it ranked by effort and impact.' },
+      { title: 'Five strategic bets', prompt: 'Based on this context: [paste], propose five strategic bets for the next 90 days. For each: the bet, why now, what it costs, the leading indicator, and the first test.' },
+      { title: 'One-page strategy', prompt: 'Turn my rambling strategy notes into a one-page plan: where we play, how we win, what we will not do, three priorities, and how we will know it is working. Notes: [paste].' },
+      { title: 'Pricing ladder', prompt: 'Design three tiers for [offer] serving [audience]. Give each tier a clear buyer, outcome, four deliverables, and a price band based on [currency/range]. Make the differences obvious, not padded.' },
+      { title: 'New offer stress test', prompt: 'Red-team this offer: [paste]. Identify who it is really for, what is confusing, what sounds like work for the buyer, and the three claims I need proof for. Then rewrite the promise in one sentence.' },
+      { title: 'Competitor gap map', prompt: 'Compare these competitors: [paste]. Make a table of who they serve, their promise, pricing model, strengths, and what they ignore. Then suggest three positioning gaps I could credibly own.' },
+      { title: 'Partnership pitch', prompt: 'Write a 120-word partnership pitch to [company] proposing [idea]. Lead with what they get, make the collaboration concrete, and end with a small first step. Context: [paste].' },
+      { title: 'Quarterly priorities', prompt: 'Here are our goals and current projects: [paste]. Choose three priorities for the quarter and list what we should pause or say no to. Show the tradeoff in one sentence for each cut.' },
+      { title: 'Messaging hierarchy', prompt: 'Build a messaging hierarchy for [brand]: one big promise, three supporting pillars, proof for each, and a reason to believe. Keep it free of adjectives any competitor could claim.' },
+      { title: 'Pre-mortem', prompt: 'It is six months from now and [project] failed. Write the eight most plausible reasons, from most to least likely. For the top four, give an early warning sign and a prevention action.' },
+    ],
+  },
+  {
+    name: 'Money & Numbers',
+    blurb: 'Plain-language planning for prices, cash, and tradeoffs.',
+    prompts: [
+      { title: 'Break-even in plain English', prompt: 'Help me understand the break-even point for [offer]. List the inputs you need, show the formula, and explain what the result means in plain language. Do not assume numbers I have not given. Details: [paste].' },
+      { title: 'Cash flow questions', prompt: 'Here is my monthly income and expenses: [paste]. Build a simple table of inflows, outflows, and surplus. Point out five questions I should answer before making a spending decision. Do not give investment advice.' },
+      { title: 'Price increase letter', prompt: 'Write an email to existing clients about a price change for [service], effective [date]. Be direct, explain the value added since they joined, and state what stays the same. Details: [paste].' },
+      { title: 'Quote builder', prompt: 'Turn these project notes into a clean quote: scope, assumptions, deliverables, timeline, price, payment terms, and exclusions. Flag anything I should clarify before sending. Notes: [paste].' },
+      { title: 'Expense detective', prompt: 'Here are my last 30 expenses: [paste]. Group them by purpose, highlight recurring costs, and identify five categories to question. Suggest three questions to ask before cutting anything.' },
+      { title: 'Invoice chaser', prompt: 'Write a polite payment reminder for an invoice that is [number] days overdue. Restate the invoice details, make paying easy, and ask for a specific date. Keep it to 80 words or fewer. Details: [paste].' },
+      { title: 'Unit economics check', prompt: 'Help me calculate the unit economics for [offer]. Tell me which numbers you need, then walk through contribution margin, acquisition cost, and payback in plain steps. Known numbers: [paste].' },
+      { title: 'Scenario planner', prompt: 'Model three scenarios for [decision]: cautious, expected, ambitious. Show the assumptions behind each and the one variable that matters most. Keep the math simple and visible. Details: [paste].' },
+      { title: 'Subscription audit', prompt: 'Here are the tools I pay for: [paste]. Group them by job, flag overlap, estimate the cost of keeping each, and suggest what to cancel, downgrade, or keep. Ask about usage before recommending cuts.' },
+      { title: 'Profit-first split', prompt: 'I want a simple split of monthly revenue for taxes, owner pay, operating costs, and growth. Ask for my usual numbers, then propose percentages and explain the tradeoffs. This is general planning, not financial advice.' },
+    ],
+  },
+  {
+    name: 'Customer Support',
+    blurb: 'Calm, clear replies that solve the real problem.',
+    prompts: [
+      { title: 'Turn anger into a next step', prompt: 'A customer wrote: [paste]. Write a reply that acknowledges the specific problem, avoids excuses, states what happens next, and gives a realistic timeframe. Do not promise anything I have not confirmed. My plan: [paste].' },
+      { title: 'The unclear request', prompt: 'Help me reply to this customer message without guessing: [paste]. Write a short reply that confirms what I understood, asks up to three clarifying questions, and tells them what happens next.' },
+      { title: 'Bad news, kindly', prompt: 'Write a message telling a customer [bad news]. Lead with the decision, explain briefly without blame, offer any available alternative, and end with what they should do next. Context: [paste].' },
+      { title: 'Refund reply', prompt: 'Draft a reply to a refund request: [paste]. Be respectful and unambiguous. State whether the request is approved or under review, what happens next, and when. Follow this policy: [paste].' },
+      { title: 'Help center article', prompt: 'Turn this internal answer into a customer help article: [paste]. Use a clear title, who it is for, numbered steps, and a troubleshooting section for the three most likely failures.' },
+      { title: 'Support macro pack', prompt: 'Write five response templates for [situation]: greeting, acknowledgment, request for details, resolution, and follow-up. Keep each under 90 words, warm, and free of robotic phrases.' },
+      { title: 'Escalation summary', prompt: 'Turn this messy thread into an escalation brief for the [team/manager]: customer impact, timeline, what has been tried, current blocker, and the exact decision needed. Thread: [paste].' },
+      { title: 'Feature request reply', prompt: 'Write a reply to a customer requesting [feature]. Thank them for the context, say what we are doing now, be honest about uncertainty, and tell them how we will update them. Do not imply a roadmap commitment.' },
+      { title: 'Review response', prompt: 'Write a public response to this review: [paste]. If it is positive, be specific and brief. If it is negative, acknowledge the experience, avoid arguing, and invite a private follow-up. Do not sound scripted.' },
+      { title: 'Tone checker', prompt: 'Review my draft support reply: [paste]. Flag anything that sounds defensive, dismissive, over-promising, or unclear. Rewrite it to be calm, direct, and helpful, and list the three biggest changes.' },
+    ],
+  },
+  {
+    name: 'Coding & No-Code',
+    blurb: 'Build, debug, and automate with fewer silent surprises.',
+    prompts: [
+      { title: 'Explain this code', prompt: 'Explain what this code does in plain English, then line by line. Call out any bug risks, hidden assumptions, and three tests I should add. Code: [paste].' },
+      { title: 'Build it in small steps', prompt: 'I want to build [feature] with [stack/tool]. I am a [beginner/intermediate]. Break it into small steps, define “done” for each, and tell me what to check before moving on. Do not write the whole app at once.' },
+      { title: 'Debugging partner', prompt: 'Help me debug this. Ask for the exact error, what I expected, what happened, and what changed recently. Then give the three most likely causes and one quick test for each. Do not guess silently. Context: [paste].' },
+      { title: 'Spreadsheet formula helper', prompt: 'I use [Excel/Google Sheets]. I have these columns: [describe]. I want to [goal]. Give me the formula, explain each part in one line, and list two common mistakes to avoid.' },
+      { title: 'Automation blueprint', prompt: 'I want to automate [task] using [tool]. Map the trigger, inputs, steps, outputs, and failure points. Then suggest the simplest version I can build this week, without add-ons.' },
+      { title: 'Code review, kindly', prompt: 'Review this code for readability, correctness, and edge cases. Group feedback into “must fix” and “nice to have”, and show a corrected snippet only where it matters. Code: [paste].' },
+      { title: 'SQL in plain words', prompt: 'Write a [Postgres/MySQL] query for this question: [question]. Assume tables [schema]. Explain the logic in plain English and point out any assumption that could change the result.' },
+      { title: 'Regex with guardrails', prompt: 'Write a regex for [pattern] in [language]. Explain each part, give five matching and five non-matching examples, and warn me if a regex is the wrong tool for this job.' },
+      { title: 'No-code workflow audit', prompt: 'Here is my [tool] automation: [describe steps]. Find three ways it could silently fail, add error handling or notifications, and tell me what to log so I can debug it later.' },
+      { title: 'Tech choice memo', prompt: 'I am choosing between [option A] and [option B] for [use case]. Ask five questions about my constraints, then produce a short decision memo with a recommendation, tradeoffs, and what would change your mind.' },
+    ],
+  },
+  {
+    name: 'Career & Interviews',
+    blurb: 'Tell your story clearly and ask for what you are worth.',
+    prompts: [
+      { title: 'Résumé rewrite', prompt: 'Rewrite these five résumé bullets so each shows action, method, and measurable result. Remove generic phrases and keep my facts accurate. If a metric is missing, ask for one instead of inventing it. Bullets: [paste].' },
+      { title: 'Tell me about yourself', prompt: 'Write a 90-second interview answer for “Tell me about yourself” using my background: [paste]. Connect my past, the role I want [role], and why this company [company]. Sound confident, not rehearsed.' },
+      { title: 'STAR story bank', prompt: 'Help me turn my experience at [role/company] into five STAR stories: leadership, conflict, failure, ambiguity, and impact. Use my notes [paste], keep each under 150 words, and end with the lesson.' },
+      { title: 'Interview prep brief', prompt: 'I am interviewing for [role] at [company]. Build a prep brief: likely themes, eight questions I should prepare for, five smart questions to ask, and three parts of my experience to emphasize. Job description: [paste].' },
+      { title: 'Thank-you note', prompt: 'Write a short post-interview email for [role]. Mention one specific thing we discussed, connect it to a strength I showed, and keep it under 100 words. Notes from the conversation: [paste].' },
+      { title: 'Negotiation script', prompt: 'Help me ask for [raise/rate/offer] of [number]. Write a calm opening script, three responses to pushback, and the minimum I should accept. Focus on value and market data I should verify. Context: [paste].' },
+      { title: 'LinkedIn headline', prompt: 'Write five LinkedIn headline options for [name], who helps [audience] with [outcome]. Use plain language, keep each under 120 characters, and avoid “guru”, “ninja”, and “visionary”.' },
+      { title: 'Portfolio case study', prompt: 'Turn this project into a portfolio case study: context, problem, my role, constraints, process, decisions, outcome, and what I would do differently. Keep it specific and skip agency-speak. Notes: [paste].' },
+      { title: 'Feedback request', prompt: 'Write a short message to [manager/mentor] asking for feedback on my work in [area]. Make it easy for them to answer by suggesting three specific questions. Context: [paste].' },
+      { title: 'Career pivot map', prompt: 'I am moving from [current role] to [target role]. Map my transferable strengths, five skill gaps to close, three portfolio pieces that would prove fit, and a 30-day action plan. Background: [paste].' },
+    ],
+  },
+  {
+    name: 'Everyday Life & Admin',
+    blurb: 'Less friction for the real life behind the work.',
+    prompts: [
+      { title: 'Trip skeleton', prompt: 'Plan a [number]-day trip to [destination] for [travelers] with a budget of [amount]. Ask me about pace, must-sees, and constraints first. Then give a day-by-day outline with one backup option per day and a packing list.' },
+      { title: 'Meal plan from my fridge', prompt: 'Here is what I have: [ingredients]. Suggest five simple meals I can make this week, list the missing ingredients, and arrange a rough prep order so nothing spoils. Preferences: [diet/time].' },
+      { title: 'Bill or subscription letter', prompt: 'Help me write a polite email asking [company] to review an incorrect charge on my bill. Include the facts, the outcome I want, and a deadline for reply. Details: [paste].' },
+      { title: 'Event checklist', prompt: 'Plan a [type of event] for [number] people on [date]. Build a checklist from four weeks out to the day after, including budget lines, roles, and the three most likely things to go wrong.' },
+      { title: 'Difficult message to a friend', prompt: 'Help me write a kind, honest message to a friend about [issue]. I want to be clear without blaming them. Ask me two questions first if you need more context. My rough thoughts: [paste].' },
+      { title: 'Home project plan', prompt: 'I want to [home project] with a budget of [amount] and [time available]. Break it into phases, list tools and materials, flag safety or permit questions, and propose the first three steps.' },
+      { title: 'Gift idea generator', prompt: 'Suggest 10 thoughtful gifts for [person] who loves [interests] and dislikes [dislikes], around [budget]. For each, add a one-line reason and whether it can be bought locally or online.' },
+      { title: 'Read this form for me', prompt: 'Explain this form in plain English: [paste]. Tell me what they are asking, what information I need to prepare, and any deadlines or penalties I should notice. Do not give legal advice; flag where I should ask an expert.' },
+      { title: 'Weekly family check-in', prompt: 'Help me plan a 20-minute family check-in. Create a simple agenda, five light questions for [ages/roles], and a way to capture decisions without it feeling like a chore.' },
+      { title: 'Decision helper for two options', prompt: 'I am choosing between [option A] and [option B] for [decision]. Ask me five questions that get at what I actually value, then lay out the tradeoffs side by side and tell me which questions I still need to answer.' },
+    ],
+  },
+]
+
+export const WORKFLOWS = [
+  {
+    title: 'The Blank Page Killer',
+    when: 'You have notes, a deadline, and no first sentence.',
+    steps: ['Brain-dump ten messy lines.', 'Ask for three possible angles.', 'Choose one and request a rough draft.', 'Rewrite only the opening and close.'],
+    starter: 'I need to write [deliverable] for [audience]. Here are my messy notes: [paste]. Give me three possible angles, and for each, a one-sentence promise. Do not write the full draft yet.',
+    heroMove: 'Choose the angle that scares you a little. It is usually the most specific one.',
+  },
+  {
+    title: 'The Research Digest',
+    when: 'You have three to five sources and need to think clearly.',
+    steps: ['Paste excerpts with source labels.', 'Ask for agreements and conflicts.', 'Separate facts from interpretations.', 'List what to verify next.'],
+    starter: 'Compare these excerpts on [question]. Make a table of claims, source, agreement or conflict, and confidence. Then list five facts I should verify independently. Sources: [paste].',
+    heroMove: 'Ask for the exact sentence behind each key claim.',
+  },
+  {
+    title: 'The Client Brief Decoder',
+    when: 'A client sends a long, fuzzy request.',
+    steps: ['Paste the message.', 'Extract goal, audience, and success test.', 'Surface ambiguities.', 'Draft a confirmation email.'],
+    starter: 'Read this client message: [paste]. Extract the stated goal, the real outcome they likely want, deliverables, deadlines, and ambiguity. Then draft five clarifying questions I can send.',
+    heroMove: 'Send the questions before you send a price. Scope confusion is expensive.',
+  },
+  {
+    title: 'The Content Repurposing Engine',
+    when: 'You have one good idea and need a week of posts.',
+    steps: ['Clarify the one core insight.', 'Pick four formats.', 'Adapt for each platform.', 'Audit hooks and calls to action.'],
+    starter: 'Here is one idea: [paste]. Turn it into eight assets: three short posts, two carousel outlines, one email, one video script, one visual quote. Keep one core insight across all of them.',
+    heroMove: 'Make the email the source essay. Everything else becomes a sharper cut of it.',
+  },
+  {
+    title: 'The Meeting-to-Action Converter',
+    when: 'Notes are long and follow-through usually slips.',
+    steps: ['Paste raw notes.', 'Separate decisions, actions, and questions.', 'Assign owners and dates.', 'Send a five-line recap.'],
+    starter: 'Turn these meeting notes into decisions, actions with owner and deadline, open questions, and a five-bullet recap email. Mark anything unclear as TBD. Notes: [paste].',
+    heroMove: 'Read the action list aloud before ending the meeting and fix it live.',
+  },
+  {
+    title: 'The Offer Stress-Test',
+    when: 'You are about to sell something new or change a price.',
+    steps: ['Describe buyer, outcome, and price.', 'Ask for objections and confusion.', 'Find evidence gaps.', 'Rewrite the promise.'],
+    starter: 'Red-team this offer: [paste]. Who is it really for? What sounds like work? Which three claims need proof? Then rewrite the promise in one sentence without hype.',
+    heroMove: 'Send the one-sentence promise to one real buyer. If they ask what it means, rewrite it.',
+  },
+  {
+    title: 'The Decision Memo',
+    when: 'You are choosing between options and going in circles.',
+    steps: ['State the decision and criteria.', 'Generate options and tradeoffs.', 'Name what is unknown.', 'Write a five-line memo.'],
+    starter: 'I am deciding [decision]. The criteria are [criteria]. Build a decision memo: options, tradeoffs, unknown facts, a recommendation, and the first reversible step. Ask me for missing numbers first.',
+    heroMove: 'Write down what would make you change your mind before you choose.',
+  },
+  {
+    title: 'The Voice Clone',
+    when: 'Your drafts sound smart but not like you.',
+    steps: ['Collect three real writing samples.', 'Extract voice traits.', 'Draft with the voice card.', 'Do a human edit pass.'],
+    starter: 'Analyze these three writing samples and build my voice card: rhythm, favorite moves, formality, vocabulary, what I never say. Then draft [deliverable] in that voice. Samples: [paste].',
+    heroMove: 'Read the final version aloud. Any sentence you would not say to a friend gets cut.',
+  },
+  {
+    title: 'The Slide Storyboard',
+    when: 'You need slides that argue, not just decorate.',
+    steps: ['Write the one-sentence takeaway.', 'Outline five to seven slide beats.', 'Attach evidence to each slide.', 'Design only after the story works.'],
+    starter: 'Here is the content: [paste]. Build a seven-slide storyboard: slide title as a full sentence, three bullets of evidence, and a visual idea. Tell me which slide carries the argument.',
+    heroMove: 'Read only the slide titles in order. If they do not tell the whole story, fix them before touching design.',
+  },
+  {
+    title: 'The Data Storyteller',
+    when: 'You have a table and need the so-what.',
+    steps: ['Paste the table and context.', 'Ask for patterns and caveats.', 'Pick three headline insights.', 'Write the narrative.'],
+    starter: 'Here is my data: [paste]. Find five patterns, separate signal from noise, name the caveats, and write three headline insights in plain English. Do not invent numbers.',
+    heroMove: 'For every insight, ask: compared with what? Without a baseline, it is just a number.',
+  },
+  {
+    title: 'The Support Reply Desk',
+    when: 'Your inbox is full and every reply needs care.',
+    steps: ['Paste message and confirmed facts.', 'Classify: answer, clarify, or escalate.', 'Draft with tone rules.', 'Human-check every promise.'],
+    starter: 'Draft a reply to this customer: [paste]. Use the facts I provide: [facts]. Acknowledge the specific issue, answer clearly, state next steps and timing. Do not promise anything unconfirmed.',
+    heroMove: 'Never let AI decide money, policy exceptions, or timelines. It drafts; you commit.',
+  },
+  {
+    title: 'The Weekly AI Ops Review',
+    when: 'You want AI to save time, not add another hobby.',
+    steps: ['List tasks you used AI for this week.', 'Mark time saved and time lost.', 'Keep, fix, or kill each one.', 'Pick one workflow to improve.'],
+    starter: 'Here is what I used AI for this week: [paste]. Classify each as keep, fix, or kill based on time saved, quality, and risk. Then pick one workflow to improve and suggest the smallest change.',
+    heroMove: 'Kill one AI habit that impresses you but does not move the work.',
+  },
+]
+
+export const TOTAL_PROMPTS =
+  CHAPTERS.reduce((sum, chapter) => sum + chapter.lab.length, 0) +
+  VAULT_CATEGORIES.reduce((sum, category) => sum + category.prompts.length, 0) +
+  WORKFLOWS.length
