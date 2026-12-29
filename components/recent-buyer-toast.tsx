@@ -44,6 +44,23 @@ function shuffle<T>(arr: T[]): T[] {
   return a
 }
 
+const COLORS = [
+  { bg: 'bg-violet-100',  text: 'text-violet-700',  ring: 'border-violet-200',  shield: 'text-violet-500' },
+  { bg: 'bg-rose-100',    text: 'text-rose-700',    ring: 'border-rose-200',    shield: 'text-rose-500' },
+  { bg: 'bg-amber-100',   text: 'text-amber-700',   ring: 'border-amber-200',   shield: 'text-amber-500' },
+  { bg: 'bg-emerald-100', text: 'text-emerald-700', ring: 'border-emerald-200', shield: 'text-emerald-500' },
+  { bg: 'bg-sky-100',     text: 'text-sky-700',     ring: 'border-sky-200',     shield: 'text-sky-500' },
+  { bg: 'bg-pink-100',    text: 'text-pink-700',    ring: 'border-pink-200',    shield: 'text-pink-500' },
+  { bg: 'bg-indigo-100',  text: 'text-indigo-700',  ring: 'border-indigo-200',  shield: 'text-indigo-500' },
+  { bg: 'bg-orange-100',  text: 'text-orange-700',  ring: 'border-orange-200',  shield: 'text-orange-500' },
+]
+
+function pickColor(initials: string) {
+  let hash = 0
+  for (let i = 0; i < initials.length; i++) hash = initials.charCodeAt(i) + ((hash << 5) - hash)
+  return COLORS[Math.abs(hash) % COLORS.length]
+}
+
 const SHOW_DELAY = 4_000   // wait 4s before first toast
 const VISIBLE_MS = 5_000   // show each toast for 5s
 const INTERVAL_MS = 9_000  // new toast every 9s
@@ -87,11 +104,11 @@ export function RecentBuyerToast() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-ink/10 bg-paper/95 backdrop-blur-md shadow-[0_8px_32px_-8px_rgba(16,36,29,0.25)] px-4 py-3 max-w-[280px] sm:max-w-[300px]"
+            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border bg-paper/95 backdrop-blur-md shadow-[0_8px_32px_-8px_rgba(16,36,29,0.25)] px-4 py-3 max-w-[280px] sm:max-w-[300px] ${pickColor(current.initials).ring}`}
           >
             {/* Avatar */}
-            <div className="size-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-              <span className="text-xs font-bold text-primary">{current.initials}</span>
+            <div className={`size-9 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pickColor(current.initials).bg}`}>
+              <span className={`text-xs font-bold ${pickColor(current.initials).text}`}>{current.initials}</span>
             </div>
 
             {/* Text */}
@@ -105,8 +122,8 @@ export function RecentBuyerToast() {
               </p>
               <p className="text-[0.65rem] text-muted-foreground mt-0.5">{current.phone}</p>
               <div className="flex items-center gap-1 mt-1.5">
-                <ShieldCheck className="size-3 text-primary shrink-0" aria-hidden />
-                <span className="text-[0.62rem] text-primary font-medium">{current.ago}</span>
+                <ShieldCheck className={`size-3 shrink-0 ${pickColor(current.initials).shield}`} aria-hidden />
+                <span className={`text-[0.62rem] font-medium ${pickColor(current.initials).shield}`}>{current.ago}</span>
               </div>
             </div>
           </motion.div>
