@@ -42,8 +42,7 @@ export function Hero() {
           </motion.h1>
 
           <motion.p {...rise(0.16)} className="mt-5 max-w-[32rem] text-[1.05rem] leading-relaxed text-muted-foreground sm:text-lg">
-            Five focused ebooks on using AI — from your first great prompt to full repeatable
-            workflows. Buy one or save big with the complete bundle.
+            Mula sa basic hanggang advanced techniques, matututunan mo kung paano gumawa ng powerful prompts, makatipid ng oras, mapabilis ang trabaho, at makabuo ng professional-quality outputs gamit ang AI.
           </motion.p>
 
           {/* Stats row */}
