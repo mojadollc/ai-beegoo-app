@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, FormEvent } from 'react'
+import { useState, FormEvent, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
 type ProductFile = { id: string; title: string; filename: string; pages: number; label: string }
@@ -64,6 +64,8 @@ export default function ProductForm({ initial }: { initial?: ProductFormData }) 
   const isEdit = !!initial
 
   return (
+    <>
+
     <div className="p-6 max-w-2xl mx-auto">
       <div className="mb-6">
         <h1 className="text-xl font-bold text-white">{isEdit ? 'Edit Product' : 'New Product'}</h1>
@@ -123,13 +125,8 @@ export default function ProductForm({ initial }: { initial?: ProductFormData }) 
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1">Cover Image Path</label>
-            <input
-              value={form.cover}
-              onChange={(e) => set('cover', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="/images/books/playbook-cover.png"
-            />
+            <label className="block text-xs font-medium text-gray-400 mb-1">Cover Image</label>
+            <CoverUpload value={form.cover} onChange={(url) => set('cover', url)} />
           </div>
         </section>
 
@@ -204,8 +201,8 @@ export default function ProductForm({ initial }: { initial?: ProductFormData }) 
                   <input value={file.label} onChange={(e) => setFile(idx, 'label', e.target.value)} className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-white text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500" placeholder="The core playbook" />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs text-gray-500 mb-1">Filename <span className="text-gray-600">(in /private/ebooks/)</span></label>
-                  <input value={file.filename} onChange={(e) => setFile(idx, 'filename', e.target.value)} className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-white text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500" placeholder="the-ai-hero-playbook.pdf" />
+                  <label className="block text-xs text-gray-500 mb-1">PDF File</label>
+                  <PdfUpload value={file.filename} onChange={(filename) => setFile(idx, 'filename', filename)} />
                 </div>
               </div>
             </div>
@@ -247,6 +244,91 @@ export default function ProductForm({ initial }: { initial?: ProductFormData }) 
           </button>
         </div>
       </form>
+    </div>
+    </>
+  )
+}
+
+function CoverUpload({ value, onChange }: { value: string; onChange: (url: string) => void }) {
+  const ref = useRef<HTMLInputElement>(null)
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState('')
+
+  async function handleFile(file: File) {
+    setUploading(true)
+    setError('')
+    const fd = new FormData()
+    fd.append('file', file)
+    fd.append('type', 'cover')
+    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd })
+    const data = await res.json()
+    if (res.ok) onChange(data.url)
+    else setError(data.error ?? 'Upload failed')
+    setUploading(false)
+  }
+
+  return (
+    <div className="flex items-start gap-3">
+      {value && (
+        // eslint-disable-next-line @next/next-eslint/no-img-element
+        <img src={value} alt="cover" className="w-16 h-20 object-cover rounded border border-gray-700 flex-shrink-0" />
+      )}
+      <div className="flex-1 space-y-1.5">
+        <input
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          placeholder="https://... or upload below"
+        />
+        <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
+        <button type="button" onClick={() => ref.current?.click()}
+          disabled={uploading}
+          className="text-xs px-3 py-1.5 rounded-lg border border-gray-700 text-gray-400 hover:text-white hover:border-gray-600 disabled:opacity-50 transition-colors">
+          {uploading ? 'Uploading…' : '↑ Upload image'}
+        </button>
+        {error && <p className="text-red-400 text-xs">{error}</p>}
+      </div>
+    </div>
+  )
+}
+
+function PdfUpload({ value, onChange }: { value: string; onChange: (filename: string) => void }) {
+  const ref = useRef<HTMLInputElement>(null)
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState('')
+
+  async function handleFile(file: File) {
+    setUploading(true)
+    setError('')
+    const fd = new FormData()
+    fd.append('file', file)
+    fd.append('type', 'pdf')
+    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd })
+    const data = await res.json()
+    if (res.ok) onChange(data.filename)
+    else setError(data.error ?? 'Upload failed')
+    setUploading(false)
+  }
+
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center gap-2">
+        <input
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="flex-1 bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-white text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          placeholder="the-ai-hero-playbook.pdf"
+        />
+        <input ref={ref} type="file" accept="application/pdf" className="hidden"
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
+        <button type="button" onClick={() => ref.current?.click()}
+          disabled={uploading}
+          className="text-xs px-3 py-1.5 rounded border border-gray-700 text-gray-400 hover:text-white hover:border-gray-600 disabled:opacity-50 transition-colors whitespace-nowrap">
+          {uploading ? 'Uploading…' : '↑ Upload PDF'}
+        </button>
+      </div>
+      {error && <p className="text-red-400 text-xs">{error}</p>}
     </div>
   )
 }
