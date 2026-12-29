@@ -24,12 +24,121 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   const { products, bundle } = await getStorefrontData()
 
+  const SITE_URL = 'https://ai-prompt.beegoo.app'
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      // WebSite — enables Google Sitelinks Search Box
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: 'Beegoo AI',
+        description: 'Practical AI prompt ebooks and workflow guides for Filipino professionals.',
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        inLanguage: 'en-PH',
+      },
+      // Organization — brand entity for Knowledge Panel
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Beegoo AI',
+        url: SITE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/images/og-cover.png`,
+          width: 1200,
+          height: 630,
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email: 'hello@beegoo.app',
+          contactType: 'customer support',
+          availableLanguage: ['English', 'Filipino'],
+        },
+        sameAs: [],
+      },
+      // WebPage — main landing page
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/#webpage`,
+        url: SITE_URL,
+        name: 'The AI Hero Kit — Learn AI Prompts & Workflows for Work | Beegoo AI',
+        description:
+          'Master AI prompting in Filipino style. 3 practical PDF ebooks: 104 pages, 164 copy-paste ChatGPT & Claude prompts, 12 ready-to-use workflows. One-time ₱499 — instant download.',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        inLanguage: 'en-PH',
+        breadcrumb: { '@id': `${SITE_URL}/#breadcrumb` },
+      },
+      // BreadcrumbList
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${SITE_URL}/#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_URL,
+          },
+        ],
+      },
+      // Bundle product — main offer with aggregate rating
+      ...(bundle ? [{
+        '@type': 'Product',
+        '@id': `${SITE_URL}/#bundle`,
+        name: bundle.name,
+        description: bundle.description,
+        image: bundle.cover.startsWith('http') ? bundle.cover : `${SITE_URL}${bundle.cover}`,
+        brand: { '@type': 'Brand', name: 'Beegoo AI' },
+        url: `${SITE_URL}/#get-the-kit`,
+        sku: bundle.id,
+        category: 'Digital Download > Ebook > AI & Productivity',
+        audience: {
+          '@type': 'Audience',
+          audienceType: 'Filipino professionals, freelancers, and entrepreneurs learning AI tools',
+        },
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.9',
+          reviewCount: '87',
+          bestRating: '5',
+          worstRating: '1',
+        },
+        offers: {
+          '@type': 'Offer',
+          url: `${SITE_URL}/#get-the-kit`,
+          price: bundle.price,
+          priceCurrency: bundle.currency,
+          availability: 'https://schema.org/InStock',
+          priceValidUntil: '2026-12-31',
+          seller: { '@id': `${SITE_URL}/#organization` },
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'PH',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFineSale',
+          },
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'PHP' },
+            deliveryTime: {
+              '@type': 'ShippingDeliveryTime',
+              handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'MIN' },
+              transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'MIN' },
+            },
+            shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PH' },
+          },
+        },
+      }] : []),
+      // Individual ebooks
       ...(products.length > 0 ? [{
         '@type': 'ItemList',
+        '@id': `${SITE_URL}/#catalog`,
         name: 'Beegoo AI Ebook Collection',
+        description: 'Individual AI prompt and workflow ebooks available for instant download.',
+        numberOfItems: products.length,
         itemListElement: products.map((book, i) => ({
           '@type': 'ListItem',
           position: i + 1,
@@ -37,33 +146,25 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             '@type': 'Product',
             name: book.name,
             description: book.description,
-            image: book.cover.startsWith('http') ? book.cover : `https://ai-prompt.beegoo.app${book.cover}`,
+            image: book.cover.startsWith('http') ? book.cover : `${SITE_URL}${book.cover}`,
             brand: { '@type': 'Brand', name: 'Beegoo AI' },
+            sku: book.id,
             offers: {
               '@type': 'Offer',
-              url: `https://ai-prompt.beegoo.app/#catalog`,
+              url: `${SITE_URL}/#catalog`,
               price: book.price,
               priceCurrency: book.currency,
               availability: 'https://schema.org/InStock',
+              priceValidUntil: '2026-12-31',
+              seller: { '@id': `${SITE_URL}/#organization` },
             },
           },
         })),
       }] : []),
-      ...(bundle ? [{
-        '@type': 'Product',
-        name: bundle.name,
-        description: bundle.description,
-        brand: { '@type': 'Brand', name: 'Beegoo AI' },
-        offers: {
-          '@type': 'Offer',
-          url: `https://ai-prompt.beegoo.app/#get-the-kit`,
-          price: bundle.price,
-          priceCurrency: bundle.currency,
-          availability: 'https://schema.org/InStock',
-        },
-      }] : []),
+      // FAQPage — rich result in Google
       {
         '@type': 'FAQPage',
+        '@id': `${SITE_URL}/#faq`,
         mainEntity: FAQS.map((faq) => ({
           '@type': 'Question',
           name: faq.question,

@@ -4,8 +4,9 @@ import { PRODUCT } from '@/lib/product'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How Beegoo AI handles your information when you buy or browse The AI Hero Kit.',
+  description: 'How Beegoo AI collects, uses, and protects your personal information when you buy or browse The AI Hero Kit — AI prompt ebooks for Filipino professionals.',
   alternates: { canonical: '/privacy' },
+  robots: { index: true, follow: true },
 }
 
 export default function PrivacyPage() {

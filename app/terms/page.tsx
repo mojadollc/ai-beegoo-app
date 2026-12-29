@@ -5,8 +5,9 @@ import { formatPeso, PRODUCT } from '@/lib/product'
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
-  description: 'The terms that apply when you buy or use The AI Hero Kit.',
+  description: 'Terms and conditions for purchasing and using The AI Hero Kit — AI prompt ebooks by Beegoo AI. One-time purchase, instant PDF download, Philippine pesos.',
   alternates: { canonical: '/terms' },
+  robots: { index: true, follow: true },
 }
 
 export default function TermsPage() {

@@ -19,56 +19,92 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 })
 
-const title = 'The AI Hero Kit — From Beginner to AI Power User'
+const SITE_URL = PRODUCT.siteUrl
+const SITE_NAME = 'Beegoo AI'
+const title = 'The AI Hero Kit — Learn AI Prompts & Workflows for Work'
 const description =
-  'A practical 3-PDF playbook for going from AI beginner to power user: 104 pages, 164 copy-ready prompts, and 12 workflows. ₱499, instant download.'
+  'Master AI prompting in Filipino style. 3 practical PDF ebooks: 104 pages, 164 copy-paste ChatGPT & Claude prompts, 12 ready-to-use workflows. One-time ₱499 — instant download. Works with ChatGPT, Claude, Gemini, Copilot.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(PRODUCT.siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${title} | Beegoo AI`,
-    template: '%s | Beegoo AI',
+    default: `${title} | ${SITE_NAME}`,
+    template: `%s | ${SITE_NAME}`,
   },
   description,
-  applicationName: 'Beegoo AI',
-  authors: [{ name: 'Beegoo AI' }],
-  creator: 'Beegoo AI',
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: 'Education',
   keywords: [
-    'AI prompts',
+    // High-intent buyer keywords
+    'AI prompt ebook Philippines',
+    'ChatGPT prompts for work Philippines',
+    'AI prompts PDF download',
+    'prompt engineering ebook',
+    'AI workflow guide Philippines',
+    // Broad discovery keywords
+    'how to use ChatGPT effectively',
+    'ChatGPT prompts for beginners',
+    'Claude AI prompts',
+    'AI tools for Filipino professionals',
     'prompt engineering for beginners',
-    'AI workflow',
-    'AI e-book',
-    'ChatGPT prompts',
-    'AI for work',
+    'AI productivity Philippines',
+    'best AI prompts 2025',
+    'ChatGPT guide Tagalog',
+    'AI for small business Philippines',
+    'how to write better AI prompts',
+    // Product-specific
+    'AI Hero Kit',
     'Beegoo AI',
+    'AI ebook instant download',
+    'copy paste prompts ChatGPT',
+    'AI workflow templates',
+    'prompt vault',
+    'AI playbook',
+    'GCash digital product',
   ],
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
-    url: '/',
-    siteName: 'Beegoo AI',
-    title: `${title} | Beegoo AI`,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: 'en_PH',
+    title: `${title} | ${SITE_NAME}`,
     description,
     images: [
       {
         url: '/images/og-cover.png',
         width: 1200,
         height: 630,
-        alt: 'The AI Hero Kit — from beginner to AI hero. 3 PDFs, ₱499.',
+        alt: 'The AI Hero Kit — 164 prompts, 12 workflows, 3 PDFs. ₱499 instant download.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${title} | Beegoo AI`,
+    site: '@beegooai',
+    creator: '@beegooai',
+    title: `${title} | ${SITE_NAME}`,
     description,
     images: ['/images/og-cover.png'],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? '',
   },
 }
 
