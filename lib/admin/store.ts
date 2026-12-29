@@ -88,6 +88,18 @@ export async function migrate(): Promise<void> {
 
     CREATE INDEX IF NOT EXISTS visitors_created_at_idx ON visitors (created_at DESC);
     CREATE INDEX IF NOT EXISTS visitors_ip_idx ON visitors (ip);
+
+    CREATE TABLE IF NOT EXISTS download_tokens (
+      id         TEXT PRIMARY KEY,
+      session_id TEXT NOT NULL,
+      file_id    TEXT NOT NULL,
+      expires_at TIMESTAMPTZ NOT NULL,
+      used_at    TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS dl_tokens_session_idx ON download_tokens (session_id);
+    CREATE INDEX IF NOT EXISTS dl_tokens_expires_idx ON download_tokens (expires_at);
   `)
 
   // Seed default product if table is empty
@@ -114,6 +126,8 @@ export async function migrate(): Promise<void> {
 
   await migrateColumns(pool)
   _migrated = true
+}
+
 async function migrateColumns(pool: Pool) {
   const cols = [
     `ALTER TABLE products ADD COLUMN IF NOT EXISTS is_bundle BOOLEAN NOT NULL DEFAULT FALSE`,
@@ -428,4 +442,43 @@ export async function getVisitors(limit = 500): Promise<Visitor[]> {
     'SELECT * FROM visitors ORDER BY created_at DESC LIMIT $1', [limit],
   )
   return rows.map(rowToVisitor)
+}
+
+// ─── Download tokens (one-time use) ───────────────────────────────────────────
+
+export async function createDownloadTokenRecord(
+  id: string,
+  sessionId: string,
+  fileId: string,
+  expiresAt: Date,
+): Promise<void> {
+  await migrate()
+  await getPool().query(
+    `INSERT INTO download_tokens (id, session_id, file_id, expires_at)
+     VALUES ($1, $2, $3, $4)
+     ON CONFLICT (id) DO NOTHING`,
+    [id, sessionId, fileId, expiresAt],
+  )
+}
+
+/** Returns the token row and atomically marks it used. Returns null if invalid/expired/already used. */
+export async function consumeDownloadToken(
+  id: string,
+): Promise<{ sessionId: string; fileId: string } | null> {
+  await migrate()
+  const { rows } = await getPool().query(
+    `UPDATE download_tokens
+     SET used_at = NOW()
+     WHERE id = $1
+       AND used_at IS NULL
+       AND expires_at > NOW()
+     RETURNING session_id, file_id`,
+    [id],
+  )
+  if (!rows[0]) return null
+  return { sessionId: rows[0].session_id, fileId: rows[0].file_id }
+}
+
+export async function pruneExpiredDownloadTokens(): Promise<void> {
+  await getPool().query(`DELETE FROM download_tokens WHERE expires_at < NOW() - INTERVAL '1 day'`)
 }

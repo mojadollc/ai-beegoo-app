@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import {
-  createDownloadToken,
   DOWNLOAD_TOKEN_TTL_SECONDS,
   getPaymongoSecretKeyFromStore,
   isValidSessionId,
@@ -8,8 +7,9 @@ import {
   PaymongoRequestError,
   verifyPaidCheckoutSession,
 } from '@/lib/paymongo'
-import { getProducts } from '@/lib/admin/store'
+import { getProducts, createDownloadTokenRecord } from '@/lib/admin/store'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
+import { randomBytes } from 'node:crypto'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -42,29 +42,34 @@ export async function GET(request: Request) {
     const secretKey = await getPaymongoSecretKeyFromStore()
     if (!secretKey) throw new PaymongoNotConfiguredError()
 
-    // Build download links for all files of the purchased product
     const products = await getProducts()
     const product = products.find((p) => p.id === access.productId) ?? products.find((p) => p.active)
-    const token = createDownloadToken(access, secretKey)
-    const link = (fileId: string) => `/api/download?token=${encodeURIComponent(token)}&file=${fileId}`
 
-    const downloads: Record<string, string> = {}
-    if (product?.files?.length) {
-      for (const f of product.files) {
-        downloads[f.id] = link(f.id)
-      }
-    } else {
-      // Fallback to legacy file IDs
-      downloads.playbook  = link('playbook')
-      downloads.vault     = link('vault')
-      downloads.workflows = link('workflows')
+    const expiresAt = new Date(Date.now() + DOWNLOAD_TOKEN_TTL_SECONDS * 1000)
+
+    // Issue one opaque one-time token per file — never expose a URL or HMAC token to the client
+    const fileList = product?.files?.length
+      ? product.files.map((f) => ({ id: f.id, title: f.title, label: f.label, meta: `${f.pages} pages · PDF` }))
+      : [
+          { id: 'playbook',  title: 'The AI Hero Playbook',     label: 'The core playbook',  meta: '60 pages · PDF' },
+          { id: 'vault',     title: 'The Prompt Vault',         label: 'The prompt library', meta: '28 pages · PDF' },
+          { id: 'workflows', title: 'The Hero Workflow Deck',   label: 'The workflow deck',  meta: '16 pages · PDF' },
+        ]
+
+    const downloadHandles: Record<string, string> = {}
+    for (const file of fileList) {
+      const tokenId = `dl_${randomBytes(24).toString('base64url')}`
+      await createDownloadTokenRecord(tokenId, access.sessionId, file.id, expiresAt)
+      downloadHandles[file.id] = tokenId
     }
 
     return json({
       paid: true,
       reference: access.reference,
-      expiresAt: new Date(Date.now() + DOWNLOAD_TOKEN_TTL_SECONDS * 1000).toISOString(),
-      downloads,
+      expiresAt: expiresAt.toISOString(),
+      // opaque handles — not URLs, not HMAC tokens
+      downloads: downloadHandles,
+      files: fileList,
     })
   } catch (error) {
     if (error instanceof PaymongoNotConfiguredError) {
