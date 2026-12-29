@@ -396,6 +396,11 @@
   }
 }
 
+@keyframes shimmer {
+  from { background-position: 200% center; }
+  to   { background-position: -200% center; }
+}
+
 /* Progressive scroll reveals: only browsers with scroll-driven animations animate */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

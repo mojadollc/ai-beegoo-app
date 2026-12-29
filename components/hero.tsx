@@ -22,6 +22,96 @@ function rise(delay: number) {
   }
 }
 
+// ── Typewriter cycling text ───────────────────────────────────────────────────
+const CYCLING_PHRASES = [
+  'Start earning by using the correct prompt.',
+  'Turn AI skills into real income.',
+  'Work smarter. Earn faster. Start today.',
+  "Don't miss this opportunity.",
+]
+
+function TypewriterCycle() {
+  const [phraseIndex, setPhraseIndex] = useState(0)
+  const [displayed, setDisplayed] = useState('')
+  const [deleting, setDeleting] = useState(false)
+
+  useEffect(() => {
+    const phrase = CYCLING_PHRASES[phraseIndex]
+    let timeout: ReturnType<typeof setTimeout>
+
+    if (!deleting && displayed.length < phrase.length) {
+      timeout = setTimeout(() => setDisplayed(phrase.slice(0, displayed.length + 1)), 38)
+    } else if (!deleting && displayed.length === phrase.length) {
+      timeout = setTimeout(() => setDeleting(true), 2200)
+    } else if (deleting && displayed.length > 0) {
+      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 18)
+    } else if (deleting && displayed.length === 0) {
+      setDeleting(false)
+      setPhraseIndex((i) => (i + 1) % CYCLING_PHRASES.length)
+    }
+
+    return () => clearTimeout(timeout)
+  }, [displayed, deleting, phraseIndex])
+
+  return (
+    <span className="inline">
+      {displayed}
+      <motion.span
+        animate={{ opacity: [1, 0, 1] }}
+        transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
+        className="ml-0.5 inline-block w-[2px] h-[0.85em] bg-coral align-middle"
+        aria-hidden
+      />
+    </span>
+  )
+}
+
+// ── Word-by-word reveal ───────────────────────────────────────────────────────
+function WordReveal({ text, delay = 0, className = '' }: { text: string; delay?: number; className?: string }) {
+  const words = text.split(' ')
+  return (
+    <span className={className} aria-label={text}>
+      {words.map((word, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 0.45, delay: delay + i * 0.045, ease: EASE }}
+          className="inline-block mr-[0.25em]"
+          aria-hidden
+        >
+          {word}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
+// ── Shimmer text ──────────────────────────────────────────────────────────────
+function ShimmerText({ text, className = '' }: { text: string; className?: string }) {
+  return (
+    <span className={`relative inline-block ${className}`}>
+      <span className="relative z-10 bg-gradient-to-r from-primary via-coral to-primary bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
+        {text}
+      </span>
+    </span>
+  )
+}
+
+// ── Highlight word ────────────────────────────────────────────────────────────
+function GlowWord({ children }: { children: string }) {
+  return (
+    <motion.span
+      className="relative inline-block font-semibold text-ink"
+      whileInView={{ color: ['hsl(var(--color-ink))', 'hsl(var(--color-primary))', 'hsl(var(--color-ink))'] }}
+      transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+      viewport={{ once: false }}
+    >
+      {children}
+    </motion.span>
+  )
+}
+
 function MouseOrb() {
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -168,7 +258,6 @@ function BookShowcase({ products, bundle }: Props) {
         </div>
       </TiltCard>
 
-      {/* Dot nav */}
       <div className="flex items-center gap-2">
         {sorted.map((b, i) => (
           <button key={b.id} onClick={() => setActive(i)} aria-label={b.name} className="group relative">
@@ -179,7 +268,6 @@ function BookShowcase({ products, bundle }: Props) {
         ))}
       </div>
 
-      {/* Thumbnail strip */}
       <div className="flex items-center gap-2">
         {sorted.map((b, i) => (
           <motion.button key={b.id} onClick={() => setActive(i)}
@@ -230,24 +318,46 @@ export function Hero({ products, bundle }: Props) {
             )}
           </motion.div>
 
+          {/* Typewriter urgency banner */}
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+            className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-coral/25 bg-coral/8 px-4 py-2 min-w-0 max-w-full"
+          >
+            <span className="relative flex size-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-coral" />
+            </span>
+            <p className="text-[0.78rem] font-semibold leading-snug text-ink truncate">
+              <TypewriterCycle />
+            </p>
+          </motion.div>
+
+          {/* Headline with shimmer on italic */}
           <motion.h1 {...rise(0.1)}
             className="mt-5 text-balance font-serif text-[clamp(2.6rem,7.5vw,5.2rem)] font-normal leading-[0.92] tracking-[-0.03em] text-ink">
             Ang AI skills library para sa{' '}
-            <SplitReveal text="tunay na trabaho." delay={0.5} className="italic text-primary" />
+            <ShimmerText text="tunay na trabaho." className="italic" />
           </motion.h1>
 
+          {/* Word-by-word description */}
           <motion.p {...rise(0.2)} className="mt-5 max-w-[32rem] text-[1.05rem] leading-relaxed text-muted-foreground sm:text-lg">
-            Mula sa basic hanggang advanced techniques, matututunan mo kung paano gumawa ng powerful prompts, makatipid ng oras, mapabilis ang trabaho, at makabuo ng professional-quality outputs gamit ang AI.
+            <WordReveal
+              text="Mula sa basic hanggang advanced techniques, matututunan mo kung paano gumawa ng powerful prompts, makatipid ng oras, mapabilis ang trabaho, at makabuo ng professional-quality outputs gamit ang AI."
+              delay={0.25}
+            />
           </motion.p>
 
+          {/* Bullet list with glow keywords */}
           <motion.ul className="mt-5 space-y-2">
             {[
-              'Matutong gumawa ng effective AI prompts.',
-              'Makakuha ng mas accurate at quality na results.',
-              'Matutunan ang advanced AI techniques.',
-              'Gumawa ng repeatable AI workflows.',
-              'Magamit ang AI para sa negosyo, trabaho, at personal projects.',
-            ].map((text, i) => (
+              { text: 'Matutong gumawa ng effective AI prompts.', glow: 'effective AI prompts' },
+              { text: 'Makakuha ng mas accurate at quality na results.', glow: 'quality na results' },
+              { text: 'Matutunan ang advanced AI techniques.', glow: 'advanced AI techniques' },
+              { text: 'Gumawa ng repeatable AI workflows.', glow: 'repeatable AI workflows' },
+              { text: 'Magamit ang AI para sa negosyo, trabaho, at personal projects.', glow: 'negosyo' },
+            ].map(({ text, glow }, i) => (
               <motion.li key={text} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.09, ease: EASE } satisfies Transition}
                 className="flex items-start gap-2.5">
@@ -255,7 +365,13 @@ export function Hero({ products, bundle }: Props) {
                   transition={{ duration: 0.4, delay: 0.35 + i * 0.09, type: 'spring', bounce: 0.55 } satisfies Transition}
                   className="mt-[0.15rem] flex size-[1.15rem] shrink-0 items-center justify-center rounded-full bg-primary/12 text-[0.62rem] font-bold text-primary"
                   aria-hidden>✓</motion.span>
-                <span className="text-[0.9rem] leading-snug text-muted-foreground">{text}</span>
+                <span className="text-[0.9rem] leading-snug text-muted-foreground">
+                  {text.split(glow).map((part, j, arr) => (
+                    j < arr.length - 1
+                      ? <span key={j}>{part}<GlowWord>{glow}</GlowWord></span>
+                      : <span key={j}>{part}</span>
+                  ))}
+                </span>
               </motion.li>
             ))}
           </motion.ul>
