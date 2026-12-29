@@ -6,7 +6,7 @@ import { Check, LockKeyhole, Zap } from 'lucide-react'
 import { motion, type Transition } from 'framer-motion'
 import { FiveBars } from '@/components/five-bars'
 import { FloatingParticles, MagneticWrap, PulseGlow, ScaleIn, SlideIn, StaggerItem, StaggerReveal } from '@/components/motion'
-import { formatPeso } from '@/lib/storefront'
+import { formatPeso } from '@/lib/storefront-types'
 import { CheckoutButton } from '@/components/checkout-button'
 import type { StorefrontBundle } from '@/lib/storefront-types'
 

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { CheckoutButton } from '@/components/checkout-button'
 import { Logo } from '@/components/logo'
-import { formatPeso } from '@/lib/storefront'
+import { formatPeso } from '@/lib/storefront-types'
 import type { StorefrontBundle } from '@/lib/storefront-types'
 
 const NAV = [

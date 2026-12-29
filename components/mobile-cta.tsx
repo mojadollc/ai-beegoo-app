@@ -1,5 +1,5 @@
 import { CheckoutButton } from '@/components/checkout-button'
-import { formatPeso } from '@/lib/storefront'
+import { formatPeso } from '@/lib/storefront-types'
 import type { StorefrontBundle } from '@/lib/storefront-types'
 
 export function MobileCta({ bundle }: { bundle: StorefrontBundle | null }) {

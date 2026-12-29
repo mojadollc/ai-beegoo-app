@@ -3,7 +3,7 @@
 import { CheckoutButton } from '@/components/checkout-button'
 import { FiveBars } from '@/components/five-bars'
 import { FloatingParticles, MagneticWrap, PulseGlow, Reveal, SplitReveal } from '@/components/motion'
-import { formatPeso } from '@/lib/storefront'
+import { formatPeso } from '@/lib/storefront-types'
 import type { StorefrontBundle } from '@/lib/storefront-types'
 
 export function FinalCta({ bundle }: { bundle: StorefrontBundle | null }) {

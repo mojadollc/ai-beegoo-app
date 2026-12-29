@@ -5,7 +5,7 @@ import { Check, ArrowUpRight } from 'lucide-react'
 import { motion, type Transition } from 'framer-motion'
 import { FiveBars } from '@/components/five-bars'
 import { Reveal, StaggerItem, StaggerReveal } from '@/components/motion'
-import { formatPeso } from '@/lib/storefront'
+import { formatPeso } from '@/lib/storefront-types'
 import { CheckoutButton } from '@/components/checkout-button'
 import type { StorefrontProduct, StorefrontBundle } from '@/lib/storefront-types'
 

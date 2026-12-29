@@ -32,3 +32,7 @@ export type StorefrontData = {
   products: StorefrontProduct[]
   bundle: StorefrontBundle | null
 }
+
+export function formatPeso(amount: number) {
+  return `₱${amount.toLocaleString('en-PH')}`
+}

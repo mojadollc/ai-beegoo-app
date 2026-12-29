@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from 'react'
 import { CheckoutButton } from '@/components/checkout-button'
 import { FiveBars } from '@/components/five-bars'
 import { MagneticWrap, PulseGlow, SplitReveal } from '@/components/motion'
-import { formatPeso } from '@/lib/storefront'
+import { formatPeso } from '@/lib/storefront-types'
 import type { StorefrontProduct, StorefrontBundle } from '@/lib/storefront-types'
 
 const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98]
