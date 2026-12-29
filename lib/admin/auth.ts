@@ -1,47 +1,45 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { cookies } from 'next/headers'
 import { getSettings } from '@/lib/admin/store'
 
 const SESSION_COOKIE = 'admin_session'
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000 // 8 hours
 
+function getSecret(): string {
+  return process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || 'beegoo-secret-fallback'
+}
+
 export function hashPassword(password: string): string {
   return createHash('sha256').update(`beegoo-admin:${password}`).digest('hex')
 }
 
+// Token format: `<createdAt>.<hmac>` — survives server restarts
 export function generateSessionToken(): string {
-  const { randomBytes } = require('node:crypto') as typeof import('node:crypto')
-  return randomBytes(32).toString('hex')
+  const createdAt = Date.now().toString()
+  const sig = createHmac('sha256', getSecret()).update(createdAt).digest('hex')
+  return `${createdAt}.${sig}`
 }
 
-// In-memory session store (resets on server restart — fine for single-admin use)
-const sessions = new Map<string, { createdAt: number }>()
-
-export function createSession(token: string) {
-  sessions.set(token, { createdAt: Date.now() })
-}
-
-export function destroySession(token: string) {
-  sessions.delete(token)
-}
+export function createSession(_token: string) { /* no-op: token is self-validating */ }
+export function destroySession(_token: string) { /* no-op: logout handled by clearing cookie */ }
 
 export function isValidSession(token: string): boolean {
-  const session = sessions.get(token)
-  if (!session) return false
-  if (Date.now() - session.createdAt > SESSION_TTL_MS) {
-    sessions.delete(token)
-    return false
-  }
-  return true
+  const dot = token.lastIndexOf('.')
+  if (dot === -1) return false
+  const createdAt = token.slice(0, dot)
+  const sig = token.slice(dot + 1)
+  const expected = createHmac('sha256', getSecret()).update(createdAt).digest('hex')
+  const a = Buffer.from(sig)
+  const b = Buffer.from(expected)
+  if (a.length !== b.length) return false
+  if (!timingSafeEqual(a, b)) return false
+  return Date.now() - Number(createdAt) < SESSION_TTL_MS
 }
 
 export async function verifyAdminPassword(password: string): Promise<boolean> {
   const settings = await getSettings()
-
-  // If no password is set yet, use the env fallback
   const storedHash = settings.adminPasswordHash || hashPassword(process.env.ADMIN_PASSWORD ?? 'admin123')
   const inputHash = hashPassword(password)
-
   const a = Buffer.from(storedHash)
   const b = Buffer.from(inputHash)
   if (a.length !== b.length) return false

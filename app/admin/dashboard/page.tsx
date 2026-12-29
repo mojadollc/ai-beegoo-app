@@ -41,8 +41,13 @@ export default function DashboardPage() {
   const [products, setProducts] = useState<Product[]>([])
 
   useEffect(() => {
-    fetch('/api/admin/orders?stats=1').then((r) => r.json()).then(setStats).catch(() => {})
-    fetch('/api/admin/products').then((r) => r.json()).then(setProducts).catch(() => {})
+    fetch('/api/admin/orders?stats=1')
+      .then((r) => { if (!r.ok) throw new Error(); return r.json() })
+      .then(setStats).catch(() => {})
+    fetch('/api/admin/products')
+      .then((r) => { if (!r.ok) throw new Error(); return r.json() })
+      .then((d) => setProducts(Array.isArray(d) ? d : []))
+      .catch(() => {})
   }, [])
 
   const activeProducts = products.filter((p) => p.active).length
