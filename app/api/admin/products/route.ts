@@ -30,6 +30,13 @@ export async function POST(request: Request) {
     active: body.active ?? true,
     cover: body.cover ?? '',
     files: body.files ?? [],
+    isBundle: body.isBundle ?? false,
+    bundleProductIds: body.bundleProductIds ?? [],
+    sortOrder: Number(body.sortOrder ?? 0),
+    tag: body.tag ?? '',
+    tagline: body.tagline ?? '',
+    pages: Number(body.pages ?? 0),
+    prompts: Number(body.prompts ?? 0),
     createdAt: body.createdAt ?? new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   })

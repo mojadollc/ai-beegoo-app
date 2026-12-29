@@ -7,12 +7,16 @@ type ProductFile = { id: string; title: string; filename: string; pages: number;
 type ProductFormData = {
   id: string; name: string; description: string; price: number; compareAtPrice: number
   currency: string; active: boolean; cover: string; files: ProductFile[]
+  isBundle: boolean; bundleProductIds: string[]; sortOrder: number
+  tag: string; tagline: string; pages: number; prompts: number
   createdAt?: string; updatedAt?: string
 }
 
 const EMPTY: ProductFormData = {
   id: '', name: '', description: '', price: 499, compareAtPrice: 899,
   currency: 'PHP', active: true, cover: '', files: [],
+  isBundle: false, bundleProductIds: [], sortOrder: 0,
+  tag: '', tagline: '', pages: 0, prompts: 0,
 }
 
 const EMPTY_FILE: ProductFile = { id: '', title: '', filename: '', pages: 0, label: '' }
@@ -128,6 +132,36 @@ export default function ProductForm({ initial }: { initial?: ProductFormData }) 
             <label className="block text-xs font-medium text-gray-400 mb-1">Cover Image</label>
             <CoverUpload value={form.cover} onChange={(url) => set('cover', url)} />
           </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-gray-400 mb-1">Tag <span className="text-gray-600">(e.g. Best seller)</span></label>
+              <input value={form.tag} onChange={(e) => set('tag', e.target.value)}
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Best seller" />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-400 mb-1">Tagline <span className="text-gray-600">(e.g. The method.)</span></label>
+              <input value={form.tagline} onChange={(e) => set('tagline', e.target.value)}
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="The method." />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-400 mb-1">Pages</label>
+              <input type="number" value={form.pages} onChange={(e) => set('pages', Number(e.target.value))}
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" min={0} />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-400 mb-1">Prompts</label>
+              <input type="number" value={form.prompts} onChange={(e) => set('prompts', Number(e.target.value))}
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" min={0} />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-400 mb-1">Sort Order <span className="text-gray-600">(lower = first)</span></label>
+              <input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', Number(e.target.value))}
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" min={0} />
+            </div>
+          </div>
         </section>
 
         {/* Pricing */}
@@ -207,6 +241,32 @@ export default function ProductForm({ initial }: { initial?: ProductFormData }) 
               </div>
             </div>
           ))}
+        </section>
+
+        {/* Bundle */}
+        <section className="bg-gray-900 border border-gray-800 rounded-xl p-5 space-y-4">
+          <h2 className="text-white font-semibold text-sm">Bundle Settings</h2>
+          <label className="flex items-center gap-3 cursor-pointer">
+            <div onClick={() => set('isBundle', !form.isBundle)}
+              className={`relative w-10 h-5 rounded-full transition-colors ${form.isBundle ? 'bg-indigo-600' : 'bg-gray-700'}`}>
+              <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${form.isBundle ? 'translate-x-5' : 'translate-x-0.5'}`} />
+            </div>
+            <span className="text-gray-300 text-sm">This is a bundle product</span>
+          </label>
+          {form.isBundle && (
+            <div>
+              <label className="block text-xs font-medium text-gray-400 mb-1">
+                Included Product IDs <span className="text-gray-600">(comma-separated slugs)</span>
+              </label>
+              <input
+                value={form.bundleProductIds.join(', ')}
+                onChange={(e) => set('bundleProductIds', e.target.value.split(',').map((s) => s.trim()).filter(Boolean))}
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="my-ebook-1, my-ebook-2, my-ebook-3"
+              />
+              <p className="text-gray-600 text-xs mt-1">Leave empty to include all active non-bundle products automatically.</p>
+            </div>
+          )}
         </section>
 
         {/* Status */}

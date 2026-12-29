@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { CheckoutButton } from '@/components/checkout-button'
 import { Logo } from '@/components/logo'
-import { BUNDLE, formatPeso } from '@/lib/catalog'
+import { formatPeso } from '@/lib/storefront'
+import type { StorefrontBundle } from '@/lib/storefront-types'
 
 const NAV = [
   { href: '#catalog', label: 'Ebooks' },
@@ -14,8 +15,9 @@ const NAV = [
   { href: '#faq', label: 'FAQ' },
 ]
 
-export function SiteHeader() {
+export function SiteHeader({ bundle }: { bundle: StorefrontBundle | null }) {
   const [open, setOpen] = useState(false)
+  const bundleLabel = bundle ? `Get the bundle · ${formatPeso(bundle.price)}` : 'Get the bundle'
 
   return (
     <header
@@ -41,11 +43,14 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2.5">
           <div className="hidden sm:block">
-            <CheckoutButton
-              label={`Get the bundle · ${formatPeso(BUNDLE.price)}`}
-              variant="header"
-              className="w-auto"
-            />
+            {bundle && (
+              <CheckoutButton
+                label={bundleLabel}
+                productId={bundle.id}
+                variant="header"
+                className="w-auto"
+              />
+            )}
           </div>
           <button
             type="button"
@@ -75,11 +80,14 @@ export function SiteHeader() {
               </a>
             ))}
             <div className="pt-4 sm:hidden">
-              <CheckoutButton
-                label={`Get the bundle · ${formatPeso(BUNDLE.price)}`}
-                variant="primary"
-                className="w-full"
-              />
+              {bundle && (
+                <CheckoutButton
+                  label={bundleLabel}
+                  productId={bundle.id}
+                  variant="primary"
+                  className="w-full"
+                />
+              )}
             </div>
           </nav>
         </div>

@@ -29,17 +29,24 @@ export async function migrate(): Promise<void> {
   const pool = getPool()
   await pool.query(`
     CREATE TABLE IF NOT EXISTS products (
-      id          TEXT PRIMARY KEY,
-      name        TEXT NOT NULL,
-      description TEXT NOT NULL DEFAULT '',
-      price       INTEGER NOT NULL DEFAULT 0,
+      id               TEXT PRIMARY KEY,
+      name             TEXT NOT NULL,
+      description      TEXT NOT NULL DEFAULT '',
+      price            INTEGER NOT NULL DEFAULT 0,
       compare_at_price INTEGER NOT NULL DEFAULT 0,
-      currency    TEXT NOT NULL DEFAULT 'PHP',
-      active      BOOLEAN NOT NULL DEFAULT TRUE,
-      cover       TEXT NOT NULL DEFAULT '',
-      files       JSONB NOT NULL DEFAULT '[]',
-      created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      currency         TEXT NOT NULL DEFAULT 'PHP',
+      active           BOOLEAN NOT NULL DEFAULT TRUE,
+      cover            TEXT NOT NULL DEFAULT '',
+      files            JSONB NOT NULL DEFAULT '[]',
+      is_bundle        BOOLEAN NOT NULL DEFAULT FALSE,
+      bundle_product_ids JSONB NOT NULL DEFAULT '[]',
+      sort_order       INTEGER NOT NULL DEFAULT 0,
+      tag              TEXT NOT NULL DEFAULT '',
+      tagline          TEXT NOT NULL DEFAULT '',
+      pages            INTEGER NOT NULL DEFAULT 0,
+      prompts          INTEGER NOT NULL DEFAULT 0,
+      created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
     CREATE TABLE IF NOT EXISTS settings (
@@ -105,7 +112,21 @@ export async function migrate(): Promise<void> {
     )
   }
 
+  await migrateColumns(pool)
   _migrated = true
+async function migrateColumns(pool: Pool) {
+  const cols = [
+    `ALTER TABLE products ADD COLUMN IF NOT EXISTS is_bundle BOOLEAN NOT NULL DEFAULT FALSE`,
+    `ALTER TABLE products ADD COLUMN IF NOT EXISTS bundle_product_ids JSONB NOT NULL DEFAULT '[]'`,
+    `ALTER TABLE products ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 0`,
+    `ALTER TABLE products ADD COLUMN IF NOT EXISTS tag TEXT NOT NULL DEFAULT ''`,
+    `ALTER TABLE products ADD COLUMN IF NOT EXISTS tagline TEXT NOT NULL DEFAULT ''`,
+    `ALTER TABLE products ADD COLUMN IF NOT EXISTS pages INTEGER NOT NULL DEFAULT 0`,
+    `ALTER TABLE products ADD COLUMN IF NOT EXISTS prompts INTEGER NOT NULL DEFAULT 0`,
+  ]
+  for (const sql of cols) {
+    await pool.query(sql).catch(() => {})
+  }
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -128,6 +149,13 @@ export type Product = {
   active: boolean
   cover: string
   files: ProductFile[]
+  isBundle: boolean
+  bundleProductIds: string[]
+  sortOrder: number
+  tag: string
+  tagline: string
+  pages: number
+  prompts: number
   createdAt: string
   updatedAt: string
 }
@@ -185,6 +213,13 @@ function rowToProduct(row: any): Product {
     active: row.active,
     cover: row.cover,
     files: Array.isArray(row.files) ? row.files : JSON.parse(row.files ?? '[]'),
+    isBundle: row.is_bundle ?? false,
+    bundleProductIds: Array.isArray(row.bundle_product_ids) ? row.bundle_product_ids : JSON.parse(row.bundle_product_ids ?? '[]'),
+    sortOrder: row.sort_order ?? 0,
+    tag: row.tag ?? '',
+    tagline: row.tagline ?? '',
+    pages: row.pages ?? 0,
+    prompts: row.prompts ?? 0,
     createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : row.created_at,
     updatedAt: row.updated_at instanceof Date ? row.updated_at.toISOString() : row.updated_at,
   }
@@ -223,23 +258,37 @@ export async function getProduct(id: string): Promise<Product | null> {
 export async function upsertProduct(product: Product): Promise<Product> {
   await migrate()
   const { rows } = await getPool().query(
-    `INSERT INTO products (id, name, description, price, compare_at_price, currency, active, cover, files, created_at, updated_at)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,NOW(),NOW())
+    `INSERT INTO products (id, name, description, price, compare_at_price, currency, active, cover, files, is_bundle, bundle_product_ids, sort_order, tag, tagline, pages, prompts, created_at, updated_at)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,NOW(),NOW())
      ON CONFLICT (id) DO UPDATE SET
-       name             = EXCLUDED.name,
-       description      = EXCLUDED.description,
-       price            = EXCLUDED.price,
-       compare_at_price = EXCLUDED.compare_at_price,
-       currency         = EXCLUDED.currency,
-       active           = EXCLUDED.active,
-       cover            = EXCLUDED.cover,
-       files            = EXCLUDED.files,
-       updated_at       = NOW()
+       name               = EXCLUDED.name,
+       description        = EXCLUDED.description,
+       price              = EXCLUDED.price,
+       compare_at_price   = EXCLUDED.compare_at_price,
+       currency           = EXCLUDED.currency,
+       active             = EXCLUDED.active,
+       cover              = EXCLUDED.cover,
+       files              = EXCLUDED.files,
+       is_bundle          = EXCLUDED.is_bundle,
+       bundle_product_ids = EXCLUDED.bundle_product_ids,
+       sort_order         = EXCLUDED.sort_order,
+       tag                = EXCLUDED.tag,
+       tagline            = EXCLUDED.tagline,
+       pages              = EXCLUDED.pages,
+       prompts            = EXCLUDED.prompts,
+       updated_at         = NOW()
      RETURNING *`,
     [
       product.id, product.name, product.description,
       product.price, product.compareAtPrice, product.currency,
       product.active, product.cover, JSON.stringify(product.files),
+      product.isBundle ?? false,
+      JSON.stringify(product.bundleProductIds ?? []),
+      product.sortOrder ?? 0,
+      product.tag ?? '',
+      product.tagline ?? '',
+      product.pages ?? 0,
+      product.prompts ?? 0,
     ],
   )
   return rowToProduct(rows[0])

@@ -12,7 +12,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { TestimonialsSection } from '@/components/testimonials-section'
 import { FAQS } from '@/lib/content'
-import { BUNDLE, EBOOKS } from '@/lib/catalog'
+import { getStorefrontData } from '@/lib/storefront'
 
 type HomePageProps = {
   searchParams: Promise<{ checkout?: string | string[] }>
@@ -22,20 +22,22 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const params = await searchParams
   const wasCancelled = params.checkout === 'cancelled'
 
+  const { products, bundle } = await getStorefrontData()
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
+      ...(products.length > 0 ? [{
         '@type': 'ItemList',
         name: 'Beegoo AI Ebook Collection',
-        itemListElement: EBOOKS.map((book, i) => ({
+        itemListElement: products.map((book, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           item: {
             '@type': 'Product',
             name: book.name,
             description: book.description,
-            image: `https://ai-prompt.beegoo.app${book.cover}`,
+            image: book.cover.startsWith('http') ? book.cover : `https://ai-prompt.beegoo.app${book.cover}`,
             brand: { '@type': 'Brand', name: 'Beegoo AI' },
             offers: {
               '@type': 'Offer',
@@ -46,20 +48,20 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             },
           },
         })),
-      },
-      {
+      }] : []),
+      ...(bundle ? [{
         '@type': 'Product',
-        name: BUNDLE.name,
-        description: BUNDLE.description,
+        name: bundle.name,
+        description: bundle.description,
         brand: { '@type': 'Brand', name: 'Beegoo AI' },
         offers: {
           '@type': 'Offer',
           url: `https://ai-prompt.beegoo.app/#get-the-kit`,
-          price: BUNDLE.price,
-          priceCurrency: BUNDLE.currency,
+          price: bundle.price,
+          priceCurrency: bundle.currency,
           availability: 'https://schema.org/InStock',
         },
-      },
+      }] : []),
       {
         '@type': 'FAQPage',
         mainEntity: FAQS.map((faq) => ({
@@ -80,22 +82,22 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         Skip to content
       </a>
 
-      <SiteHeader />
+      <SiteHeader bundle={bundle} />
 
       <main id="main">
-        <Hero />
+        <Hero products={products} bundle={bundle} />
         <PromptRewrite />
-        <CatalogSection />
+        {products.length > 0 && <CatalogSection products={products} bundle={bundle} />}
         <LookInside />
         <MasteryPath />
-        <BundleDeal wasCancelled={wasCancelled} />
+        {bundle && <BundleDeal bundle={bundle} wasCancelled={wasCancelled} />}
         <TestimonialsSection />
         <FaqSection />
-        <FinalCta />
+        <FinalCta bundle={bundle} />
       </main>
 
       <SiteFooter />
-      <MobileCta />
+      <MobileCta bundle={bundle} />
       <RecentBuyerToast />
 
       <script
