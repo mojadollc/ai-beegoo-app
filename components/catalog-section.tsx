@@ -7,6 +7,7 @@ import { FiveBars } from '@/components/five-bars'
 import { Reveal, StaggerItem, StaggerReveal } from '@/components/motion'
 import { formatPeso } from '@/lib/storefront-types'
 import { CheckoutButton } from '@/components/checkout-button'
+import { RichDescription } from '@/components/rich-description'
 import type { StorefrontProduct, StorefrontBundle } from '@/lib/storefront-types'
 
 const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98]
@@ -89,7 +90,7 @@ export function CatalogSection({ products, bundle }: Props) {
                             {book.pages > 0 && `${book.pages} pages`}{book.pages > 0 && book.prompts > 0 && ' · '}{book.prompts > 0 && `${book.prompts} prompts`}
                           </p>
                         )}
-                        <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">{book.description}</p>
+                        <RichDescription text={book.description} className="mt-3" />
                         <div className="mt-auto pt-5 border-t border-ink/8 mt-5">
                           <div className="flex items-baseline gap-2 mb-4">
                             <span className="font-serif text-[2.1rem] leading-none tracking-[-0.02em] text-ink">{formatPeso(book.price)}</span>
@@ -145,7 +146,7 @@ export function CatalogSection({ products, bundle }: Props) {
                             {book.pages > 0 && `${book.pages} pages`}{book.pages > 0 && book.prompts > 0 && ' · '}{book.prompts > 0 && `${book.prompts} prompts`}
                           </p>
                         )}
-                        <p className="mt-2.5 text-[0.85rem] leading-relaxed text-muted-foreground line-clamp-3">{book.description}</p>
+                        <RichDescription text={book.description} className="mt-2.5" clamp />
                         <div className="mt-auto pt-4 border-t border-ink/8 mt-4">
                           <div className="flex items-baseline gap-2 mb-3">
                             <span className="font-serif text-[1.75rem] leading-none tracking-[-0.02em] text-ink">{formatPeso(book.price)}</span>

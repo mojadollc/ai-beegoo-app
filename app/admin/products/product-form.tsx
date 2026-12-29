@@ -122,10 +122,11 @@ export default function ProductForm({ initial }: { initial?: ProductFormData }) 
             <textarea
               value={form.description}
               onChange={(e) => set('description', e.target.value)}
-              rows={2}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
-              placeholder="Short description shown at checkout"
+              rows={10}
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y font-mono"
+              placeholder={`Short intro paragraph.\n\nWHAT YOU GET\n• 37-page PDF e-book\n• 86 copy-and-paste prompts\n\nWHO IT'S FOR\nBeginners and content creators.\n\nPLEASE NOTE\nDigital download only.`}
             />
+            <p className="text-gray-600 text-xs mt-1">Use blank lines to separate sections. Start bullet lines with &bull; Use ALL CAPS for section headings.</p>
           </div>
 
           <div>
