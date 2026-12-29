@@ -21,8 +21,9 @@ export default function OrdersPage() {
 
   useEffect(() => {
     fetch('/api/admin/orders')
-      .then((r) => r.json())
-      .then(setOrders)
+      .then((r) => { if (!r.ok) throw new Error(); return r.json() })
+      .then((d) => setOrders(Array.isArray(d) ? d : []))
+      .catch(() => setOrders([]))
       .finally(() => setLoading(false))
   }, [])
 

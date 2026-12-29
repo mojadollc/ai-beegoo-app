@@ -20,6 +20,18 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     router.push('/admin/login')
   }
 
+  useEffect(() => {
+    async function checkAuth() {
+      const res = await fetch('/api/admin/auth')
+      const data = await res.json()
+      if (!data.authenticated) {
+        await fetch('/api/admin/auth', { method: 'DELETE' })
+        router.push('/admin/login')
+      }
+    }
+    if (pathname !== '/admin/login') checkAuth()
+  }, [pathname, router])
+
   if (pathname === '/admin/login') return <>{children}</>
 
   return (
