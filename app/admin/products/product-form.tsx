@@ -252,43 +252,101 @@ export default function ProductForm({ initial }: { initial?: ProductFormData }) 
 function CoverUpload({ value, onChange }: { value: string; onChange: (url: string) => void }) {
   const ref = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [preview, setPreview] = useState<string | null>(null)
   const [error, setError] = useState('')
 
   async function handleFile(file: File) {
-    setUploading(true)
     setError('')
+    // Show local preview immediately
+    const localUrl = URL.createObjectURL(file)
+    setPreview(localUrl)
+    setUploading(true)
+    setProgress(0)
+
+    // Simulate progress with XHR for real upload progress
     const fd = new FormData()
     fd.append('file', file)
     fd.append('type', 'cover')
-    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd })
-    const data = await res.json()
-    if (res.ok) onChange(data.url)
-    else setError(data.error ?? 'Upload failed')
-    setUploading(false)
+
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const xhr = new XMLHttpRequest()
+        xhr.open('POST', '/api/admin/upload')
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) setProgress(Math.round((e.loaded / e.total) * 90))
+        }
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            const data = JSON.parse(xhr.responseText)
+            setProgress(100)
+            onChange(data.url)
+            resolve()
+          } else {
+            const data = JSON.parse(xhr.responseText).catch?.(() => ({}))
+            reject(new Error(data?.error ?? `Upload failed (${xhr.status})`))
+          }
+        }
+        xhr.onerror = () => reject(new Error('Network error'))
+        xhr.send(fd)
+      })
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Upload failed')
+      setPreview(null)
+    } finally {
+      setUploading(false)
+    }
   }
 
+  const displaySrc = preview ?? value ?? null
+
   return (
-    <div className="flex items-start gap-3">
-      {value && (
-        // eslint-disable-next-line @next/next-eslint/no-img-element
-        <img src={value} alt="cover" className="w-16 h-20 object-cover rounded border border-gray-700 flex-shrink-0" />
-      )}
-      <div className="flex-1 space-y-1.5">
-        <input
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          placeholder="https://... or upload below"
-        />
-        <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
-          onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
-        <button type="button" onClick={() => ref.current?.click()}
-          disabled={uploading}
-          className="text-xs px-3 py-1.5 rounded-lg border border-gray-700 text-gray-400 hover:text-white hover:border-gray-600 disabled:opacity-50 transition-colors">
-          {uploading ? 'Uploading…' : '↑ Upload image'}
-        </button>
-        {error && <p className="text-red-400 text-xs">{error}</p>}
+    <div className="space-y-2">
+      <div className="flex items-start gap-3">
+        {/* Thumbnail */}
+        <div className="w-16 h-20 rounded-lg border border-gray-700 bg-gray-800 flex items-center justify-center shrink-0 overflow-hidden">
+          {displaySrc
+            ? <img src={displaySrc} alt="cover preview" className="w-full h-full object-cover" />
+            : <span className="text-gray-600 text-[0.6rem] text-center px-1">No image</span>
+          }
+        </div>
+
+        <div className="flex-1 space-y-1.5">
+          <input
+            value={value}
+            onChange={(e) => { onChange(e.target.value); setPreview(null) }}
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            placeholder="https://... or upload below"
+          />
+          <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = '' }} />
+          <button type="button" onClick={() => ref.current?.click()}
+            disabled={uploading}
+            className="text-xs px-3 py-1.5 rounded-lg border border-gray-700 text-gray-400 hover:text-white hover:border-gray-600 disabled:opacity-50 transition-colors">
+            ↑ Upload image
+          </button>
+        </div>
       </div>
+
+      {/* Progress bar */}
+      {uploading && (
+        <div className="space-y-1">
+          <div className="flex justify-between text-xs text-gray-400">
+            <span>Uploading image…</span>
+            <span>{progress}%</span>
+          </div>
+          <div className="h-1.5 w-full rounded-full bg-gray-700 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-indigo-500 transition-all duration-200"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      )}
+      {!uploading && progress === 100 && (
+        <p className="text-xs text-green-400">✓ Image uploaded successfully</p>
+      )}
+      {error && <p className="text-red-400 text-xs">{error}</p>}
     </div>
   )
 }
@@ -296,38 +354,106 @@ function CoverUpload({ value, onChange }: { value: string; onChange: (url: strin
 function PdfUpload({ value, onChange }: { value: string; onChange: (filename: string) => void }) {
   const ref = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [fileInfo, setFileInfo] = useState<{ name: string; size: string } | null>(null)
   const [error, setError] = useState('')
 
   async function handleFile(file: File) {
-    setUploading(true)
     setError('')
+    setFileInfo({ name: file.name, size: (file.size / 1024 / 1024).toFixed(2) + ' MB' })
+    setUploading(true)
+    setProgress(0)
+
     const fd = new FormData()
     fd.append('file', file)
     fd.append('type', 'pdf')
-    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd })
-    const data = await res.json()
-    if (res.ok) onChange(data.filename)
-    else setError(data.error ?? 'Upload failed')
-    setUploading(false)
+
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const xhr = new XMLHttpRequest()
+        xhr.open('POST', '/api/admin/upload')
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) setProgress(Math.round((e.loaded / e.total) * 90))
+        }
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            const data = JSON.parse(xhr.responseText)
+            setProgress(100)
+            onChange(data.filename)
+            resolve()
+          } else {
+            try {
+              const data = JSON.parse(xhr.responseText)
+              reject(new Error(data?.error ?? `Upload failed (${xhr.status})`))
+            } catch {
+              reject(new Error(`Upload failed (${xhr.status})`))
+            }
+          }
+        }
+        xhr.onerror = () => reject(new Error('Network error'))
+        xhr.send(fd)
+      })
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Upload failed')
+      setFileInfo(null)
+    } finally {
+      setUploading(false)
+    }
   }
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
+      {/* PDF preview card */}
+      {(fileInfo || value) && (
+        <div className="flex items-center gap-3 rounded-lg border border-gray-700 bg-gray-800 px-3 py-2.5">
+          <div className="w-8 h-10 rounded bg-red-900/40 border border-red-800/50 flex items-center justify-center shrink-0">
+            <span className="text-[0.5rem] font-bold text-red-400 uppercase">PDF</span>
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-white text-xs font-medium truncate">{fileInfo?.name ?? value}</p>
+            {fileInfo?.size && <p className="text-gray-500 text-[0.65rem]">{fileInfo.size}</p>}
+            {value && !uploading && <p className="text-gray-500 text-[0.65rem] truncate">{value}</p>}
+          </div>
+          {!uploading && progress === 100 && (
+            <span className="text-green-400 text-xs shrink-0">✓</span>
+          )}
+        </div>
+      )}
+
       <div className="flex items-center gap-2">
         <input
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => { onChange(e.target.value); setFileInfo(null) }}
           className="flex-1 bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-white text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
           placeholder="the-ai-hero-playbook.pdf"
         />
         <input ref={ref} type="file" accept="application/pdf" className="hidden"
-          onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = '' }} />
         <button type="button" onClick={() => ref.current?.click()}
           disabled={uploading}
           className="text-xs px-3 py-1.5 rounded border border-gray-700 text-gray-400 hover:text-white hover:border-gray-600 disabled:opacity-50 transition-colors whitespace-nowrap">
-          {uploading ? 'Uploading…' : '↑ Upload PDF'}
+          ↑ Upload PDF
         </button>
       </div>
+
+      {/* Progress bar */}
+      {uploading && (
+        <div className="space-y-1">
+          <div className="flex justify-between text-xs text-gray-400">
+            <span>Uploading PDF…</span>
+            <span>{progress}%</span>
+          </div>
+          <div className="h-1.5 w-full rounded-full bg-gray-700 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-indigo-500 transition-all duration-200"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      )}
+      {!uploading && progress === 100 && (
+        <p className="text-xs text-green-400">✓ PDF uploaded successfully</p>
+      )}
       {error && <p className="text-red-400 text-xs">{error}</p>}
     </div>
   )

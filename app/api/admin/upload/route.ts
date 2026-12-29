@@ -5,6 +5,10 @@ import { randomBytes } from 'node:crypto'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60
+
+// Allow up to 52 MB request body (Next.js default is 4 MB)
+export const config = { api: { bodyParser: false, responseLimit: false } }
 
 const ALLOWED_IMAGE = ['image/jpeg', 'image/png', 'image/webp']
 const ALLOWED_PDF = ['application/pdf']
