@@ -7,8 +7,10 @@ import { LookInside } from '@/components/look-inside'
 import { MasteryPath } from '@/components/mastery-path'
 import { MobileCta } from '@/components/mobile-cta'
 import { PromptRewrite } from '@/components/prompt-rewrite'
+import { RecentBuyerToast } from '@/components/recent-buyer-toast'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { TestimonialsSection } from '@/components/testimonials-section'
 import { FAQS } from '@/lib/content'
 import { BUNDLE, EBOOKS } from '@/lib/catalog'
 
@@ -87,12 +89,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <LookInside />
         <MasteryPath />
         <BundleDeal wasCancelled={wasCancelled} />
+        <TestimonialsSection />
         <FaqSection />
         <FinalCta />
       </main>
 
       <SiteFooter />
       <MobileCta />
+      <RecentBuyerToast />
 
       <script
         type="application/ld+json"

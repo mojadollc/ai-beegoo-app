@@ -1,0 +1,117 @@
+'use client'
+
+import { useEffect, useState, useRef } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ShieldCheck } from 'lucide-react'
+
+type Buyer = {
+  initials: string
+  name: string       // e.g. "Maria S."
+  phone: string      // masked e.g. "0917****432"
+  location: string
+  item: string
+  ago: string
+}
+
+const BUYERS: Buyer[] = [
+  { initials: 'MS', name: 'Maria S.',    phone: '0917****432', location: 'Quezon City',    item: 'AI Hero Kit Bundle',    ago: 'Kakaibili lang' },
+  { initials: 'RD', name: 'Rodel D.',   phone: '0999****158', location: 'Cebu City',       item: 'AI Hero Kit Bundle',    ago: '2 minuto ang nakalipas' },
+  { initials: 'JA', name: 'Jasmine A.', phone: '0926****774', location: 'Davao City',      item: 'The Prompt Vault',      ago: '5 minuto ang nakalipas' },
+  { initials: 'CB', name: 'Carlo B.',   phone: '0945****391', location: 'Makati',          item: 'AI Hero Kit Bundle',    ago: '8 minuto ang nakalipas' },
+  { initials: 'LP', name: 'Liza P.',    phone: '0912****867', location: 'Iloilo City',     item: 'Hero Workflow Deck',    ago: '12 minuto ang nakalipas' },
+  { initials: 'NK', name: 'Noel K.',    phone: '0998****203', location: 'Batangas',        item: 'AI Hero Kit Bundle',    ago: '15 minuto ang nakalipas' },
+  { initials: 'SG', name: 'Sheila G.',  phone: '0933****519', location: 'CDO',             item: 'The Prompt Vault',      ago: '18 minuto ang nakalipas' },
+  { initials: 'MA', name: 'Mark A.',    phone: '0956****084', location: 'Pasig City',      item: 'AI Hero Kit Bundle',    ago: '22 minuto ang nakalipas' },
+  { initials: 'TL', name: 'Tanya L.',   phone: '0921****647', location: 'Taguig',          item: 'Hero Workflow Deck',    ago: '25 minuto ang nakalipas' },
+  { initials: 'BM', name: 'Bryan M.',   phone: '0977****312', location: 'Pampanga',        item: 'AI Hero Kit Bundle',    ago: '31 minuto ang nakalipas' },
+  { initials: 'AC', name: 'Ana C.',     phone: '0906****758', location: 'Laguna',          item: 'The Prompt Vault',      ago: '35 minuto ang nakalipas' },
+  { initials: 'JV', name: 'Jose V.',    phone: '0961****923', location: 'Zamboanga',       item: 'AI Hero Kit Bundle',    ago: '40 minuto ang nakalipas' },
+  { initials: 'RR', name: 'Rica R.',    phone: '0915****446', location: 'Bacolod',         item: 'Hero Workflow Deck',    ago: '45 minuto ang nakalipas' },
+  { initials: 'DT', name: 'Dante T.',   phone: '0942****189', location: 'General Santos',  item: 'AI Hero Kit Bundle',    ago: '52 minuto ang nakalipas' },
+  { initials: 'GN', name: 'Grace N.',   phone: '0908****537', location: 'Antipolo',        item: 'The Prompt Vault',      ago: '1 oras ang nakalipas' },
+  { initials: 'EF', name: 'Edwin F.',   phone: '0971****862', location: 'Baguio City',     item: 'AI Hero Kit Bundle',    ago: '1 oras ang nakalipas' },
+  { initials: 'VL', name: 'Vina L.',    phone: '0935****274', location: 'Leyte',           item: 'Hero Workflow Deck',    ago: '2 oras ang nakalipas' },
+  { initials: 'PO', name: 'Paolo O.',   phone: '0953****691', location: 'Cavite',          item: 'AI Hero Kit Bundle',    ago: '2 oras ang nakalipas' },
+]
+
+// Fisher-Yates shuffle
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+const SHOW_DELAY = 4_000   // wait 4s before first toast
+const VISIBLE_MS = 5_000   // show each toast for 5s
+const INTERVAL_MS = 9_000  // new toast every 9s
+
+export function RecentBuyerToast() {
+  const [current, setCurrent] = useState<Buyer | null>(null)
+  const [visible, setVisible] = useState(false)
+  const queueRef = useRef<Buyer[]>([])
+  const indexRef = useRef(0)
+
+  useEffect(() => {
+    queueRef.current = shuffle(BUYERS)
+    indexRef.current = 0
+
+    function showNext() {
+      if (indexRef.current >= queueRef.current.length) {
+        // reshuffle when all shown, avoid same first as last
+        const last = queueRef.current[queueRef.current.length - 1]
+        let next = shuffle(BUYERS)
+        if (next[0].initials === last.initials) next = [...next.slice(1), next[0]]
+        queueRef.current = next
+        indexRef.current = 0
+      }
+      setCurrent(queueRef.current[indexRef.current++])
+      setVisible(true)
+      setTimeout(() => setVisible(false), VISIBLE_MS)
+    }
+
+    const initial = setTimeout(showNext, SHOW_DELAY)
+    const interval = setInterval(showNext, INTERVAL_MS)
+    return () => { clearTimeout(initial); clearInterval(interval) }
+  }, [])
+
+  return (
+    <div className="fixed bottom-[5.5rem] left-3 z-50 md:bottom-6 md:left-4 pointer-events-none">
+      <AnimatePresence>
+        {visible && current && (
+          <motion.div
+            key={current.initials + current.ago}
+            initial={{ opacity: 0, y: 16, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+            transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-ink/10 bg-paper/95 backdrop-blur-md shadow-[0_8px_32px_-8px_rgba(16,36,29,0.25)] px-4 py-3 max-w-[280px] sm:max-w-[300px]"
+          >
+            {/* Avatar */}
+            <div className="size-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+              <span className="text-xs font-bold text-primary">{current.initials}</span>
+            </div>
+
+            {/* Text */}
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <p className="text-[0.8rem] font-semibold text-ink leading-tight">{current.name}</p>
+                <span className="text-[0.65rem] text-muted-foreground">· {current.location}</span>
+              </div>
+              <p className="text-[0.72rem] text-muted-foreground mt-0.5 leading-snug">
+                Bumili ng <span className="font-medium text-ink">{current.item}</span>
+              </p>
+              <p className="text-[0.65rem] text-muted-foreground mt-0.5">{current.phone}</p>
+              <div className="flex items-center gap-1 mt-1.5">
+                <ShieldCheck className="size-3 text-primary shrink-0" aria-hidden />
+                <span className="text-[0.62rem] text-primary font-medium">{current.ago}</span>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
