@@ -199,7 +199,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
       <SiteFooter />
       <MobileCta bundle={bundle} />
-      <RecentBuyerToast />
+      <RecentBuyerToast products={products} bundle={bundle} />
 
       <script
         type="application/ld+json"
