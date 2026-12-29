@@ -189,7 +189,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <Hero products={products} bundle={bundle} />
         <PromptRewrite />
         {products.length > 0 && <CatalogSection products={products} bundle={bundle} />}
-        <LookInside />
+        <LookInside products={products} />
         <MasteryPath />
         {bundle && <BundleDeal bundle={bundle} wasCancelled={wasCancelled} />}
         <TestimonialsSection />

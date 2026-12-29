@@ -1,33 +1,43 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { FiveBars } from '@/components/five-bars'
 import { Reveal, SlideIn } from '@/components/motion'
-import { PREVIEW_PAGES } from '@/lib/product'
 import { cn } from '@/lib/utils'
+import type { StorefrontProduct } from '@/lib/storefront-types'
 
-export function LookInside() {
+type PreviewItem = {
+  src: string
+  title: string
+  kicker: string
+  description: string
+}
+
+function buildPreviewItems(products: StorefrontProduct[]): PreviewItem[] {
+  if (products.length === 0) return []
+  return products.map((p, i) => ({
+    src: p.cover,
+    title: p.name,
+    kicker: p.tag || `Ebook ${String(i + 1).padStart(2, '0')}`,
+    description: p.tagline || p.description.split('\n')[0] || p.description.slice(0, 120),
+  }))
+}
+
+export function LookInside({ products }: { products: StorefrontProduct[] }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const active = PREVIEW_PAGES[activeIndex]
-  const total = PREVIEW_PAGES.length
 
-  useEffect(() => {
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [])
+  const items = buildPreviewItems(products)
+  const total = items.length
+  const active = items[activeIndex]
 
-  function showPrevious() {
-    setActiveIndex((index) => (index - 1 + total) % total)
-  }
+  if (total === 0) return null
 
-  function showNext() {
-    setActiveIndex((index) => (index + 1) % total)
-  }
+  function showPrevious() { setActiveIndex((i) => (i - 1 + total) % total) }
+  function showNext() { setActiveIndex((i) => (i + 1) % total) }
 
   function openDialog() {
     dialogRef.current?.showModal()
@@ -36,6 +46,7 @@ export function LookInside() {
 
   function closeDialog() {
     dialogRef.current?.close()
+    document.body.style.overflow = ''
   }
 
   return (
@@ -51,28 +62,26 @@ export function LookInside() {
               Flip through it <em className="italic text-sage">before you buy.</em>
             </h2>
             <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-sage/85">
-              Real pages from all three PDFs. No email gate, no fake mockups. If it does not feel
-              useful on screen, it will not feel useful on your desk either.
+              Real covers from every ebook in the collection. No email gate, no fake mockups.
             </p>
           </div>
           <a
-            href="/downloads/ai-hero-sample.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#catalog"
             className="inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-full border border-sage/25 px-5 py-3 text-sm font-semibold text-paper transition-colors hover:border-sage/60 hover:bg-paper/10 focus-visible:outline-sage"
           >
-            Read the free 10-page sample
+            See all ebooks
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </a>
         </Reveal>
 
         <SlideIn from="left" delay={0.1} className="mt-10 grid gap-8 lg:grid-cols-[1.04fr_0.96fr] lg:items-center xl:gap-12">
+          {/* Main preview */}
           <div className="blueprint relative overflow-hidden rounded-[2rem] border border-sage/15 bg-forest-soft/65 p-5 sm:p-8">
             <div className="mx-auto w-full max-w-[390px]">
               <button
                 type="button"
                 onClick={openDialog}
-                aria-label={`Open a larger preview of ${active.title}`}
+                aria-label={`Open larger preview of ${active.title}`}
                 className="group relative block w-full cursor-zoom-in rounded-[4px] focus-visible:outline-sage"
               >
                 <motion.div
@@ -83,7 +92,7 @@ export function LookInside() {
                 >
                   <Image
                     src={active.src}
-                    alt={`${active.kicker}: ${active.title}`}
+                    alt={`Cover of ${active.title}`}
                     width={900}
                     height={1273}
                     sizes="(min-width: 1024px) 390px, 80vw"
@@ -97,29 +106,32 @@ export function LookInside() {
               </button>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={showPrevious}
-                aria-label="Previous preview page"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-sage/25 text-paper transition-colors hover:border-sage/60 hover:bg-paper/10 focus-visible:outline-sage"
-              >
-                <ArrowLeft aria-hidden="true" className="size-4" />
-              </button>
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.17em] text-sage/80" aria-live="polite">
-                Page {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-              </p>
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Next preview page"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-sage/25 text-paper transition-colors hover:border-sage/60 hover:bg-paper/10 focus-visible:outline-sage"
-              >
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </button>
-            </div>
+            {total > 1 && (
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={showPrevious}
+                  aria-label="Previous ebook"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-sage/25 text-paper transition-colors hover:border-sage/60 hover:bg-paper/10 focus-visible:outline-sage"
+                >
+                  <ArrowLeft aria-hidden="true" className="size-4" />
+                </button>
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.17em] text-sage/80" aria-live="polite">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                </p>
+                <button
+                  type="button"
+                  onClick={showNext}
+                  aria-label="Next ebook"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-sage/25 text-paper transition-colors hover:border-sage/60 hover:bg-paper/10 focus-visible:outline-sage"
+                >
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </button>
+              </div>
+            )}
           </div>
 
+          {/* Info panel */}
           <div>
             <p className="eyebrow text-sage">{active.kicker}</p>
             <h3 className="mt-4 text-balance font-serif text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1] tracking-[-0.02em] text-paper">
@@ -129,61 +141,55 @@ export function LookInside() {
               {active.description}
             </p>
 
-            <div className="mt-7 grid grid-cols-4 gap-2.5 sm:gap-3">
-              {PREVIEW_PAGES.map((page, index) => (
-                <button
-                  key={page.src}
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={`Show ${page.kicker}: ${page.title}`}
-                  aria-current={index === activeIndex ? 'true' : undefined}
-                  className={cn(
-                    'group relative overflow-hidden rounded-lg border transition-all duration-200 focus-visible:outline-sage',
-                    index === activeIndex
-                      ? 'border-sage opacity-100 shadow-[0_0_0_1px_rgba(196,216,197,0.35)]'
-                      : 'border-transparent opacity-55 hover:opacity-100',
-                  )}
-                >
-                  <Image
-                    src={page.src}
-                    alt=""
-                    width={900}
-                    height={1273}
-                    sizes="(min-width: 1024px) 110px, 22vw"
-                    className="h-auto w-full"
-                  />
-                  <span className="absolute left-2 top-2 rounded-sm bg-ink/85 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-[0.08em] text-paper">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                </button>
-              ))}
-            </div>
+            {/* Thumbnail strip */}
+            {total > 1 && (
+              <div className={`mt-7 grid gap-2.5 sm:gap-3 ${total <= 4 ? 'grid-cols-4' : 'grid-cols-4'}`}>
+                {items.map((item, index) => (
+                  <button
+                    key={item.src + index}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`Show ${item.title}`}
+                    aria-current={index === activeIndex ? 'true' : undefined}
+                    className={cn(
+                      'group relative overflow-hidden rounded-lg border transition-all duration-200 focus-visible:outline-sage',
+                      index === activeIndex
+                        ? 'border-sage opacity-100 shadow-[0_0_0_1px_rgba(196,216,197,0.35)]'
+                        : 'border-transparent opacity-55 hover:opacity-100',
+                    )}
+                  >
+                    <Image
+                      src={item.src}
+                      alt=""
+                      width={900}
+                      height={1273}
+                      sizes="(min-width: 1024px) 110px, 22vw"
+                      className="h-auto w-full"
+                    />
+                    <span className="absolute left-2 top-2 rounded-sm bg-ink/85 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-[0.08em] text-paper">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
             <p className="mt-4 text-sm text-sage/65">
-              Select a page to preview it. Click the large page to expand.
+              {total > 1 ? 'Select a cover to preview it. Click the large image to expand.' : 'Click the cover to expand.'}
             </p>
           </div>
         </SlideIn>
       </div>
 
+      {/* Lightbox dialog */}
       <dialog
         ref={dialogRef}
-        aria-label="Larger page preview"
+        aria-label="Larger cover preview"
         className="preview-dialog m-auto w-[min(92vw,760px)]"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) closeDialog()
-        }}
-        onClose={() => {
-          document.body.style.overflow = ''
-        }}
-        onKeyDown={(event) => {
-          if (event.key === 'ArrowLeft') {
-            event.preventDefault()
-            showPrevious()
-          }
-          if (event.key === 'ArrowRight') {
-            event.preventDefault()
-            showNext()
-          }
+        onClick={(e) => { if (e.target === e.currentTarget) closeDialog() }}
+        onClose={() => { document.body.style.overflow = '' }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); showPrevious() }
+          if (e.key === 'ArrowRight') { e.preventDefault(); showNext() }
         }}
       >
         <div className="flex max-h-[92vh] w-full flex-col items-center">
@@ -194,7 +200,7 @@ export function LookInside() {
             <button
               type="button"
               onClick={closeDialog}
-              aria-label="Close larger preview"
+              aria-label="Close preview"
               className="inline-flex size-10 items-center justify-center rounded-full border border-sage/25 text-paper transition-colors hover:bg-paper/10 focus-visible:outline-sage"
             >
               <X aria-hidden="true" className="size-5" />
@@ -205,7 +211,7 @@ export function LookInside() {
             <Image
               key={active.src}
               src={active.src}
-              alt={`${active.kicker}: ${active.title}`}
+              alt={`Cover of ${active.title}`}
               width={900}
               height={1273}
               sizes="(min-width: 760px) 760px, 92vw"
@@ -213,25 +219,27 @@ export function LookInside() {
             />
           </div>
 
-          <div className="mt-3 flex w-full items-center justify-between gap-3 text-sm text-paper">
-            <button
-              type="button"
-              onClick={showPrevious}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-medium transition-colors hover:bg-paper/10 focus-visible:outline-sage"
-            >
-              <ArrowLeft aria-hidden="true" className="size-4" />
-              Previous
-            </button>
-            <p className="hidden text-center text-sage/80 sm:block">{active.title}</p>
-            <button
-              type="button"
-              onClick={showNext}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-medium transition-colors hover:bg-paper/10 focus-visible:outline-sage"
-            >
-              Next
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </button>
-          </div>
+          {total > 1 && (
+            <div className="mt-3 flex w-full items-center justify-between gap-3 text-sm text-paper">
+              <button
+                type="button"
+                onClick={showPrevious}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-medium transition-colors hover:bg-paper/10 focus-visible:outline-sage"
+              >
+                <ArrowLeft aria-hidden="true" className="size-4" />
+                Previous
+              </button>
+              <p className="hidden text-center text-sage/80 sm:block">{active.title}</p>
+              <button
+                type="button"
+                onClick={showNext}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-medium transition-colors hover:bg-paper/10 focus-visible:outline-sage"
+              >
+                Next
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </button>
+            </div>
+          )}
         </div>
       </dialog>
     </section>
