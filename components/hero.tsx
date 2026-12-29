@@ -45,8 +45,36 @@ export function Hero() {
             Mula sa basic hanggang advanced techniques, matututunan mo kung paano gumawa ng powerful prompts, makatipid ng oras, mapabilis ang trabaho, at makabuo ng professional-quality outputs gamit ang AI.
           </motion.p>
 
-          {/* Stats row */}
-          <motion.div {...rise(0.22)} className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+          {/* Benefit bullets */}
+          <motion.ul {...rise(0.21)} className="mt-5 space-y-2">
+            {[
+              'Matutong gumawa ng effective AI prompts.',
+              'Makakuha ng mas accurate at quality na results.',
+              'Matutunan ang advanced AI techniques.',
+              'Gumawa ng repeatable AI workflows.',
+              'Magamit ang AI para sa negosyo, trabaho, at personal projects.',
+            ].map((text, i) => (
+              <motion.li
+                key={text}
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.45, delay: 0.28 + i * 0.08, ease: EASE } satisfies Transition}
+                className="flex items-start gap-2.5"
+              >
+                <motion.span
+                  initial={{ scale: 0, rotate: -45 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ duration: 0.35, delay: 0.32 + i * 0.08, type: 'spring', bounce: 0.5 } satisfies Transition}
+                  className="mt-[0.15rem] flex size-[1.1rem] shrink-0 items-center justify-center rounded-full bg-primary/12 text-[0.6rem] text-primary"
+                  aria-hidden
+                >
+                  ✓
+                </motion.span>
+                <span className="text-[0.9rem] leading-snug text-muted-foreground">{text}</span>
+              </motion.li>
+            ))}
+          </motion.ul>
+          <motion.div {...rise(0.68)} className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
             {[
               { value: EBOOKS.length, label: 'ebooks' },
               { value: `${BUNDLE.totalPages}+`, label: 'pages' },
