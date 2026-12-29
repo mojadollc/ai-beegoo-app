@@ -109,7 +109,9 @@ export async function createCheckoutSession({ origin, reference, product, custom
             currency: product.currency,
             quantity: 1,
             description: product.description,
-            images: product.cover ? [`${origin}${product.cover}`] : [],
+            images: product.cover
+              ? [product.cover.startsWith('http') ? product.cover : `${origin}${product.cover}`]
+              : [],
           },
         ],
         payment_method_types: ['card', 'gcash', 'qrph'],
