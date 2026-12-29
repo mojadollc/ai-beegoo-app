@@ -18,7 +18,7 @@
 module.exports = {
   apps: [
     {
-      name: 'beegoo-ai',
+      name: 'ai-prompt',
       script: 'node_modules/.bin/next',
       args: 'start',
       cwd: process.cwd(),
