@@ -29,6 +29,7 @@ type CheckoutButtonProps = {
   label: string
   productId?: string
   productName?: string
+  productPrice?: number
   variant?: Variant
   size?: Size
   className?: string
@@ -40,6 +41,7 @@ export function CheckoutButton({
   label,
   productId,
   productName,
+  productPrice,
   variant = 'primary',
   size = 'md',
   className,
@@ -69,6 +71,7 @@ export function CheckoutButton({
         onClose={() => setModalOpen(false)}
         productId={resolvedProductId}
         productName={productName}
+        productPrice={productPrice}
       />
     </>
   )
