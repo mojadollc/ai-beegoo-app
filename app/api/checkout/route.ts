@@ -44,6 +44,13 @@ export async function POST(request: Request) {
       ? (body as { product?: unknown }).product
       : undefined
 
+  const customerName = body && typeof body === 'object' && !Array.isArray(body)
+    ? (body as { name?: unknown }).name : undefined
+  const customerPhone = body && typeof body === 'object' && !Array.isArray(body)
+    ? (body as { phone?: unknown }).phone : undefined
+  const customerEmail = body && typeof body === 'object' && !Array.isArray(body)
+    ? (body as { email?: unknown }).email : undefined
+
   // Resolve product — check catalog ebooks first, then bundle, then DB
   let product: { id: string; name: string; description: string; priceInCentavos: number; currency: string; cover: string } | null = null
 
@@ -97,6 +104,11 @@ export async function POST(request: Request) {
       origin,
       reference: createReferenceNumber(),
       product,
+      customer: {
+        name: typeof customerName === 'string' ? customerName : undefined,
+        phone: typeof customerPhone === 'string' ? customerPhone : undefined,
+        email: typeof customerEmail === 'string' ? customerEmail : undefined,
+      },
     })
 
     const response = json({ checkoutUrl: session.checkoutUrl, sessionId: session.sessionId })

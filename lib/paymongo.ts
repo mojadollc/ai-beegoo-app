@@ -90,10 +90,11 @@ type CheckoutSessionResponse = {
   }
 }
 
-export async function createCheckoutSession({ origin, reference, product }: {
+export async function createCheckoutSession({ origin, reference, product, customer }: {
   origin: string
   reference: string
   product: { id: string; name: string; priceInCentavos: number; currency: string; description: string; cover: string }
+  customer?: { name?: string; phone?: string; email?: string }
 }) {
   const secretKey = await getPaymongoSecretKeyFromStore()
   if (!secretKey) throw new PaymongoNotConfiguredError()
@@ -116,8 +117,18 @@ export async function createCheckoutSession({ origin, reference, product }: {
         cancel_url: `${origin}/?checkout=cancelled#get-the-kit`,
         reference_number: reference,
         send_email_receipt: true,
+        ...(customer?.email ? { customer_email: customer.email } : {}),
+        ...(customer?.name || customer?.phone ? {
+          billing: {
+            name: customer.name ?? '',
+            phone: customer.phone ?? '',
+            email: customer.email ?? '',
+          },
+        } : {}),
         metadata: {
           product: product.id,
+          ...(customer?.name ? { customer_name: customer.name } : {}),
+          ...(customer?.phone ? { customer_phone: customer.phone } : {}),
         },
       },
     },

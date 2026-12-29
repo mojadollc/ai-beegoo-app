@@ -63,6 +63,24 @@ export async function migrate(): Promise<void> {
     CREATE INDEX IF NOT EXISTS orders_reference_idx ON orders (reference);
     CREATE INDEX IF NOT EXISTS orders_session_id_idx ON orders (session_id);
     CREATE INDEX IF NOT EXISTS orders_status_idx ON orders (status);
+
+    CREATE TABLE IF NOT EXISTS visitors (
+      id         BIGSERIAL PRIMARY KEY,
+      ip         TEXT NOT NULL,
+      country    TEXT,
+      region     TEXT,
+      city       TEXT,
+      lat        DOUBLE PRECISION,
+      lng        DOUBLE PRECISION,
+      isp        TEXT,
+      user_agent TEXT,
+      path       TEXT,
+      referrer   TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS visitors_created_at_idx ON visitors (created_at DESC);
+    CREATE INDEX IF NOT EXISTS visitors_ip_idx ON visitors (ip);
   `)
 
   // Seed default product if table is empty
@@ -135,6 +153,21 @@ export type Order = {
   status: 'paid' | 'pending' | 'failed'
   customerEmail?: string
   paidAt: string | null
+  createdAt: string
+}
+
+export type Visitor = {
+  id: number
+  ip: string
+  country: string | null
+  region: string | null
+  city: string | null
+  lat: number | null
+  lng: number | null
+  isp: string | null
+  userAgent: string | null
+  path: string | null
+  referrer: string | null
   createdAt: string
 }
 
@@ -309,4 +342,41 @@ export async function getOrderStats() {
     revenue: totals.rows[0].revenue,
     recentOrders: recent.rows.map(rowToOrder),
   }
+}
+
+// ─── Visitors ─────────────────────────────────────────────────────────────────
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function rowToVisitor(row: any): Visitor {
+  return {
+    id: row.id,
+    ip: row.ip,
+    country: row.country ?? null,
+    region: row.region ?? null,
+    city: row.city ?? null,
+    lat: row.lat != null ? Number(row.lat) : null,
+    lng: row.lng != null ? Number(row.lng) : null,
+    isp: row.isp ?? null,
+    userAgent: row.user_agent ?? null,
+    path: row.path ?? null,
+    referrer: row.referrer ?? null,
+    createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : row.created_at,
+  }
+}
+
+export async function saveVisitor(v: Omit<Visitor, 'id' | 'createdAt'>): Promise<void> {
+  await migrate()
+  await getPool().query(
+    `INSERT INTO visitors (ip, country, region, city, lat, lng, isp, user_agent, path, referrer)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+    [v.ip, v.country, v.region, v.city, v.lat, v.lng, v.isp, v.userAgent, v.path, v.referrer],
+  )
+}
+
+export async function getVisitors(limit = 500): Promise<Visitor[]> {
+  await migrate()
+  const { rows } = await getPool().query(
+    'SELECT * FROM visitors ORDER BY created_at DESC LIMIT $1', [limit],
+  )
+  return rows.map(rowToVisitor)
 }

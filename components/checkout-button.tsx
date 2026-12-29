@@ -1,9 +1,10 @@
 'use client'
 
 import { ReactNode, useState } from 'react'
-import { ArrowUpRight, LoaderCircle } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { BUNDLE } from '@/lib/catalog'
 import { cn } from '@/lib/utils'
+import { CheckoutModal } from '@/components/checkout-modal'
 
 type Variant = 'primary' | 'paper' | 'outline' | 'header'
 type Size = 'md' | 'lg'
@@ -26,7 +27,8 @@ const sizeClasses: Record<Size, string> = {
 
 type CheckoutButtonProps = {
   label: string
-  productId?: string   // defaults to bundle id
+  productId?: string
+  productName?: string
   variant?: Variant
   size?: Size
   className?: string
@@ -37,75 +39,37 @@ type CheckoutButtonProps = {
 export function CheckoutButton({
   label,
   productId,
+  productName,
   variant = 'primary',
   size = 'md',
   className,
-  errorClassName = 'text-destructive',
   icon,
 }: CheckoutButtonProps) {
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  // Default to the bundle if no specific product is requested
+  const [modalOpen, setModalOpen] = useState(false)
   const resolvedProductId = productId ?? BUNDLE.id
 
-  async function startCheckout() {
-    if (isLoading) return
-    setError(null)
-    setIsLoading(true)
-
-    try {
-      const response = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product: resolvedProductId }),
-      })
-      const data = (await response.json().catch(() => null)) as
-        | { checkoutUrl?: unknown; message?: unknown }
-        | null
-
-      if (!response.ok || typeof data?.checkoutUrl !== 'string') {
-        setError(
-          typeof data?.message === 'string'
-            ? data.message
-            : 'Checkout could not be started. Please try again in a moment.',
-        )
-        setIsLoading(false)
-        return
-      }
-
-      window.location.assign(data.checkoutUrl)
-    } catch {
-      setError('Checkout could not be started. Check your connection and try again.')
-      setIsLoading(false)
-    }
-  }
-
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <>
       <button
         type="button"
-        onClick={startCheckout}
-        disabled={isLoading}
-        aria-busy={isLoading}
+        onClick={() => setModalOpen(true)}
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-full font-semibold leading-none transition-all duration-200 active:translate-y-px disabled:cursor-wait disabled:opacity-80',
+          'inline-flex items-center justify-center gap-2 rounded-full font-semibold leading-none transition-all duration-200 active:translate-y-px',
           variantClasses[variant],
           variant === 'header' ? '' : sizeClasses[size],
+          className,
         )}
       >
-        {isLoading ? (
-          <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-        ) : (
-          icon ?? <ArrowUpRight aria-hidden="true" className="size-[1.1em]" />
-        )}
-        <span>{isLoading ? 'Opening secure checkout…' : label}</span>
+        {icon ?? <ArrowUpRight aria-hidden="true" className="size-[1.1em]" />}
+        <span>{label}</span>
       </button>
-      {error ? (
-        <p role="status" aria-live="polite" className={cn('max-w-md text-sm leading-relaxed', errorClassName)}>
-          {error}
-        </p>
-      ) : null}
-    </div>
+
+      <CheckoutModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        productId={resolvedProductId}
+        productName={productName}
+      />
+    </>
   )
 }

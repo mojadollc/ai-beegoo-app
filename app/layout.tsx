@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import { PRODUCT } from '@/lib/product'
+import { VisitorTracker } from '@/components/visitor-tracker'
 import './globals.css'
 
 const instrumentSans = Instrument_Sans({
@@ -87,6 +88,7 @@ export default function RootLayout({
     <html lang="en" className={`${instrumentSans.variable} ${instrumentSerif.variable} bg-background`}>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {children}
+        <VisitorTracker />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
