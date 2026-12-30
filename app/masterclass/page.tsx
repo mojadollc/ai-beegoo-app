@@ -45,7 +45,7 @@ export default async function MasterclassPage() {
 
         <section className="wrap pb-20">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {MASTERCLASSES.map((cls) => (
+            {MASTERCLASSES.map(({ promptTemplate: _, ...cls }) => (
               <MasterclassEnrollCard key={cls.id} masterclass={cls} price={price} />
             ))}
           </div>

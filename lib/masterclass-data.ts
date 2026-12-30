@@ -45,6 +45,9 @@ export type MasterClass = {
   promptTemplate: (values: Record<string, string>) => string
 }
 
+// Serializable version safe to pass to Client Components
+export type MasterClassData = Omit<MasterClass, 'promptTemplate'>
+
 export const MASTERCLASSES: MasterClass[] = [
   {
     id: 'ai-drama-series',

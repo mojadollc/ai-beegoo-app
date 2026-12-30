@@ -30,6 +30,9 @@ export default async function MasterclassDashboardPage({ params, searchParams }:
   const cls = MASTERCLASSES.find((c) => c.id === classId)
   if (!cls) notFound()
 
+  // Strip the function — only pass serializable data to client components
+  const { promptTemplate: _, ...clsData } = cls
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="border-b border-ink/10">
@@ -47,7 +50,7 @@ export default async function MasterclassDashboardPage({ params, searchParams }:
 
       <main className="flex-1">
         <MasterclassGate sessionId={session_id ?? null} classId={classId}>
-          <MasterclassBuilder masterclass={cls} />
+          <MasterclassBuilder classData={clsData} classId={classId} />
         </MasterclassGate>
       </main>
 

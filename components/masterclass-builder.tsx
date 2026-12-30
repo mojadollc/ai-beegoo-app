@@ -7,9 +7,10 @@ import {
   BookOpen, Lightbulb, PenLine, CheckCircle2, Lock, Menu, X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import type { MasterClass } from '@/lib/masterclass-data'
+import type { MasterClassData } from '@/lib/masterclass-data'
+import { MASTERCLASSES } from '@/lib/masterclass-data'
 
-type Props = { masterclass: MasterClass }
+type Props = { classData: MasterClassData; classId: string }
 
 type View = { kind: 'lesson'; index: number } | { kind: 'builder' }
 
@@ -19,7 +20,7 @@ const AI_TOOLS = [
   { name: 'Gemini', url: 'https://gemini.google.com' },
 ]
 
-export function MasterclassBuilder({ masterclass: cls }: Props) {
+export function MasterclassBuilder({ classData: cls, classId }: Props) {
   const [view, setView] = useState<View>({ kind: 'lesson', index: 0 })
   const [completedLessons, setCompletedLessons] = useState<Set<number>>(new Set())
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -29,6 +30,9 @@ export function MasterclassBuilder({ masterclass: cls }: Props) {
   const [values, setValues] = useState<Record<string, string>>({})
   const [generated, setGenerated] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+
+  // Look up the prompt template function client-side by classId
+  const promptTemplate = MASTERCLASSES.find((c) => c.id === classId)?.promptTemplate
 
   const totalLessons = cls.lessons.length
   const allLessonsComplete = completedLessons.size >= totalLessons
@@ -62,7 +66,7 @@ export function MasterclassBuilder({ masterclass: cls }: Props) {
 
   function handleBuilderNext() {
     if (isLastBuilderStep) {
-      setGenerated(cls.promptTemplate(values))
+      setGenerated(promptTemplate ? promptTemplate(values) : JSON.stringify(values, null, 2))
     } else {
       setBuilderStep((s) => s + 1)
     }

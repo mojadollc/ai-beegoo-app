@@ -3,9 +3,9 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { CheckoutModal } from '@/components/checkout-modal'
-import type { MasterClass } from '@/lib/masterclass-data'
+import type { MasterClassData } from '@/lib/masterclass-data'
 
-type Props = { masterclass: MasterClass; price: number }
+type Props = { masterclass: MasterClassData; price: number }
 
 export function MasterclassEnrollCard({ masterclass: cls, price }: Props) {
   const [open, setOpen] = useState(false)
