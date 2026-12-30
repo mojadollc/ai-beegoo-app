@@ -16,6 +16,8 @@ import { FAQS } from '@/lib/content'
 import { getStorefrontData } from '@/lib/storefront'
 import { getMasterclassPrice } from '@/lib/masterclass-price'
 
+export const dynamic = 'force-dynamic'
+
 type HomePageProps = {
   searchParams: Promise<{ checkout?: string | string[] }>
 }

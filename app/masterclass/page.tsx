@@ -7,6 +7,8 @@ import { MasterclassEnrollCard } from '@/components/masterclass-enroll-card'
 import { MASTERCLASSES } from '@/lib/masterclass-data'
 import { getMasterclassPrice } from '@/lib/masterclass-price'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'AI Prompt Masterclass — Beegoo AI',
   description: 'Enroll in step-by-step AI prompt masterclasses. Build real prompts for Drama, Ads, Affiliate, UGC, Business, Explainers, and Viral Shorts.',

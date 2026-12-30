@@ -3,6 +3,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { MASTERCLASSES } from '@/lib/masterclass-data'
 import { getMasterclassPrice } from '@/lib/masterclass-price'
 
+export const dynamic = 'force-dynamic'
+
 export async function MasterclassSection() {
   const price = await getMasterclassPrice()
   return (
