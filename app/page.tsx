@@ -14,6 +14,7 @@ import { SiteHeader } from '@/components/site-header'
 import { TestimonialsSection } from '@/components/testimonials-section'
 import { FAQS } from '@/lib/content'
 import { getStorefrontData } from '@/lib/storefront'
+import { getMasterclassPrice } from '@/lib/masterclass-price'
 
 type HomePageProps = {
   searchParams: Promise<{ checkout?: string | string[] }>
@@ -24,6 +25,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const wasCancelled = params.checkout === 'cancelled'
 
   const { products, bundle } = await getStorefrontData()
+  const masterclassPrice = await getMasterclassPrice()
 
   const SITE_URL = 'https://ai-prompt.beegoo.app'
 
@@ -184,7 +186,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         Skip to content
       </a>
 
-      <SiteHeader bundle={bundle} />
+      <SiteHeader bundle={bundle} masterclassPrice={masterclassPrice} />
 
       <main id="main">
         <Hero products={products} bundle={bundle} />
