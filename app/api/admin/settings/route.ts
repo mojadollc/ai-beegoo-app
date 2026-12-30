@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   const updates: Record<string, string> = {}
 
   // Only update fields that are not masked placeholders
-  const stringFields = ['siteUrl', 'supportEmail', 'storeName', 'webhookUrl', 'paymongoPublicKey', 'masterclassPrice'] as const
+  const stringFields = ['siteUrl', 'supportEmail', 'storeName', 'webhookUrl', 'paymongoPublicKey', 'masterclassPrice', 'masterclassActiveIds'] as const
   for (const field of stringFields) {
     if (typeof body[field] === 'string') updates[field] = body[field]
   }
