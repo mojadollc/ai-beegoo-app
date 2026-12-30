@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import { PRODUCT } from '@/lib/product'
 import { GoogleAnalytics } from '@/components/google-analytics'
+import { MetaPixel } from '@/components/meta-pixel'
 import { VisitorTracker } from '@/components/visitor-tracker'
 import './globals.css'
 
@@ -129,6 +130,9 @@ export default function RootLayout({
         {process.env.NODE_ENV === 'production' && <Analytics />}
         {process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics id={process.env.NEXT_PUBLIC_GA_ID} />
+        )}
+        {process.env.NODE_ENV === 'production' && (
+          <MetaPixel id="3067939633389947" />
         )}
       </body>
     </html>
