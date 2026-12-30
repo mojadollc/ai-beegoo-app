@@ -4,13 +4,15 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Copy, Check, ChevronRight, ChevronLeft, Sparkles, RotateCcw,
-  BookOpen, Lightbulb, PenLine, CheckCircle2, Lock, Menu, X,
+  BookOpen, Lightbulb, PenLine, CheckCircle2, Lock, Menu, X, LoaderCircle,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { MasterClassData } from '@/lib/masterclass-data'
-import { MASTERCLASSES } from '@/lib/masterclass-data'
 
-type Props = { classData: MasterClassData; classId: string }
+type Props = {
+  classData: MasterClassData
+  generatePrompt: (values: Record<string, string>) => Promise<string>
+}
 
 type View = { kind: 'lesson'; index: number } | { kind: 'builder' }
 
@@ -20,19 +22,16 @@ const AI_TOOLS = [
   { name: 'Gemini', url: 'https://gemini.google.com' },
 ]
 
-export function MasterclassBuilder({ classData: cls, classId }: Props) {
+export function MasterclassBuilder({ classData: cls, generatePrompt }: Props) {
   const [view, setView] = useState<View>({ kind: 'lesson', index: 0 })
   const [completedLessons, setCompletedLessons] = useState<Set<number>>(new Set())
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
-  // Prompt builder state
   const [builderStep, setBuilderStep] = useState(0)
   const [values, setValues] = useState<Record<string, string>>({})
   const [generated, setGenerated] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
-
-  // Look up the prompt template function client-side by classId
-  const promptTemplate = MASTERCLASSES.find((c) => c.id === classId)?.promptTemplate
+  const [generating, setGenerating] = useState(false)
 
   const totalLessons = cls.lessons.length
   const allLessonsComplete = completedLessons.size >= totalLessons
@@ -51,7 +50,6 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
     setSidebarOpen(false)
   }
 
-  // Builder helpers
   const currentBuilderStep = cls.steps[builderStep]
   const totalBuilderSteps = cls.steps.length
   const isLastBuilderStep = builderStep === totalBuilderSteps - 1
@@ -64,9 +62,15 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
     return currentBuilderStep.fields.every((f) => (values[f.key] ?? '').trim().length > 0)
   }
 
-  function handleBuilderNext() {
+  async function handleBuilderNext() {
     if (isLastBuilderStep) {
-      setGenerated(promptTemplate ? promptTemplate(values) : JSON.stringify(values, null, 2))
+      setGenerating(true)
+      try {
+        const result = await generatePrompt(values)
+        setGenerated(result)
+      } finally {
+        setGenerating(false)
+      }
     } else {
       setBuilderStep((s) => s + 1)
     }
@@ -207,7 +211,6 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
               transition={{ duration: 0.25 }}
               className="max-w-2xl mx-auto px-4 py-10 md:py-14"
             >
-              {/* Lesson header */}
               <div className="mb-8">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-[0.65rem] font-bold uppercase tracking-widest text-primary">
@@ -224,7 +227,6 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
                 </p>
               </div>
 
-              {/* Concepts */}
               <div className="mb-8 space-y-4">
                 <div className="flex items-center gap-2 mb-4">
                   <BookOpen className="size-4 text-primary" />
@@ -238,7 +240,6 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
                 ))}
               </div>
 
-              {/* Examples */}
               <div className="mb-8">
                 <div className="flex items-center gap-2 mb-4">
                   <PenLine className="size-4 text-primary" />
@@ -262,7 +263,6 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
                 </div>
               </div>
 
-              {/* Insight */}
               <div className="mb-8 rounded-2xl bg-primary/8 border border-primary/20 p-5">
                 <div className="flex items-start gap-3">
                   <Lightbulb className="size-4 text-primary shrink-0 mt-0.5" />
@@ -273,7 +273,6 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
                 </div>
               </div>
 
-              {/* Practice tip */}
               <div className="mb-10 rounded-2xl bg-secondary/60 border border-ink/10 p-5">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
@@ -284,7 +283,6 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
                 </div>
               </div>
 
-              {/* Navigation */}
               <div className="flex items-center gap-3">
                 {view.index > 0 && (
                   <button
@@ -347,7 +345,6 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
                 )}
               </div>
 
-              {/* Builder progress */}
               {!generated && (
                 <div className="mb-8 flex gap-1.5">
                   {cls.steps.map((s, i) => (
@@ -419,10 +416,12 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
                       )}
                       <button
                         onClick={handleBuilderNext}
-                        disabled={!canProceedBuilder()}
+                        disabled={!canProceedBuilder() || generating}
                         className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                       >
-                        {isLastBuilderStep ? (
+                        {generating ? (
+                          <><LoaderCircle className="size-4 animate-spin" />Generating…</>
+                        ) : isLastBuilderStep ? (
                           <><Sparkles className="size-4" />Generate My Prompt</>
                         ) : (
                           <>Next Step<ChevronRight className="size-4" /></>
@@ -491,7 +490,7 @@ export function MasterclassBuilder({ classData: cls, classId }: Props) {
                     </div>
 
                     <div className="mt-6 rounded-xl bg-secondary/60 px-4 py-3 text-sm text-muted-foreground leading-relaxed">
-                      💡 <strong className="text-ink">Pro tip:</strong> After pasting, tell the AI to refine it — try "make it longer", "add more examples", or "rewrite in a more casual tone".
+                      💡 <strong className="text-ink">Pro tip:</strong> After pasting, tell the AI to refine it — try &quot;make it longer&quot;, &quot;add more examples&quot;, or &quot;rewrite in a more casual tone&quot;.
                     </div>
                   </motion.div>
                 )}

@@ -4,7 +4,8 @@ import { ArrowLeft } from 'lucide-react'
 import { Logo } from '@/components/logo'
 import { SiteFooter } from '@/components/site-footer'
 import { MasterclassEnrollCard } from '@/components/masterclass-enroll-card'
-import { MASTERCLASSES, getMasterclassPrice } from '@/lib/masterclass-data'
+import { MASTERCLASSES } from '@/lib/masterclass-data'
+import { getMasterclassPrice } from '@/lib/masterclass-price'
 
 export const metadata: Metadata = {
   title: 'AI Prompt Masterclass — Beegoo AI',

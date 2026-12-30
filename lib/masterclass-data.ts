@@ -692,12 +692,3 @@ export const MASTERCLASSES: MasterClass[] = [
 export const MASTERCLASS_PRICE = 699
 export const MASTERCLASS_CURRENCY = 'PHP'
 
-export async function getMasterclassPrice(): Promise<number> {
-  try {
-    const { getSettings } = await import('@/lib/admin/store')
-    const settings = await getSettings()
-    const parsed = parseInt(settings.masterclassPrice, 10)
-    if (!isNaN(parsed) && parsed > 0) return parsed
-  } catch {}
-  return MASTERCLASS_PRICE
-}

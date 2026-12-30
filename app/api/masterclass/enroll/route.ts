@@ -6,7 +6,8 @@ import {
   PaymongoNotConfiguredError,
   PaymongoRequestError,
 } from '@/lib/paymongo'
-import { MASTERCLASSES, MASTERCLASS_CURRENCY, getMasterclassPrice } from '@/lib/masterclass-data'
+import { MASTERCLASSES, MASTERCLASS_CURRENCY } from '@/lib/masterclass-data'
+import { getMasterclassPrice } from '@/lib/masterclass-price'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 import { resolveSiteOrigin } from '@/lib/site-origin'
 

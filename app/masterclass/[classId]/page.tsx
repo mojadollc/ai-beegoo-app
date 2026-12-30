@@ -30,7 +30,15 @@ export default async function MasterclassDashboardPage({ params, searchParams }:
   const cls = MASTERCLASSES.find((c) => c.id === classId)
   if (!cls) notFound()
 
-  // Strip the function — only pass serializable data to client components
+  // Server action — runs on the server, never exposes the function to the client bundle
+  async function generatePrompt(values: Record<string, string>): Promise<string> {
+    'use server'
+    const found = MASTERCLASSES.find((c) => c.id === classId)
+    if (!found) return ''
+    return found.promptTemplate(values)
+  }
+
+  // Strip the non-serializable function before passing to client
   const { promptTemplate: _, ...clsData } = cls
 
   return (
@@ -50,7 +58,7 @@ export default async function MasterclassDashboardPage({ params, searchParams }:
 
       <main className="flex-1">
         <MasterclassGate sessionId={session_id ?? null} classId={classId}>
-          <MasterclassBuilder classData={clsData} classId={classId} />
+          <MasterclassBuilder classData={clsData} generatePrompt={generatePrompt} />
         </MasterclassGate>
       </main>
 

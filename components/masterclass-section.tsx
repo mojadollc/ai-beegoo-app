@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { MASTERCLASSES, getMasterclassPrice } from '@/lib/masterclass-data'
+import { MASTERCLASSES } from '@/lib/masterclass-data'
+import { getMasterclassPrice } from '@/lib/masterclass-price'
 
 export async function MasterclassSection() {
   const price = await getMasterclassPrice()
