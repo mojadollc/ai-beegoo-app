@@ -5,6 +5,7 @@ import { FinalCta } from '@/components/final-cta'
 import { Hero } from '@/components/hero'
 import { LookInside } from '@/components/look-inside'
 import { MasteryPath } from '@/components/mastery-path'
+import { MasterclassSection } from '@/components/masterclass-section'
 import { MobileCta } from '@/components/mobile-cta'
 import { PromptRewrite } from '@/components/prompt-rewrite'
 import { RecentBuyerToast } from '@/components/recent-buyer-toast'
@@ -191,6 +192,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         {products.length > 0 && <CatalogSection products={products} bundle={bundle} />}
         <LookInside products={products} />
         <MasteryPath />
+        <MasterclassSection />
         {bundle && <BundleDeal bundle={bundle} wasCancelled={wasCancelled} />}
         <TestimonialsSection />
         <FaqSection />

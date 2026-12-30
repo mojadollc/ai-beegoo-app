@@ -183,6 +183,7 @@ export type Settings = {
   supportEmail: string
   storeName: string
   adminPasswordHash: string
+  masterclassPrice: string
 }
 
 export type Order = {
@@ -319,6 +320,7 @@ export async function deleteProduct(id: string): Promise<boolean> {
 const SETTING_KEYS: (keyof Settings)[] = [
   'paymongoSecretKey', 'paymongoPublicKey', 'paymongoWebhookSecret',
   'webhookUrl', 'siteUrl', 'supportEmail', 'storeName', 'adminPasswordHash',
+  'masterclassPrice',
 ]
 
 const DEFAULT_SETTINGS: Settings = {
@@ -330,6 +332,7 @@ const DEFAULT_SETTINGS: Settings = {
   supportEmail: 'hello@beegoo.app',
   storeName: 'Beegoo AI',
   adminPasswordHash: '',
+  masterclassPrice: '699',
 }
 
 export async function getSettings(): Promise<Settings> {

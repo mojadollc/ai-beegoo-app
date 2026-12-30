@@ -7,6 +7,7 @@ import { OrderStatus } from '@/components/order-status'
 import { CHECKOUT_COOKIE_NAME } from '@/lib/checkout-cookie'
 import { PRODUCT } from '@/lib/product'
 import { Reveal, ScaleIn, StaggerItem, StaggerReveal } from '@/components/motion'
+import { MasterclassThankYouRedirect } from '@/components/masterclass-thankyou-redirect'
 
 export const metadata: Metadata = {
   title: 'Your AI Hero Kit',
@@ -54,6 +55,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
         <div className="wrap py-12 md:py-20">
           {isValidSession && sessionId ? (
             <ScaleIn>
+              <MasterclassThankYouRedirect sessionId={sessionId} />
               <OrderStatus sessionId={sessionId} />
             </ScaleIn>
           ) : (

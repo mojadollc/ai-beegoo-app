@@ -11,6 +11,9 @@ type Props = {
   productId: string
   productName?: string
   productPrice?: number
+  checkoutEndpoint?: string
+  extraPayload?: Record<string, unknown>
+  successRedirect?: string
 }
 
 const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98]
@@ -41,7 +44,7 @@ function FieldIcon({ icon: Icon, active }: { icon: React.ElementType; active: bo
   )
 }
 
-export function CheckoutModal({ open, onClose, productId, productName, productPrice }: Props) {
+export function CheckoutModal({ open, onClose, productId, productName, productPrice, checkoutEndpoint = '/api/checkout', extraPayload, successRedirect }: Props) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
@@ -100,10 +103,10 @@ export function CheckoutModal({ open, onClose, productId, productName, productPr
     setLoading(true)
 
     try {
-      const res = await fetch('/api/checkout', {
+      const res = await fetch(checkoutEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product: productId, name: name.trim(), phone: phone.trim(), email: email.trim() }),
+        body: JSON.stringify({ product: productId, name: name.trim(), phone: phone.trim(), email: email.trim(), ...extraPayload }),
       })
       const data = await res.json().catch(() => null)
       if (!res.ok || typeof data?.checkoutUrl !== 'string') {
@@ -111,6 +114,8 @@ export function CheckoutModal({ open, onClose, productId, productName, productPr
         setLoading(false)
         return
       }
+      // Store successRedirect so thank-you page can forward user after payment
+      if (successRedirect) sessionStorage.setItem('mc_redirect', successRedirect)
       window.location.assign(data.checkoutUrl)
     } catch {
       setError('Walang koneksyon. I-check ang internet at subukan ulit.')

@@ -5,6 +5,7 @@ import { useEffect, useState, FormEvent } from 'react'
 type Settings = {
   paymongoSecretKey: string; paymongoPublicKey: string; paymongoWebhookSecret: string
   webhookUrl: string; siteUrl: string; supportEmail: string; storeName: string
+  masterclassPrice: string
 }
 
 type TestResult = { ok: boolean; mode?: string; message?: string; error?: string } | null
@@ -64,7 +65,7 @@ function CopyButton({ text }: { text: string }) {
 export default function SettingsPage() {
   const [settings, setSettings] = useState<Settings>({
     paymongoSecretKey: '', paymongoPublicKey: '', paymongoWebhookSecret: '',
-    webhookUrl: '', siteUrl: '', supportEmail: '', storeName: '',
+    webhookUrl: '', siteUrl: '', supportEmail: '', storeName: '', masterclassPrice: '699',
   })
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -164,6 +165,23 @@ export default function SettingsPage() {
           <Field label="Support Email">
             <Input value={settings.supportEmail} onChange={(v) => set('supportEmail', v)} placeholder="hello@beegoo.app" type="email" />
           </Field>
+        </Section>
+
+        {/* Masterclass Pricing */}
+        <Section title="Masterclass Pricing">
+          <Field label="Enrollment Price (PHP)" hint="Price in Philippine Peso for each masterclass enrollment. Default is 699.">
+            <Input
+              value={settings.masterclassPrice}
+              onChange={(v) => set('masterclassPrice', v)}
+              placeholder="699"
+              type="number"
+            />
+          </Field>
+          <div className="bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-xs text-gray-400">
+            <p className="font-medium text-gray-300 mb-1">Current price</p>
+            <p className="text-2xl font-bold text-white">₱{parseInt(settings.masterclassPrice || '699', 10).toLocaleString('en-PH')}</p>
+            <p className="mt-1">This applies to all 7 masterclass enrollments. Changes take effect immediately after saving.</p>
+          </div>
         </Section>
 
         {/* PayMongo API Keys */}
